@@ -2,6 +2,16 @@
  * Copyright (c) The mldsa-native project authors
  * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT
  */
+
+/* References
+ * ==========
+ *
+ * - [FIPS204]
+ *   FIPS 204 Module-Lattice-Based Digital Signature Standard
+ *   National Institute of Standards and Technology
+ *   https://csrc.nist.gov/pubs/fips/204/final
+ */
+
 #ifndef MLD_PACKING_H
 #define MLD_PACKING_H
 
@@ -9,51 +19,30 @@
 #include "polyvec_lazy.h"
 
 #if !defined(MLD_CONFIG_NO_KEYPAIR_API)
-#define mld_pack_sk_s1 MLD_NAMESPACE_KL(pack_sk_s1)
+#define mld_pack_sk_rho_key_tr MLD_NAMESPACE_KL(pack_sk_rho_key_tr)
 /**
- * Bit-pack the s1 component into the secret key.
+ * Bit-pack rho, key, tr into the secret key.
  *
- * @param[out] sk Output byte array.
- * @param[in]  s1 Pointer to vector s1.
- */
-MLD_INTERNAL_API
-void mld_pack_sk_s1(uint8_t sk[MLDSA_CRYPTO_SECRETKEYBYTES],
-                    const mld_polyvecl *s1)
-__contract__(
-  requires(memory_no_alias(sk, MLDSA_CRYPTO_SECRETKEYBYTES))
-  requires(memory_no_alias(s1, sizeof(mld_polyvecl)))
-  requires(forall(k1, 0, MLDSA_L,
-    array_abs_bound(s1->vec[k1].coeffs, 0, MLDSA_N, MLDSA_ETA + 1)))
-  assigns(memory_slice(sk, MLDSA_CRYPTO_SECRETKEYBYTES))
-);
-
-#define mld_pack_sk_rho_key_tr_s2 MLD_NAMESPACE_KL(pack_sk_rho_key_tr_s2)
-/**
- * Bit-pack rho, key, tr, s2 into the secret key.
+ * s1 and s2 must already be packed, and t0 via mld_compute_pack_t0_t1.
  *
- * s1 must already be packed via mld_pack_sk_s1, and t0 via
- * mld_compute_pack_t0_t1.
+ * @spec{Partially implements @[FIPS204, Algorithm 24, skEncode] (rho, key, tr
+ * components).}
  *
  * @param[out] sk  Output byte array.
  * @param[in]  rho Byte array containing rho.
  * @param[in]  tr  Byte array containing tr.
  * @param[in]  key Byte array containing key.
- * @param[in]  s2  Pointer to vector s2.
  */
 MLD_INTERNAL_API
-void mld_pack_sk_rho_key_tr_s2(uint8_t sk[MLDSA_CRYPTO_SECRETKEYBYTES],
-                               const uint8_t rho[MLDSA_SEEDBYTES],
-                               const uint8_t tr[MLDSA_TRBYTES],
-                               const uint8_t key[MLDSA_SEEDBYTES],
-                               const mld_polyveck *s2)
+void mld_pack_sk_rho_key_tr(uint8_t sk[MLDSA_CRYPTO_SECRETKEYBYTES],
+                            const uint8_t rho[MLDSA_SEEDBYTES],
+                            const uint8_t tr[MLDSA_TRBYTES],
+                            const uint8_t key[MLDSA_SEEDBYTES])
 __contract__(
   requires(memory_no_alias(sk, MLDSA_CRYPTO_SECRETKEYBYTES))
   requires(memory_no_alias(rho, MLDSA_SEEDBYTES))
   requires(memory_no_alias(tr, MLDSA_TRBYTES))
   requires(memory_no_alias(key, MLDSA_SEEDBYTES))
-  requires(memory_no_alias(s2, sizeof(mld_polyveck)))
-  requires(forall(k2, 0, MLDSA_K,
-    array_abs_bound(s2->vec[k2].coeffs, 0, MLDSA_N, MLDSA_ETA + 1)))
   assigns(memory_slice(sk, MLDSA_CRYPTO_SECRETKEYBYTES))
 );
 #endif /* !MLD_CONFIG_NO_KEYPAIR_API */
@@ -63,6 +52,9 @@ __contract__(
 #define mld_pack_sig_c MLD_NAMESPACE_KL(pack_sig_c)
 /**
  * Bit-pack challenge c into sig = (c, z, h).
+ *
+ * @spec{Partially implements @[FIPS204, Algorithm 26, sigEncode] (c
+ * component).}
  *
  * @param[out] sig Output byte array.
  * @param[in]  c   Pointer to challenge hash.
@@ -80,9 +72,20 @@ __contract__(
 /**
  * Compute hints from (w0, w1) and pack them into the hint section of sig.
  *
- * @param[in,out] sig Byte array containing signature.
- * @param[in]     w0  Pointer to low part of input vector.
- * @param[in]     w1  Pointer to high part of input vector.
+ * @spec{Combines the hint computation @[FIPS204, Algorithm 39, MakeHint] with
+ * the packing @[FIPS204, Algorithm 20, HintBitPack] (the h component of
+ * @[FIPS204, Algorithm 26, sigEncode]): it computes the hint vector h from
+ * (w0, w1) and packs it, rather than receiving a ready-made h as HintBitPack
+ * does. The hints are computed via mld_make_hint (rounding.h), a specialized
+ * MakeHint valid only for the values arising during signing; see the block
+ * comment in mld_attempt_signature_generation (sign.c).}
+ *
+ * @param[in,out] sig       Byte array containing signature.
+ * @param[in]     w0        Pointer to low part of input vector.
+ * @param[in]     w1_packed Bit-packed high part of input vector, as produced
+ *                          by mld_polyw1_pack.
+ * @param[out]    scratch   Scratch polynomial, used to unpack one row of the
+ *                          high part at a time.
  *
  * @retval 0            Success.
  * @retval MLD_ERR_FAIL The total number of hints exceeds MLDSA_OMEGA. In this
@@ -93,14 +96,15 @@ __contract__(
 MLD_INTERNAL_API
 MLD_MUST_CHECK_RETURN_VALUE
 int mld_pack_sig_h(uint8_t sig[MLDSA_CRYPTO_BYTES], const mld_polyveck *w0,
-                   const mld_polyveck *w1)
+                   const uint8_t w1_packed[MLDSA_K * MLDSA_POLYW1_PACKEDBYTES],
+                   mld_poly *scratch)
 __contract__(
   requires(memory_no_alias(sig, MLDSA_CRYPTO_BYTES))
   requires(memory_no_alias(w0, sizeof(mld_polyveck)))
-  requires(memory_no_alias(w1, sizeof(mld_polyveck)))
-  assigns(memory_slice(
-    sig + MLDSA_CTILDEBYTES + MLDSA_L * MLDSA_POLYZ_PACKEDBYTES,
-    MLDSA_POLYVECH_PACKEDBYTES))
+  requires(memory_no_alias(w1_packed, MLDSA_K * MLDSA_POLYW1_PACKEDBYTES))
+  requires(memory_no_alias(scratch, sizeof(mld_poly)))
+  assigns(memory_slice(sig + MLDSA_SIG_H_OFFSET, MLDSA_POLYVECH_PACKEDBYTES))
+  assigns(memory_slice(scratch, sizeof(mld_poly)))
   ensures(return_value == 0 || return_value == MLD_ERR_FAIL)
 );
 
@@ -110,6 +114,9 @@ __contract__(
  *
  * The c and h components are packed separately using mld_pack_sig_c and
  * mld_pack_sig_h.
+ *
+ * @spec{Partially implements @[FIPS204, Algorithm 26, sigEncode] (one
+ * polynomial of the z component).}
  *
  * @param[in,out] sig Output byte array.
  * @param[in]     zi  Pointer to a single polynomial in z.
@@ -133,6 +140,9 @@ __contract__(
  * Unpack a single polynomial of the t1 component of a public key
  * pk = (rho, t1).
  *
+ * @spec{Partially implements @[FIPS204, Algorithm 23, pkDecode] (one polynomial
+ * of t1).}
+ *
  * @param[out] t1 Pointer to output polynomial t1[i].
  * @param[in]  pk Byte array containing bit-packed pk.
  * @param      i  Row index, must be < MLDSA_K.
@@ -146,7 +156,7 @@ __contract__(
   requires(memory_no_alias(t1, sizeof(mld_poly)))
   requires(i < MLDSA_K)
   assigns(memory_slice(t1, sizeof(mld_poly)))
-  ensures(array_bound(t1->coeffs, 0, MLDSA_N, 0, 1 << 10))
+  ensures(array_bound(t1->coeffs, 0, MLDSA_N, 0, 1 << MLDSA_POLYT1_PACKEDBITS))
 );
 #endif /* !MLD_CONFIG_NO_VERIFY_API */
 
@@ -156,6 +166,8 @@ __contract__(
  * Unpack secret key sk = (rho, tr, key, t0, s1, s2).
  *
  * NOTE: In REDUCE_RAM mode, s1/s2/t0 borrow from sk rather than copying.
+ *
+ * @spec{Implements @[FIPS204, Algorithm 25, skDecode].}
  *
  * @param[out] rho Output byte array for rho.
  * @param[out] tr  Output byte array for tr.
@@ -193,11 +205,9 @@ __contract__(
       array_abs_bound(s2->vec.vec[k2].coeffs, 0, MLDSA_N, MLD_NTT_BOUND)))
   )
   MLD_IF_REDUCE_RAM(
-    ensures(s1->packed == old(sk) + 2 * MLDSA_SEEDBYTES + MLDSA_TRBYTES)
-    ensures(s2->packed == old(sk) + 2 * MLDSA_SEEDBYTES + MLDSA_TRBYTES +
-                          MLDSA_L * MLDSA_POLYETA_PACKEDBYTES)
-    ensures(t0->packed == old(sk) + 2 * MLDSA_SEEDBYTES + MLDSA_TRBYTES +
-                          (MLDSA_L + MLDSA_K) * MLDSA_POLYETA_PACKEDBYTES)
+    ensures(s1->packed == old(sk) + MLDSA_SK_S1_OFFSET)
+    ensures(s2->packed == old(sk) + MLDSA_SK_S2_OFFSET)
+    ensures(t0->packed == old(sk) + MLDSA_SK_T0_OFFSET)
   )
 );
 #endif /* !MLD_CONFIG_NO_SIGN_API */
@@ -218,6 +228,9 @@ __contract__(
  * Callers must invoke this for every i in [0, 1, .., MLDSA_K - 1]; if any
  * call returns MLD_ERR_FAIL the encoding is malformed and the signature must
  * be rejected.
+ *
+ * @spec{Implements @[FIPS204, Algorithm 21, HintBitUnpack] (one row; part of
+ * @[FIPS204, Algorithm 27, sigDecode]).}
  *
  * @param[out] h   Pointer to output polynomial h[i].
  * @param[in]  sig Signature buffer.

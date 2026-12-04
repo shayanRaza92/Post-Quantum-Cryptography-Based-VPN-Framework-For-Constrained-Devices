@@ -27,6 +27,8 @@ build/
 *.fdb_latexmk
 *.synctex.gz
 
+# Keep the raw benchmark logs: every result is worked out from them
+!Benchmarking/**/results/**/*.log
 
 # Python virtual environments
 .venv/

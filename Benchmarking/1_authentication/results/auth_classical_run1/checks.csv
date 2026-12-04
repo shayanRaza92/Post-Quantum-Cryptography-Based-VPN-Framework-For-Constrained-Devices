@@ -1,0 +1,4 @@
+algorithm,known_answer_test,runs_checked,runs_wrong,free_heap_before,free_heap_after
+Ed25519,PASS,1000,0,290964,290612
+ECDSA-P256,PASS,1000,0,290612,290456
+RSA-3072,PASS,1000,0,290456,290456

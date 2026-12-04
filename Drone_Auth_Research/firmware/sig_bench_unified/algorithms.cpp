@@ -34,8 +34,10 @@
 // drone firmware using the algorithm would contain.
 #if ENABLE_LINK_TEST
 #define PK_EXPORT(f) f
+#define PK_PEER(set, ver) set, ver
 #else
 #define PK_EXPORT(f) nullptr
+#define PK_PEER(set, ver) nullptr, nullptr
 #endif
 
 #if FOOTPRINT_BUILD
@@ -169,11 +171,21 @@ static size_t ed_export_pk(uint8_t* out, size_t max) {
   return 32;
 }
 #endif
+static uint8_t ed_peer[32];
+[[maybe_unused]] static int ed_set_peer(const uint8_t* pk, size_t pklen) {
+  if (pklen != 32) return -1;
+  memcpy(ed_peer, pk, 32);
+  return 0;
+}
+[[maybe_unused]] static int ed_verify_peer(const uint8_t* m, size_t len, const uint8_t* sig, size_t siglen) {
+  if (siglen != 64) return -1;
+  return crypto_sign_ed25519_verify_detached(sig, m, len, ed_peer);
+}
 
 static const SigAlgorithm ALG_ED25519 = {
   "Ed25519", "libsodium (ESP-IDF, SHA-512 via mbedTLS)", "~128-bit classical", false, BENCH_RUNS,
   KAT_FN(ed_kat), ed_keygen_once, ed_make_key, ed_free_key, ed_sign, ed_verify, 32, ed_sk_bytes,
-  PK_EXPORT(ed_export_pk) };
+  PK_EXPORT(ed_export_pk), PK_PEER(ed_set_peer, ed_verify_peer) };
 #endif
 
 // ========================================================================================
@@ -236,11 +248,38 @@ static size_t ec_export_pk(uint8_t* out, size_t max) {   // uncompressed point, 
   return olen;
 }
 #endif
+// Peer public key: uncompressed point (65 bytes), loaded once; signature: DER (mbedTLS / OpenSSL)
+static mbedtls_ecp_keypair ec_peer;
+static bool ec_peer_ready = false;
+[[maybe_unused]] static int ec_set_peer(const uint8_t* pk, size_t pklen) {
+  if (ec_peer_ready) mbedtls_ecp_keypair_free(&ec_peer);
+  ec_peer_ready = false;
+  if (pklen != 65) return -1;
+  mbedtls_ecp_point q;
+  mbedtls_ecp_group grp;
+  mbedtls_ecp_keypair_init(&ec_peer);
+  mbedtls_ecp_point_init(&q);
+  mbedtls_ecp_group_init(&grp);
+  int rc = mbedtls_ecp_group_load(&grp, MBEDTLS_ECP_DP_SECP256R1);
+  if (rc == 0) rc = mbedtls_ecp_point_read_binary(&grp, &q, pk, pklen);
+  if (rc == 0) rc = mbedtls_ecp_set_public_key(MBEDTLS_ECP_DP_SECP256R1, &ec_peer, &q);
+  mbedtls_ecp_group_free(&grp);
+  mbedtls_ecp_point_free(&q);
+  if (rc == 0) ec_peer_ready = true;
+  else mbedtls_ecp_keypair_free(&ec_peer);
+  return rc;
+}
+[[maybe_unused]] static int ec_verify_peer(const uint8_t* m, size_t len, const uint8_t* sig, size_t siglen) {
+  if (!ec_peer_ready) return -1;
+  uint8_t h[32];
+  sha256(m, len, h);
+  return mbedtls_ecdsa_read_signature(&ec_peer, h, 32, sig, siglen);
+}
 
 static const SigAlgorithm ALG_ECDSA_P256 = {
   "ECDSA-P256", "mbedTLS 3.6 (hardware MPI + SHA)", "~128-bit classical", false, BENCH_RUNS,
   KAT_FN(ec_kat), ec_keygen_once, ec_make_key, ec_free_key, ec_sign, ec_verify, 65, ec_sk_bytes,
-  PK_EXPORT(ec_export_pk) };
+  PK_EXPORT(ec_export_pk), PK_PEER(ec_set_peer, ec_verify_peer) };
 #endif
 
 // ========================================================================================
@@ -318,12 +357,34 @@ static size_t rsa_export_pk(uint8_t* out, size_t max) {  // the modulus N
   return 384;
 }
 #endif
+// Peer public key: the 384-byte modulus N, e = 65537, loaded once; PKCS#1 v1.5 with SHA-256
+static mbedtls_pk_context rsa_peer;
+static bool rsa_peer_ready = false;
+[[maybe_unused]] static int rsa_set_peer(const uint8_t* pk, size_t pklen) {
+  if (rsa_peer_ready) mbedtls_pk_free(&rsa_peer);
+  rsa_peer_ready = false;
+  if (pklen != 384) return -1;
+  static const uint8_t E[3] = {0x01, 0x00, 0x01};
+  mbedtls_pk_init(&rsa_peer);
+  int rc = mbedtls_pk_setup(&rsa_peer, mbedtls_pk_info_from_type(MBEDTLS_PK_RSA));
+  if (rc == 0) rc = mbedtls_rsa_import_raw(mbedtls_pk_rsa(rsa_peer), pk, pklen, NULL, 0, NULL, 0, NULL, 0, E, sizeof E);
+  if (rc == 0) rc = mbedtls_rsa_complete(mbedtls_pk_rsa(rsa_peer));
+  if (rc == 0) rsa_peer_ready = true;
+  else mbedtls_pk_free(&rsa_peer);
+  return rc;
+}
+[[maybe_unused]] static int rsa_verify_peer(const uint8_t* m, size_t len, const uint8_t* sig, size_t siglen) {
+  if (!rsa_peer_ready) return -1;
+  uint8_t h[32];
+  sha256(m, len, h);
+  return mbedtls_pk_verify(&rsa_peer, MBEDTLS_MD_SHA256, h, 32, sig, siglen);
+}
 
 // Public key on the wire: the 384-byte modulus (e = 65537 is fixed and not sent)
 static const SigAlgorithm ALG_RSA3072 = {
   "RSA-3072", "mbedTLS 3.6 (hardware MPI + SHA)", "~128-bit classical", true, RSA_KEYGEN_RUNS,
   KAT_FN(rsa_kat), rsa_keygen_once, rsa_make_key, rsa_free_key, rsa_sign, rsa_verify, 384, rsa_sk_bytes,
-  PK_EXPORT(rsa_export_pk) };
+  PK_EXPORT(rsa_export_pk), PK_PEER(rsa_set_peer, rsa_verify_peer) };
 #endif
 
 // ========================================================================================
@@ -331,6 +392,9 @@ static const SigAlgorithm ALG_RSA3072 = {
 // Pure ML-DSA, empty context, hedged signing with the hardware random generator.
 // ========================================================================================
 static uint8_t ml_pk[MAX_PK_BYTES], ml_sk[MAX_SK_BYTES];
+// Ground-station public key (mutual authentication). ML-DSA has no key set-up step, so this only
+// points to the caller's copy, which must stay valid (e3_link.ino keeps it in s_gcs_pk).
+[[maybe_unused]] static const uint8_t* ml_peer = nullptr;
 
 #define MLDSA_ADAPTER(L, CAT)                                                                    \
   [[maybe_unused]] static bool ml##L##_kat() {                                                                    \
@@ -367,11 +431,21 @@ static uint8_t ml_pk[MAX_PK_BYTES], ml_sk[MAX_SK_BYTES];
     memcpy(out, ml_pk, DRONE_MLDSA##L##_PK_BYTES);                                               \
     return DRONE_MLDSA##L##_PK_BYTES;                                                            \
   }                                                                                              \
+  [[maybe_unused]] static int ml##L##_set_peer(const uint8_t* pk, size_t pklen) {               \
+    if (pklen != DRONE_MLDSA##L##_PK_BYTES) return -1;                                           \
+    ml_peer = pk;                                                                                \
+    return 0;                                                                                    \
+  }                                                                                              \
+  [[maybe_unused]] static int ml##L##_verify_peer(const uint8_t* m, size_t len, const uint8_t* sig, \
+                                                  size_t siglen) {                               \
+    if (!ml_peer) return -1;                                                                     \
+    return DRONE_MLDSA##L##_verify(sig, siglen, m, len, NULL, 0, ml_peer);                       \
+  }                                                                                              \
   static const SigAlgorithm ALG_MLDSA##L = {                                                     \
     "ML-DSA-" #L, "mldsa-native v1.0.0-beta2 (portable C, software SHAKE)", CAT, false,          \
     BENCH_RUNS, KAT_FN(ml##L##_kat), ml##L##_keygen_once, ml##L##_make_key, ml##L##_free_key,            \
     ml##L##_sign, ml##L##_verify, DRONE_MLDSA##L##_PK_BYTES, ml##L##_sk_bytes,                    \
-    PK_EXPORT(ml##L##_export_pk) };
+    PK_EXPORT(ml##L##_export_pk), PK_PEER(ml##L##_set_peer, ml##L##_verify_peer) };
 
 #if ENABLE_MLDSA44
 MLDSA_ADAPTER(44, "NIST category 2")

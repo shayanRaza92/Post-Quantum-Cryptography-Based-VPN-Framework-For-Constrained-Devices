@@ -1,0 +1,19 @@
+sketch: auth_pqc (Ed25519 vs ML-DSA-44)
+build: Dec  4 2026 11:58:08
+arduino_core: 3.3.12
+esp_idf: v5.5.5
+mbedtls: 3.6.6
+libsodium: 1.0.21
+mldsa_native: v2.1.0 (VPN MLDSA44 library, portable C, MLD_CONFIG_REDUCE_RAM)
+chip: ESP32-D0WD rev 100, 2 cores
+cpu_mhz: 240
+sketch_bytes: 419504
+free_heap: 286900
+radio: Wi-Fi and Bluetooth never started
+runs: 1000 (warm-up 5)
+message_bytes: 64
+core: 1 (priority 5)
+stack_bytes: 65536 (empty task uses 388, subtracted from STACK values)
+timer: CPU cycle counter (slow loops: esp_timer us x 240). RAW values are CPU cycles
+heap: free heap before minus lowest free heap during the operation (all allocations)
+total_seconds: 149.5

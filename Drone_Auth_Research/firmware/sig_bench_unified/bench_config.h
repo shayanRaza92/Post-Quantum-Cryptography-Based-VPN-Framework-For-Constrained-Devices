@@ -27,7 +27,7 @@
 // 0 = Wi-Fi is not even built into the firmware (Steps 1 and 2 stay exactly as measured).
 // 1 = Step 3 can run. Also set the Wi-Fi name and password in link_config.h.
 #ifndef ENABLE_LINK_TEST
-#define ENABLE_LINK_TEST 0
+#define ENABLE_LINK_TEST 1
 #endif
 
 // ---- Step 5 (send T): signed MPU6050 telemetry ----------------------------------------

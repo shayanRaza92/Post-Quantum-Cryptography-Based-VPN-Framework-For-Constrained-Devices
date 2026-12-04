@@ -18,7 +18,8 @@ Opened with the plug-in `tools/wireshark/drone_auth.lua`.
 
 | File | Shows |
 |---|---|
-| 8_real_mavlink_mldsa44_v2ext_11_packets.png | ML-DSA-44 authentication seq 1829: challenge, 11 V2_EXTENSION packets, result (Fig. 4 of the paper) |
+| 8_real_mavlink_mldsa44_v2ext_11_packets.png | ML-DSA-44 authentication seq 1829: challenge, 11 V2_EXTENSION packets, result |
+| 8b_real_mavlink_mldsa44_v2ext_11_packets_cropped.png | the same, with the No., address and protocol columns cropped (Fig. 4 of the paper) |
 | 9_real_mavlink_ed25519_v2ext_1_packet.png | Ed25519 authentication seq 249: challenge, 1 V2_EXTENSION packet, result |
 | 10_real_mavlink_mldsa44_details_checksum.png | one ML-DSA-44 V2_EXTENSION packet decoded: MAVLink 2 header, payload fields, checksum correct |
 | 11_real_mavlink_ed25519_details_checksum.png | the Ed25519 V2_EXTENSION packet decoded, checksum correct, fragment 1 of 1 |

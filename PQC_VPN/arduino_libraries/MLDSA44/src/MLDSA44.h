@@ -2,7 +2,7 @@
 #define MLDSA44_ARDUINO_H
 
 // ============================================================================
-// MLDSA44: Arduino/ESP32 wrapper for NIST FIPS 204 ML-DSA-44 (mldsa-native v1.0.0-beta2)
+// MLDSA44: Arduino/ESP32 wrapper for NIST FIPS 204 ML-DSA-44 (mldsa-native v2.1.0)
 //   Public key : 1,312 bytes   Secret key : 2,560 bytes   Signature : 2,420 bytes
 // Pure ML-DSA with an empty context string. All functions return 0 on success.
 // Randomness (hedged signing, generateKeypair) comes from the ESP32 hardware TRNG.

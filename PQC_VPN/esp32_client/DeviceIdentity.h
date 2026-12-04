@@ -2,7 +2,6 @@
 #define DEVICE_IDENTITY_H
 
 #include <Arduino.h>
-#define MLD_CONFIG_API_NO_SUPERCOP
 #include <sodium.h>       // Libsodium for secure memory zeroization (sodium_memzero)
 #include <MLDSA44.h>      // NIST FIPS 204 ML-DSA-44 post-quantum digital signature library (mldsa-native)
 #include <Preferences.h>  // ESP32 NVS flash storage library

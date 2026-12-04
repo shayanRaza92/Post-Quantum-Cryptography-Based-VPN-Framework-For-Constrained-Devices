@@ -1,73 +1,35 @@
-# Test 1 — Server Private-Key Exposure & Configuration Security
+# Test 1: the gateway's private key and other secrets
 
-## 1. Purpose
-Determine whether the gateway's long-term private cryptographic material or other sensitive
-configuration can be recovered by anyone who obtains the repository or the gateway host.
+**Question:** can someone who gets a copy of the repository, or of the gateway laptop, find the gateway's private key or a Wi-Fi password?
 
-## 2. Vulnerability under investigation
-The gateway's ML-DSA-44 identity keypair is derived deterministically from a 32-byte seed. If
-that seed, or Wi-Fi credentials, are hard-coded in source or committed to git history, an
-attacker who reads the repo can **reconstruct the gateway's private signing key** and run a
-rogue gateway that every ESP32 will trust — defeating authentication entirely.
+**Why it matters:** the gateway's ML-DSA-44 key is made from a 32-byte seed. Anyone with that seed can rebuild the private key and run a fake gateway that every ESP32 trusts.
 
-## 3. How the test works
-Static, non-network analysis in three parts:
-1. **Known-secret check** — confirm whether `SERVER_PRIVATE_SEED_HEX` is a real, usable seed by
-   reading it from `config.py` (string inspection only; we do *not* derive or print the private
-   key) and flag it as a committed secret.
-2. **Secret scanning** — run `gitleaks` / `trufflehog` across the working tree and the full git
-   history to catch this seed, Wi-Fi passwords, or any other secret in past commits.
-3. **Configuration review** — inspect how the seed is loaded (env var vs. hard-coded), whether
-   `config.h` contains real Wi-Fi credentials, and whether `.gitignore` actually protects the
-   sensitive build artefacts.
+**What we already know:** the seed is written directly in `PQC_VPN/laptop_server/config.py` (`SERVER_PRIVATE_SEED_HEX`). This is fine for a lab project, but a real system would have to load it from a file that is not in git, or from an environment variable. This test documents that finding with evidence.
 
-## 4. Part of the PQC VPN involved
-* [`../../PQC_VPN/laptop_server/config.py`](../../PQC_VPN/laptop_server/config.py) —
-  `SERVER_PRIVATE_SEED_HEX` (line ~62), `HOST`, `PORT`.
-* [`../../PQC_VPN/laptop_server/crypto_engine.py`](../../PQC_VPN/laptop_server/crypto_engine.py) —
-  `GatewayCrypto.__init__` turns the seed into the keypair via
-  `PQCP_MLDSA_NATIVE_MLDSA44_keypair_internal`.
-* [`../../PQC_VPN/esp32_client/config.h`](../../PQC_VPN/esp32_client/config.h) — `WIFI_SSID`,
-  `WIFI_PASSWORD`, `GATEWAY_IP`.
-* [`../../.gitignore`](../../.gitignore) — confirms `*.so` is ignored (so the private key is
-  never shipped as a compiled artefact, but the *seed* still is).
+## What the test does
 
-## 5. Files & modules in this test
-* `scripts/scan_secrets.py` — orchestrates gitleaks/trufflehog over the repo + history, writes
-  JSON output to `reports/`. Dry-run prints the exact commands without executing them.
-* `scripts/inspect_server_config.py` — pure-Python static review of the seed, Wi-Fi creds, key
-  loading path and `.gitignore`; prints a findings table. Read-only; never prints the private key.
-* `gitleaks.toml` — custom gitleaks rules tuned for this project (ML-DSA seed hex, Wi-Fi creds).
+No network and no device are needed. It only reads files.
 
-## 6. Tools & dependencies
-* [`gitleaks`](https://github.com/gitleaks/gitleaks) (external binary)
-* [`trufflehog`](https://github.com/trufflesecurity/trufflehog) (external binary)
-* Python 3 (standard library only for `inspect_server_config.py`)
+1. `scripts/inspect_server_config.py` checks:
+   * whether the seed is written in the code;
+   * whether the `config.h` files hold real Wi-Fi passwords or placeholders;
+   * whether `.gitignore` keeps the built libraries out of git.
 
-## 7. How it will be executed (future phase)
+   It never prints the private key.
+2. `scripts/scan_secrets.py` runs [gitleaks](https://github.com/gitleaks/gitleaks) and [trufflehog](https://github.com/trufflesecurity/trufflehog) over the files and the whole git history, using the rules in `gitleaks.toml`. With `--dry-run` it only prints the commands.
+
 ```bash
 cd PEN_Testing/01_Server_Key_Security
-python scripts/inspect_server_config.py            # static review, always safe
-python scripts/scan_secrets.py --dry-run           # shows the gitleaks/trufflehog commands
-python scripts/scan_secrets.py --run               # actually runs the scanners, writes reports/
+python scripts/inspect_server_config.py
+python scripts/scan_secrets.py --dry-run
+python scripts/scan_secrets.py --run          # writes the scanner reports to reports/
 ```
-No network and no target needed — this test only reads local files and git history.
 
-## 8. Expected secure behaviour
-* The gateway seed is loaded from an environment variable or an untracked file, **not** from a
-  value committed to git.
-* No real Wi-Fi password is present in any committed file (only placeholders).
-* `gitleaks`/`trufflehog` report **no** secrets in the working tree or history.
+## Pass or fail
 
-## 9. What constitutes a vulnerability
-* `SERVER_PRIVATE_SEED_HEX` (or any private seed) present as a literal in a tracked file. **This
-  is expected to FAIL on the current code** — the seed is currently hard-coded in `config.py`;
-  documenting it with evidence is a core deliverable of this test.
-* Any real Wi-Fi credential committed in `config.h` or its history.
-* A secret found anywhere in git history even if later removed from `HEAD`.
+* **Pass:** no private seed and no real Wi-Fi password in any tracked file or in the git history.
+* **Fail:** a seed or password is found, even in an old commit.
 
-## 10. Evidence & metrics to collect
-* gitleaks/trufflehog JSON reports (commit hash, file, line, rule) saved in `reports/`.
-* The specific file+line of the hard-coded seed.
-* A remediation note: move the seed to `$VPN_SERVER_SEED` / untracked file, rotate the key,
-  and rewrite history if a real secret was ever committed.
+**Expected result:** fail on the gateway seed (known).
+
+**Fix:** load the seed from an untracked file, make a new key, and remove the old one from the git history.

@@ -1,78 +1,40 @@
-# Test 5 — Gateway Denial-of-Service & Resource Exhaustion
+# Test 5: overloading the gateway
 
-## 1. Purpose
-Evaluate whether an attacker can exhaust the gateway's CPU, memory, or connection capacity, and
-confirm that the documented limits actually bound the impact. The goal is to **probe the limits**,
-not to take the service down.
+**Question:** can one attacker use up the gateway's capacity, so that real ESP32s can no longer connect?
 
-## 2. Vulnerability under investigation
-A gateway that accepts unbounded concurrent handshakes, unlimited connections per IP, or holds
-half-open handshakes forever can be starved by a single host — especially because each handshake
-costs the gateway an ML-KEM encapsulation + ML-DSA signature (asymmetric cost favouring the
-attacker). We verify the caps in `config.py` are enforced and that failed handshakes are cleaned
-up.
+**Why it matters:** each handshake costs the gateway an ML-KEM encapsulation and an ML-DSA signature, while the attacker only has to open a connection. To limit this, `PQC_VPN/laptop_server/config.py` sets:
 
-## 3. How the test works — BOUNDED and SAFE
-Every script here:
-* loads `config.json` and refuses to act without `authorised: true` + `--run`;
-* **clamps** its request/concurrency counts to the small ceiling in `config.json`
-  (`limits.dos_max_requests`, `limits.dos_max_concurrent`);
-* has conservative defaults and **no unbounded loop** — there is deliberately no "flood forever"
-  mode;
-* reports metrics (accepted vs. refused, timing) rather than trying to cause an outage.
+| Limit | Value |
+|---|---|
+| Handshakes at the same time | 8 in total, 2 per IP |
+| New connections per IP | 5 every 10 seconds |
+| Time to finish a handshake | 15 seconds |
 
-Scripts:
-* `probe_concurrent_handshakes.py` — opens up to the ceiling of connections and starts (but does
-  not complete) handshakes, to observe the global cap (`MAX_CONCURRENT_HANDSHAKES=8`) and the
-  per-IP cap (`MAX_HANDSHAKES_PER_IP=2`). Counts how many get a MSG 2 vs. are dropped.
-* `probe_rate_limit.py` — makes a bounded burst of brief connections to observe the sliding
-  window (`RATE_LIMIT_MAX_PER_IP=5` per `RATE_LIMIT_WINDOW_SEC=10`).
-* `probe_slowloris.py` — opens a few connections and sends a partial MSG 1 slowly, to confirm the
-  handshake deadline (`HANDSHAKE_TIMEOUT=15s`) drops stalled handshakes and frees the slot.
+This test checks that these limits really hold, and that a failed handshake frees its slot. It probes the limits. It does not try to take the gateway down.
 
-## 4. Part of the PQC VPN involved
-* [`server.py`](../../PQC_VPN/laptop_server/server.py) — `_is_rate_limited`,
-  `_try_acquire_handshake`, `_release_handshake`, `HandshakeSlot`, the accept loop
-  (`listen(64)`).
-* [`config.py`](../../PQC_VPN/laptop_server/config.py) — `MAX_CONCURRENT_HANDSHAKES=8`,
-  `MAX_HANDSHAKES_PER_IP=2`, `RATE_LIMIT_WINDOW_SEC=10`, `RATE_LIMIT_MAX_PER_IP=5`,
-  `HANDSHAKE_TIMEOUT=15`.
-* [`tunnel_session.py`](../../PQC_VPN/laptop_server/tunnel_session.py) — `receive_exact`
-  deadline enforcement; slot release on every failure path (cleanup after failed handshakes).
+| Script | What it does | The secure answer |
+|---|---|---|
+| `probe_concurrent_handshakes.py` | Starts many handshakes and never finishes them | At most 8 in progress (2 per IP); the rest are refused |
+| `probe_rate_limit.py` | Opens many short connections quickly | The 6th connection within 10 s is refused |
+| `probe_slowloris.py` | Sends message 1 very slowly | Dropped after about 15 s, and the slot is free again |
 
-## 5. Files & modules in this test
-* `modules/dos_common.py` — shared target loading, the ceiling clamp, and a single bounded
-  connection helper used by all probes (no duplication, one choke point for safety).
-* `scripts/probe_concurrent_handshakes.py`, `probe_rate_limit.py`, `probe_slowloris.py`.
+Every script caps its numbers at the small limits in `config.json` (`dos_max_requests`, `dos_max_concurrent`), and none of them runs forever. The shared code is in `modules/dos_common.py`.
 
-## 6. Tools & dependencies
-* Python 3 (standard library) for the probes.
-* `nmap` (optional) for service discovery, documented but not required.
-* An isolated lab network and your own gateway.
+## How to run
 
-## 7. How it will be executed (future phase)
 ```bash
 cd PEN_Testing/05_Gateway_DoS_Resilience
 python scripts/probe_concurrent_handshakes.py --dry-run
-python scripts/probe_concurrent_handshakes.py --run   # clamped to config.json ceiling
+python scripts/probe_concurrent_handshakes.py --run
 ```
-All probes dry-run by default and print the planned, clamped request count first.
 
-## 8. Expected secure behaviour
-* No more than 8 handshakes proceed globally at once; no more than 2 per IP.
-* More than 5 connections per IP in 10 s are dropped with a rate-limit message.
-* A stalled handshake is dropped at ~15 s and its slot is released (a later legitimate
-  handshake still succeeds).
-* The gateway and all other sessions keep running throughout.
+Only run this against your own gateway, on a separate lab network.
 
-## 9. What constitutes a vulnerability
-* The caps not being enforced (e.g. >8 concurrent or >2 per IP accepted).
-* A failed/stalled handshake permanently consuming a slot (slot leak) so that legitimate
-  devices are locked out.
-* The accept loop or a live tunnel dying because of one abusive client.
+## Pass or fail
 
-## 10. Evidence & metrics to collect
-* Accepted-vs-refused counts at each attempted level, with timestamps.
-* Time for a stalled handshake to be dropped (should be ≈ `HANDSHAKE_TIMEOUT`).
-* Confirmation that a legitimate handshake succeeds immediately after the probe stops (no leak).
-* Gateway CPU/RAM sampled during the probe (e.g. `top`/`psutil`), for the report.
+* **Pass:**
+  * the limits hold;
+  * a stalled handshake is dropped after about 15 s;
+  * a real ESP32 connects right after the probe stops;
+  * the gateway and the other sessions keep running the whole time.
+* **Fail:** a limit is not enforced, a failed handshake keeps its slot for good, or one client brings down the gateway or another session.

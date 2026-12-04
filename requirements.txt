@@ -1,0 +1,8 @@
+# One Python environment for the whole FYP (both gateways, benchmarks, analysis, reference checks).
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cryptography==51.0.0      # gateways: Ed25519, X25519, AES-GCM (OpenSSL inside)
+pyserial==3.5             # capture_esp32_bench.py
+numpy                     # analyze_bench.py, make_graphs.py
+matplotlib                # graphs
+kyber-py                  # independent ML-KEM reference (known-answer values, cross-checks)
+dilithium-py              # independent ML-DSA reference

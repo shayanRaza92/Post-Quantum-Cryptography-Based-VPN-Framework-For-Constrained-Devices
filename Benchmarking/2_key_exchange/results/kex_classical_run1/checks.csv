@@ -1,0 +1,4 @@
+algorithm,known_answer_test,runs_checked,runs_wrong,free_heap_before,free_heap_after
+X25519,PASS,1000,0,296396,296044
+ECDH-P256,PASS,1000,0,296044,295892
+DH-3072,PASS,1000,0,295892,295848

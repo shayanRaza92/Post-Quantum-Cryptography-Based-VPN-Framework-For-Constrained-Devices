@@ -69,4 +69,27 @@ enum {
   MSG_RESULT = 6,      // ground station -> drone: accepted or rejected
   MSG_STAT = 7,        // drone -> ground station: timing measured on the drone (not part of the protocol)
   MSG_DONE = 8,        // ground station -> drone: test finished
+  // Mutual authentication (the reverse exchange, GCS proves itself to the drone):
+  MSG_GCSKEY = 9,      // ground station -> drone: the ground station's public key (registration)
+  MSG_GCSKEY_OK = 10,  // drone -> ground station: key stored (1 byte: 1 = ok)
+  MSG_DCHALLENGE = 11, // drone -> ground station: the drone's own 32-byte random challenge
+  MSG_GCSAUTH = 12,    // ground station -> drone: data (drone challenge, GCS id, clock, data) + signature
+  MSG_DRESULT = 13,    // drone -> ground station: verdict and drone-side timings of the reverse exchange
 };
+
+// Mutual mode: set this bit in the link-style byte of a CHALLENGE. After its AUTH the drone then
+// sends a DCHALLENGE and verifies the GCSAUTH that comes back with the registered GCS public key.
+// Without the bit the drone behaves exactly as in the one-way runs.
+#define STYLE_MUTUAL      0x80
+#define STYLE_MASK        0x7F
+
+// Messages from the ground station to the drone that do not fit one packet are cut by the
+// application into "DF" frames (format above): the ESP32 build has IP reassembly switched off
+// (CONFIG_LWIP_IP4_REASSEMBLY not set), so it cannot receive IP-fragmented datagrams.
+// Frame payload: GCS_UDP_CHUNK bytes in styles udp (and for GCSKEY), MAV_PAYLOAD in style mav.
+// Styles tunnel/v2ext: real MAVLink 2 packets from the GCS (sysid 255), same 5-byte fragment header.
+#define GCS_UDP_CHUNK     1400
+#define GCSAUTH_MAX_DATA  256
+
+// DRESULT payload (16 bytes): ok (1) | 0 0 0 | drone verify time us (4) |
+//   DCHALLENGE sent -> GCSAUTH complete, us (4) | DCHALLENGE sent -> verified, us (4)

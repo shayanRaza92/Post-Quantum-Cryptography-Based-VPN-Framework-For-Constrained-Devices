@@ -121,8 +121,15 @@ def messages_from_capture(datagrams):
             mtype, seq = p[2], int.from_bytes(p[4:6], "big")
         elif p[:1] == b"\xfd" and len(p) >= 17 and (p[7] | p[8] << 8 | p[9] << 16) in MAVLINK_IDS:
             # real MAVLink 2 packet: 10-byte header, then the payload; TUNNEL and V2_EXTENSION both have
-            # 5 bytes of fields before their payload array, where our fragment header (sequence first) starts
-            mtype, seq = AUTH, int.from_bytes(p[15:17], "big")
+            # 5 bytes of fields before their payload array, where our fragment header (sequence first) starts.
+            # System id (byte 5): 1 = drone (its AUTH), 255 = ground station (its GCSAUTH, mutual runs).
+            seq = int.from_bytes(p[15:17], "big")
+            if p[5] == 255:
+                gm = other[seq].setdefault("gcsauth_mav", {"packets": 0, "mavlink_bytes": 0})
+                gm["packets"] += 1
+                gm["mavlink_bytes"] += g["udp_len"] - 8
+                continue
+            mtype = AUTH
             auth[seq]["mavlink_bytes"] += g["udp_len"] - 8
         else:
             continue

@@ -1,0 +1,217 @@
+HOST,date,2026-11-27T21:25:05
+HOST,git_commit,26b93fa
+HOST,git_uncommitted_changes,yes
+HOST,port,/dev/ttyUSB0
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+
+================================================================
+                         Classical VPN
+================================================================
+[WIFI] Connecting to Redmi 13C
+...
+[WIFI] Connected.
+ESP32 IP : 10.60.60.39
+[KEY] Loaded valid 32-byte seed from NVS flash.
+========================================
+Device ID  : esp32-03
+Public Key : CC2A07F46BF5A9AA5F778F3F562679E22A078FF7A3FB306DD718BFCE43B167A8
+========================================
+
+==============================================================================
+SYSTEM BENCHMARK: Classical VPN (Ed25519 + X25519 + AES-256-GCM)
+Gateway 10.60.60.216:9000 | ESP32 @ 240 MHz | handshake/tunnel output silenced while measuring
+META,build,Nov 27 2026 21:02:10
+META,protocol,4-message handshake + SA binding (keys bound to the handshake hash TH)
+META,arduino_core,3.3.12
+META,esp_idf,v5.5.5
+META,mbedtls,3.6.6
+META,libsodium,1.0.21
+META,chip,ESP32-D0WD rev 100, 2 cores, CPU 240 MHz
+META,wifi_rssi_dbm,-19
+==============================================================================
+BENCH,id,metric,n,mean,median,p95,std,min,max,unit
+
+------------------------------------------------------------------------------
+[B0] KNOWN-ANSWER TESTS: every algorithm the VPN uses, checked against official / reference vectors
+------------------------------------------------------------------------------
+  sha256                                       FIPS 180-4 example "abc"           PASS
+BENCH,B0,kat_sha256,1,1,1,1,0,1,1,pass
+  hmac_sha256                                  RFC 4231 test case 2               PASS
+BENCH,B0,kat_hmac_sha256,1,1,1,1,0,1,1,pass
+  aes256_gcm_encrypt                           NIST GCM test case 16              PASS
+BENCH,B0,kat_aes256_gcm_encrypt,1,1,1,1,0,1,1,pass
+  aes256_gcm_decrypt                           NIST GCM test case 16              PASS
+BENCH,B0,kat_aes256_gcm_decrypt,1,1,1,1,0,1,1,pass
+  aes256_gcm_tamper_rejected                   1 flipped tag bit                  PASS
+BENCH,B0,kat_aes256_gcm_tamper_rejected,1,1,1,1,0,1,1,pass
+  ed25519_keygen                               RFC 8032 7.1 test 1                PASS
+BENCH,B0,kat_ed25519_keygen,1,1,1,1,0,1,1,pass
+  ed25519_sign                                 RFC 8032 7.1 test 1                PASS
+BENCH,B0,kat_ed25519_sign,1,1,1,1,0,1,1,pass
+  ed25519_verify_and_tamper                    RFC 8032 7.1 test 1                PASS
+BENCH,B0,kat_ed25519_verify_and_tamper,1,1,1,1,0,1,1,pass
+  x25519                                       RFC 7748 5.2 vector 1              PASS
+BENCH,B0,kat_x25519,1,1,1,1,0,1,1,pass
+  => 9 / 9 known-answer tests passed
+
+------------------------------------------------------------------------------
+[B1] PER-MESSAGE AES-256-GCM COST ON THE ESP32 (200 runs per size, no network)
+------------------------------------------------------------------------------
+  B1   aes_gcm_encrypt_64B                      n=200  mean=    0.075 median=    0.074 p95=    0.078 std=   0.010 min=    0.073 max=    0.212 ms
+BENCH,B1,aes_gcm_encrypt_64B,200,0.0748,0.0740,0.0780,0.0099,0.0730,0.2120,ms
+  B1   aes_gcm_decrypt_64B                      n=200  mean=    0.073 median=    0.073 p95=    0.074 std=   0.001 min=    0.073 max=    0.086 ms
+BENCH,B1,aes_gcm_decrypt_64B,200,0.0734,0.0730,0.0742,0.0013,0.0730,0.0860,ms
+  B1   aes_gcm_encrypt_plus_decrypt_64B_per_KB         2.372 ms/KB
+BENCH,B1,aes_gcm_encrypt_plus_decrypt_64B_per_KB,1,2.3716,2.3716,2.3716,0,2.3716,2.3716,ms/KB
+  B1   aes_gcm_encrypt_256B                     n=200  mean=    0.180 median=    0.180 p95=    0.184 std=   0.003 min=    0.179 max=    0.218 ms
+BENCH,B1,aes_gcm_encrypt_256B,200,0.1804,0.1800,0.1840,0.0032,0.1790,0.2180,ms
+  B1   aes_gcm_decrypt_256B                     n=200  mean=    0.180 median=    0.179 p95=    0.183 std=   0.002 min=    0.178 max=    0.184 ms
+BENCH,B1,aes_gcm_decrypt_256B,200,0.1797,0.1790,0.1830,0.0018,0.1780,0.1840,ms
+  B1   aes_gcm_encrypt_plus_decrypt_256B_per_KB        1.440 ms/KB
+BENCH,B1,aes_gcm_encrypt_plus_decrypt_256B_per_KB,1,1.4403,1.4403,1.4403,0,1.4403,1.4403,ms/KB
+  B1   aes_gcm_encrypt_1023B                    n=200  mean=    0.605 median=    0.606 p95=    0.607 std=   0.003 min=    0.602 max=    0.642 ms
+BENCH,B1,aes_gcm_encrypt_1023B,200,0.6052,0.6060,0.6071,0.0034,0.6020,0.6420,ms
+  B1   aes_gcm_decrypt_1023B                    n=200  mean=    0.605 median=    0.606 p95=    0.607 std=   0.002 min=    0.601 max=    0.608 ms
+BENCH,B1,aes_gcm_decrypt_1023B,200,0.6045,0.6060,0.6070,0.0021,0.6010,0.6080,ms
+  B1   aes_gcm_encrypt_plus_decrypt_1023B_per_KB        1.211 ms/KB
+BENCH,B1,aes_gcm_encrypt_plus_decrypt_1023B_per_KB,1,1.2109,1.2109,1.2109,0,1.2109,1.2109,ms/KB
+
+------------------------------------------------------------------------------
+[B2] HANDSHAKE TIME OVER WI-FI (100 runs, 2200 ms apart to respect the gateway rate limit)
+------------------------------------------------------------------------------
+  ... 10/100 handshakes done
+  ... 20/100 handshakes done
+  ... 30/100 handshakes done
+  ... 40/100 handshakes done
+  ... 50/100 handshakes done
+  ... 60/100 handshakes done
+  ... 70/100 handshakes done
+  ... 80/100 handshakes done
+  ... 90/100 handshakes done
+  ... 100/100 handshakes done
+  B2   tcp_connect_time                         n=100  mean=   39.440 median=   21.238 p95=  120.972 std=  45.549 min=    5.163 max=  285.862 ms
+BENCH,B2,tcp_connect_time,100,39.4402,21.2385,120.9725,45.5494,5.1630,285.8620,ms
+  B2   handshake_msg1_to_msg4                   n=100  mean=  127.252 median=   87.410 p95=  147.164 std= 299.205 min=   74.902 max= 3070.903 ms
+BENCH,B2,handshake_msg1_to_msg4,100,127.2520,87.4100,147.1637,299.2046,74.9020,3070.9031,ms
+  B2   connect_plus_handshake_total             n=100  mean=  166.692 median=  115.524 p95=  277.819 std= 321.872 min=   84.297 max= 3303.028 ms
+BENCH,B2,connect_plus_handshake_total,100,166.6922,115.5240,277.8192,321.8716,84.2970,3303.0281,ms
+  B2   handshake_failures                              0.000 count
+BENCH,B2,handshake_failures,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  B2   handshake_bytes_on_wire                       346.000 bytes
+BENCH,B2,handshake_bytes_on_wire,1,346.0000,346.0000,346.0000,0,346.0000,346.0000,bytes
+
+------------------------------------------------------------------------------
+Opening one VPN session for tests B3-B6 ...
+------------------------------------------------------------------------------
+  Waiting 11 s for the gateway's per-IP rate-limit window to clear...
+
+------------------------------------------------------------------------------
+[B3] ROUND-TRIP LATENCY: PLAIN TCP vs. ENCRYPTED VPN, alternating, 200 pairs per size
+------------------------------------------------------------------------------
+  B3   rtt_plain_tcp_64B                        n=200  mean=   10.388 median=    8.603 p95=   21.654 std=   4.794 min=    4.998 max=   35.723 ms
+BENCH,B3,rtt_plain_tcp_64B,200,10.3880,8.6030,21.6542,4.7944,4.9980,35.7230,ms
+  B3   rtt_vpn_encrypted_64B                    n=200  mean=   10.344 median=    9.122 p95=   16.305 std=   4.167 min=    5.836 max=   34.972 ms
+BENCH,B3,rtt_vpn_encrypted_64B,200,10.3441,9.1215,16.3054,4.1674,5.8360,34.9720,ms
+  B3   added_latency_median_64B                        0.518 ms
+BENCH,B3,added_latency_median_64B,1,0.5185,0.5185,0.5185,0,0.5185,0.5185,ms
+  B3   added_latency_mean_64B                         -0.044 ms
+BENCH,B3,added_latency_mean_64B,1,-0.0439,-0.0439,-0.0439,0,-0.0439,-0.0439,ms
+  B3   rtt_plain_tcp_1023B                      n=200  mean=   12.020 median=   10.003 p95=   17.832 std=  14.868 min=    4.643 max=  215.040 ms
+BENCH,B3,rtt_plain_tcp_1023B,200,12.0203,10.0025,17.8325,14.8680,4.6430,215.0400,ms
+  B3   rtt_vpn_encrypted_1023B                  n=200  mean=   12.905 median=   12.005 p95=   20.854 std=   3.924 min=    6.583 max=   26.790 ms
+BENCH,B3,rtt_vpn_encrypted_1023B,200,12.9046,12.0050,20.8540,3.9239,6.5830,26.7900,ms
+  B3   added_latency_median_1023B                      2.002 ms
+BENCH,B3,added_latency_median_1023B,1,2.0025,2.0025,2.0025,0,2.0025,2.0025,ms
+  B3   added_latency_mean_1023B                        0.884 ms
+BENCH,B3,added_latency_mean_1023B,1,0.8843,0.8843,0.8843,0,0.8843,0.8843,ms
+
+------------------------------------------------------------------------------
+[B4a] MAXIMUM GOODPUT (30 s, 1,023-byte messages, up to 8 in flight, gateway-ACKed bytes only)
+------------------------------------------------------------------------------
+  B4a  messages_acked                               6011.000 count
+BENCH,B4a,messages_acked,1,6011.0000,6011.0000,6011.0000,0,6011.0000,6011.0000,count
+  B4a  max_goodput_application_data                 1638.436 kbps
+BENCH,B4a,max_goodput_application_data,1,1638.4355,1638.4355,1638.4355,0,1638.4355,1638.4355,kbps
+  B4a  messages_per_second                           200.200 msg/s
+BENCH,B4a,messages_per_second,1,200.1998,200.1998,200.1998,0,200.1998,200.1998,msg/s
+  B4a  rekeys_during_test                              5.000 count
+BENCH,B4a,rekeys_during_test,1,5.0000,5.0000,5.0000,0,5.0000,5.0000,count
+  B4a  failed                                          0.000 bool
+BENCH,B4a,failed,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,bool
+
+------------------------------------------------------------------------------
+[B4b] SUSTAINED FIXED RATE (30 s, 512 B every 40 ms = 102.4 kbps offered, sent on schedule)
+------------------------------------------------------------------------------
+  B4b  offered_rate                                  102.400 kbps
+BENCH,B4b,offered_rate,1,102.4000,102.4000,102.4000,0,102.4000,102.4000,kbps
+  B4b  delivered_rate_gateway_acked                  102.400 kbps
+BENCH,B4b,delivered_rate_gateway_acked,1,102.4000,102.4000,102.4000,0,102.4000,102.4000,kbps
+  B4b  messages_sent                                 750.000 count
+BENCH,B4b,messages_sent,1,750.0000,750.0000,750.0000,0,750.0000,750.0000,count
+  B4b  messages_acked                                750.000 count
+BENCH,B4b,messages_acked,1,750.0000,750.0000,750.0000,0,750.0000,750.0000,count
+  B4b  ack_latency_under_load                   n=750  mean=   14.068 median=   10.358 p95=   30.352 std=  11.275 min=    4.370 max=  121.392 ms
+BENCH,B4b,ack_latency_under_load,750,14.0684,10.3575,30.3518,11.2749,4.3700,121.3920,ms
+  B4b  rekeys_during_test                              0.000 count
+BENCH,B4b,rekeys_during_test,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  B4b  failed                                          0.000 bool
+BENCH,B4b,failed,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,bool
+
+------------------------------------------------------------------------------
+[B5] REKEY TIME (REKEY_REQ -> REKEY_RESP -> new keys installed), 20 runs
+------------------------------------------------------------------------------
+  ... 5/20 rekeys done
+  ... 10/20 rekeys done
+  ... 15/20 rekeys done
+  ... 20/20 rekeys done
+  B5   rekey_time                               n=20   mean=   49.050 median=   37.133 p95=  113.996 std=  32.924 min=   34.180 max=  169.467 ms
+BENCH,B5,rekey_time,20,49.0501,37.1330,113.9965,32.9235,34.1800,169.4670,ms
+
+------------------------------------------------------------------------------
+[B6] CPU LOAD OF THE WHOLE ESP32 (FreeRTOS idle-task run time, core 0 = Wi-Fi/TCP, core 1 = VPN)
+------------------------------------------------------------------------------
+  B6   cpu_idle_tunnel_core0                           0.637 %
+BENCH,B6,cpu_idle_tunnel_core0,1,0.6375,0.6375,0.6375,0,0.6375,0.6375,%
+  B6   cpu_idle_tunnel_core1                           1.267 %
+BENCH,B6,cpu_idle_tunnel_core1,1,1.2667,1.2667,1.2667,0,1.2667,1.2667,%
+  B6   cpu_idle_tunnel_average                         0.952 %
+BENCH,B6,cpu_idle_tunnel_average,1,0.9521,0.9521,0.9521,0,0.9521,0.9521,%
+  B6   cpu_normal_ping_core0                           0.911 %
+BENCH,B6,cpu_normal_ping_core0,1,0.9108,0.9108,0.9108,0,0.9108,0.9108,%
+  B6   cpu_normal_ping_core1                           1.398 %
+BENCH,B6,cpu_normal_ping_core1,1,1.3977,1.3977,1.3977,0,1.3977,1.3977,%
+  B6   cpu_normal_ping_average                         1.154 %
+BENCH,B6,cpu_normal_ping_average,1,1.1543,1.1543,1.1543,0,1.1543,1.1543,%
+  B6   cpu_sustained_512B_core0                        5.011 %
+BENCH,B6,cpu_sustained_512B_core0,1,5.0107,5.0107,5.0107,0,5.0107,5.0107,%
+  B6   cpu_sustained_512B_core1                       12.722 %
+BENCH,B6,cpu_sustained_512B_core1,1,12.7221,12.7221,12.7221,0,12.7221,12.7221,%
+  B6   cpu_sustained_512B_average                      8.866 %
+BENCH,B6,cpu_sustained_512B_average,1,8.8664,8.8664,8.8664,0,8.8664,8.8664,%
+
+------------------------------------------------------------------------------
+[B7] MEMORY AND FLASH
+------------------------------------------------------------------------------
+  B7   heap_total                                 283332.000 bytes
+BENCH,B7,heap_total,1,283332.0000,283332.0000,283332.0000,0,283332.0000,283332.0000,bytes
+  B7   heap_peak_used                             129252.000 bytes
+BENCH,B7,heap_peak_used,1,129252.0000,129252.0000,129252.0000,0,129252.0000,129252.0000,bytes
+  B7   heap_free_now                              182820.000 bytes
+BENCH,B7,heap_free_now,1,182820.0000,182820.0000,182820.0000,0,182820.0000,182820.0000,bytes
+  B7   task_stack_never_used                        3360.000 bytes
+BENCH,B7,task_stack_never_used,1,3360.0000,3360.0000,3360.0000,0,3360.0000,3360.0000,bytes
+  B7   flash_firmware_size                       1045904.000 bytes
+BENCH,B7,flash_firmware_size,1,1045904.0000,1045904.0000,1045904.0000,0,1045904.0000,1045904.0000,bytes
+
+==============================================================================
+BENCHMARK COMPLETE. Copy the BENCH,... lines into a .csv file to keep the results.

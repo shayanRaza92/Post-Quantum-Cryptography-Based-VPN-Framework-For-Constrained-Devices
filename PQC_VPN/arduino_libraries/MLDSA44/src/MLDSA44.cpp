@@ -17,10 +17,16 @@ int MLDSA44::generateKeypairFromSeed(uint8_t* pk, uint8_t* sk, const uint8_t* se
   return PQCP_MLDSA_NATIVE_MLDSA44_keypair_internal(pk, sk, seed);
 }
 
+// mldsa-native v2 always writes a signature of exactly SIGNATURE_SIZE bytes, so the
+// wrapper reports that length (the VPN code keeps its siglen argument).
 int MLDSA44::sign(uint8_t* sig, size_t* siglen, const uint8_t* msg, size_t msglen, const uint8_t* sk) {
-  return PQCP_MLDSA_NATIVE_MLDSA44_signature(sig, siglen, msg, msglen, nullptr, 0, sk);
+  int rc = PQCP_MLDSA_NATIVE_MLDSA44_signature(sig, msg, msglen, nullptr, 0, sk);
+  if (siglen) *siglen = rc == 0 ? SIGNATURE_SIZE : 0;
+  return rc;
 }
 
+// A signature of any other length is refused before the library is called.
 int MLDSA44::verify(const uint8_t* sig, size_t siglen, const uint8_t* msg, size_t msglen, const uint8_t* pk) {
-  return PQCP_MLDSA_NATIVE_MLDSA44_verify(sig, siglen, msg, msglen, nullptr, 0, pk);
+  if (siglen != SIGNATURE_SIZE) return -1;
+  return PQCP_MLDSA_NATIVE_MLDSA44_verify(sig, msg, msglen, nullptr, 0, pk);
 }

@@ -1,0 +1,3 @@
+algorithm,known_answer_test,runs_checked,runs_wrong,free_heap_before,free_heap_after
+X25519,PASS,1000,0,292200,291804
+ML-KEM-512,PASS,1000,0,291804,291804

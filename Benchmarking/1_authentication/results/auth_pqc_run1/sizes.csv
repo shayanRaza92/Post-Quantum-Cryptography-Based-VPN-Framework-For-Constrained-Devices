@@ -1,0 +1,2 @@
+Ed25519,pk=32,sk=64,sig_min=64,sig_max=64
+ML-DSA-44,pk=1312,sk=2560,sig_min=2420,sig_max=2420

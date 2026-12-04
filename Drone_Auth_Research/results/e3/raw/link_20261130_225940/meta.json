@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30T22:59:43",
+  "iface": "wlo1",
+  "drone_ip": "10.60.60.39",
+  "drone_id": "drone-01",
+  "runs": 100,
+  "styles": [
+    "udp",
+    "v2ext"
+  ],
+  "base_sizes": [
+    64
+  ],
+  "udp_max_one_packet": 1472,
+  "mav_payload": 255,
+  "gcs_wifi_power_save": "off",
+  "mutual": true,
+  "mutual_negative_tests": {
+    "Ed25519": "rejected",
+    "ECDSA-P256": "rejected",
+    "RSA-3072": "rejected",
+    "ML-DSA-44": "rejected",
+    "ML-DSA-65": "rejected",
+    "ML-DSA-87": "rejected"
+  },
+  "gcs_gap_ms": 2.0,
+  "seconds": 418.8,
+  "pymavlink": "2.4.50",
+  "mavlink_packets_parsed": 4900,
+  "mavlink_bad_packets": 0,
+  "git_commit": "f52afccb015c2aa0f77c3dfa7194eb766e208c0f"
+}

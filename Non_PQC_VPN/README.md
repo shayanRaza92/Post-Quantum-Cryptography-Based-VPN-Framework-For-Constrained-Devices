@@ -28,10 +28,7 @@ The algorithms used:
   * `authorized_devices.json`: the registered ESP32s: each device name with its public key. The gateway uses this key to check the device's signature.
 * `sequence_diagram.png`: a picture of every step, from connecting to disconnecting.
 * `screenshots/`: photos of the VPN running on three ESP32s.
-* `benchmarking/`: speed tests.
-  * `mutual_auth_benchmark/`: compares Ed25519, ECDSA P-256 and RSA-3072 on the ESP32.
-  * `key_exchange_benchmark/`: compares X25519, ECDH P-256 and DH-3072.
-  * `system_benchmark/`: tests the whole VPN from start to end, in the same way as the post-quantum VPN, so the two can be compared ([README](benchmarking/system_benchmark/README.md)).
+* Benchmarks are in [`../Benchmarking/`](../Benchmarking/README.md): Ed25519 vs. ECDSA P-256 vs. RSA-3072, X25519 vs. ECDH P-256 vs. DH-3072, and the whole-VPN test.
 
 Other projects built on this one:
 * [`../Non_PQC_VPN_ESP32_Gateway/`](../Non_PQC_VPN_ESP32_Gateway/README.md): the same VPN, but an ESP32 is the gateway instead of a laptop.
@@ -97,7 +94,8 @@ The ESP32 connects to the gateway on TCP port 9000. Then four messages are excha
 ### 1. Start the gateway (laptop)
 ```bash
 cd laptop_server
-python3 server.py
+(cd ../.. && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)   # only the first time: FYP/.venv
+../../.venv/bin/python server.py
 ```
 It prints the laptop's IP address and waits for ESP32s on port 9000.
 
@@ -120,8 +118,6 @@ The first time an ESP32 starts, it creates its own key and prints its **Device P
 
 ## Speed on the ESP32 (240 MHz)
 
-From the algorithm benchmarks in `benchmarking/`:
-* **Ed25519 sign + verify:** 29.35 ms. Uses no extra heap memory. The signature is 64 bytes.
-* **X25519 key exchange:** 25.57 ms on the ESP32 (8.48 ms to make the key + 17.09 ms to compute the secret), 0.79 ms on the laptop. Over Wi-Fi, the whole exchange takes about 39 ms. The key is 32 bytes.
-
-For the whole VPN (handshake, encrypted messages, CPU, memory), see the [system benchmark](benchmarking/system_benchmark/README.md).
+From [`../Benchmarking/`](../Benchmarking/README.md), median of 1,000 runs:
+* **Ed25519:** sign 9.4 ms + verify 19.8 ms. No heap used. The signature is 64 bytes.
+* **X25519:** 25.2 ms of ESP32 work per handshake (8.4 ms to make the key + 16.8 ms to work out the secret). The key is 32 bytes.

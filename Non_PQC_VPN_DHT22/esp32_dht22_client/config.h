@@ -4,11 +4,11 @@
 #include <Arduino.h>
 
 // --- Wi-Fi Network Credentials ---
-const char* const WIFI_SSID     = "Taqi's Phone";     // Name of your Wi-Fi network
-const char* const WIFI_PASSWORD = "taqi1234";      // Password of your Wi-Fi network
+const char* const WIFI_SSID     = "YOUR_WIFI_SSID";     // Name of your Wi-Fi network
+const char* const WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";      // Password of your Wi-Fi network
 
 // --- Server Network Settings ---
-const char* const GATEWAY_IP      = "10.164.82.253"; // IP address of your laptop running the server
+const char* const GATEWAY_IP      = "YOUR_LAPTOP_IP"; // IP address of your laptop running the server
 const uint16_t    GATEWAY_PORT    = 9000;             // Port number the server is listening on
 
 // --- Protocol Version & Algorithm Identifiers ---

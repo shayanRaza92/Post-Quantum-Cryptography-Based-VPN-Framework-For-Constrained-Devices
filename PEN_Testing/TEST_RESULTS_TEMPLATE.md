@@ -1,57 +1,43 @@
-# Test Results — <Test Name>
+# Test result: <test name>
 
-> Copy this file into the relevant `NN_*/reports/` folder (e.g.
-> `reports/2026-11-10_handshake_mitm.md`) and fill it in for each run.
+Copy this file into the test's `reports/` folder (for example `reports/2026-12-10_downgrade.md`) and fill it in for each run.
 
-## Run metadata
-
-| Field | Value |
-|-------|-------|
-| Test ID | e.g. 03-MITM-01 |
-| Test category | e.g. 03_Handshake_Protocol_Security |
-| Script / command | e.g. `python scripts/run_mitm_tamper.py --run` |
+| | |
+|---|---|
+| Test | e.g. 03, downgrade attack |
+| Command | e.g. `python scripts/run_downgrade_attack.py --run` |
 | Tester | |
-| Date / time | |
-| Target host:port | e.g. 192.168.50.10:9000 (LAB) |
-| Target commit | git hash of `PQC_VPN/` under test |
-| Authorised? | yes — lab network, own hardware |
-| Mode | dry-run / live |
+| Date and time | |
+| Target | e.g. 192.168.50.10:9000 (own lab gateway) |
+| VPN version | git commit of `PQC_VPN/` |
+| Mode | dry run / live |
 
-## Objective
+## What should happen
 
-<One or two sentences: which security property this run tests.>
-
-## Expected secure behaviour
-
-<Copy the "Expected secure behaviour" from the category README.>
+<Copy the secure answer from the test's README.>
 
 ## What was done
 
-<Steps actually performed, exact inputs, any manipulation applied.>
+<The exact steps and inputs.>
 
-## Observed result
+## What happened
 
-<Raw output summary. Attach full logs / pcap in this folder and reference the filename.>
+<A short summary of the output. Put full logs or captures in this folder and name them here.>
 
-## Verdict
+## Result
 
-- [ ] PASS — target behaved as the secure-behaviour spec requires
-- [ ] FAIL — vulnerability found (describe below)
-- [ ] INCONCLUSIVE — explain why
+- [ ] Pass
+- [ ] Fail (describe below)
+- [ ] Unclear (explain why)
 
-## Vulnerability (if FAIL)
+## If it failed
 
-| Field | Value |
-|-------|-------|
-| Description | |
-| Severity (CVSS / Low-Med-High-Crit) | |
-| Affected PQC_VPN file(s) | |
-| Root cause | |
-| Recommended fix | |
-
-## Evidence / metrics collected
-
-- Files attached: <pcap, logs, screenshots>
-- Metrics: <e.g. handshakes accepted vs. rejected, CPU %, connections held, timing>
+| | |
+|---|---|
+| What is wrong | |
+| How serious (low / medium / high / critical) | |
+| Files affected | |
+| Cause | |
+| Fix | |
 
 ## Notes

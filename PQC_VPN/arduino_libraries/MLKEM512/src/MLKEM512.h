@@ -2,7 +2,7 @@
 #define MLKEM512_ARDUINO_H
 
 // ============================================================================
-// MLKEM512: Arduino/ESP32 wrapper for NIST FIPS 203 ML-KEM-512 (mlkem-native v2.0.0)
+// MLKEM512: Arduino/ESP32 wrapper for NIST FIPS 203 ML-KEM-512 (mlkem-native v2.1.0)
 // Mirrors the static-class style of the MLDSA44 wrapper used by the PQC VPN.
 //
 //   Encapsulation key (ek) : 800 bytes   (ByteEncode12(t_hat) 768 B || rho 32 B)

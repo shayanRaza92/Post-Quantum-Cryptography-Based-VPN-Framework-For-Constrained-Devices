@@ -1,0 +1,14 @@
+algorithm,operation,stack_bytes,peak_heap_bytes
+_calibration,16384_byte_array,16400,
+X25519,keygen,1200,0
+X25519,respond,1200,0
+X25519,finish,1024,0
+ML-KEM-512,keygen,9696,0
+ML-KEM-512,respond,12320,0
+ML-KEM-512,finish,13024,0
+ML-KEM-768,keygen,14048,0
+ML-KEM-768,respond,17200,0
+ML-KEM-768,finish,18224,0
+ML-KEM-1024,keygen,19424,0
+ML-KEM-1024,respond,23088,0
+ML-KEM-1024,finish,24592,0

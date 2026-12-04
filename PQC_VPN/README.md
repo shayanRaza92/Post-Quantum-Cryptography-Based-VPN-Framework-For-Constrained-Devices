@@ -16,8 +16,6 @@ The handshake works exactly like the classical one: four messages, both sides pr
 
 AES-256 is already considered safe against quantum computers, so the encryption of the messages stays the same.
 
-> An older version in this folder used ML-DSA-44 together with the classical X25519 key exchange and sent messages without encryption. It was replaced by this version. It can still be found in the git history (commit `3952522`).
-
 ![Sequence diagram](sequence_diagram.png)
 
 ---
@@ -25,7 +23,7 @@ AES-256 is already considered safe against quantum computers, so the encryption 
 ## What is in this folder
 
 * `esp32_client/`: the code for the ESP32 (Arduino IDE).
-  * `esp32_client.ino`: Wi-Fi, connecting (and trying again if it fails), sending pings. It runs in its own task with a **64 KB stack**. ML-DSA-44 signing needs about 15 KB of stack (measured: 15,476 B; the whole task uses about 16 KB), so 64 KB leaves a large safety margin.
+  * `esp32_client.ino`: Wi-Fi, connecting (and trying again if it fails), sending pings. It runs in its own task with a **64 KB stack**. ML-DSA-44 signing needs about 12 KB of it, so there is a large safety margin.
   * `AuthManager`: the handshake (ML-DSA-44 + ML-KEM-512).
   * `DeviceIdentity`: the ESP32's own ML-DSA-44 key, saved in flash.
   * `SecureTunnel`: encryption of messages (AES-256-GCM, on the ESP32's built-in AES hardware).
@@ -41,11 +39,10 @@ AES-256 is already considered safe against quantum computers, so the encryption 
   * `build_native_libs.sh` and `host_shim/`: build the two C libraries for the laptop, **offline**, from `arduino_libraries/`.
   * `requirements.txt`: the Python package needed (`cryptography`).
 * `arduino_libraries/`: the two post-quantum libraries, used by both the ESP32 and the laptop.
-  * `MLKEM512/`: ML-KEM-512, made from [mlkem-native](https://github.com/pq-code-package/mlkem-native) v2.0.0.
-  * `MLDSA44/`: ML-DSA-44, made from mldsa-native v1.0.0-beta2.
+  * `MLKEM512/`: ML-KEM-512, made from [mlkem-native](https://github.com/pq-code-package/mlkem-native) v2.1.0.
+  * `MLDSA44/`: ML-DSA-44, made from [mldsa-native](https://github.com/pq-code-package/mldsa-native) v2.1.0.
 * `sequence_diagram.png`: a picture of every step.
-* `benchmarking/mutual_auth_benchmark/`: compares Ed25519 and ML-DSA-44 on the ESP32 ([README](benchmarking/mutual_auth_benchmark/README.md)).
-* `benchmarking/system_benchmark/`: tests the whole VPN and compares classical with post-quantum side by side ([README](benchmarking/system_benchmark/README.md)).
+* Benchmarks are in [`../Benchmarking/`](../Benchmarking/README.md): the algorithm tests on the ESP32 and the whole-VPN comparison of classical with post-quantum.
 
 ---
 
@@ -128,8 +125,8 @@ Every ESP32 gets **its own thread** on the gateway, so a problem with one device
 ```bash
 cd PQC_VPN/laptop_server
 ./build_native_libs.sh      # builds libmlkem512.so and libmldsa44.so (no internet needed)
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # only the first time
-.venv/bin/python server.py
+(cd ../.. && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)   # only the first time: FYP/.venv
+../../.venv/bin/python server.py
 ```
 The `.so` files are not stored in git, so build them on each laptop. The gateway prints its IP and waits on port **9000**.
 
@@ -158,11 +155,10 @@ The first time an ESP32 starts, it creates its ML-DSA-44 key, saves it in flash,
 * **Random numbers on the ESP32:** both libraries take their random numbers from the ESP32's hardware random number generator (`esp_fill_random()`). The library settings that were changed for this project are marked `[ESP32 VPN]` in the `*_native_config.h` files.
 * **Random numbers on the laptop:** `build_native_libs.sh` builds the *same* C code with the *same* settings. The only difference is that `host_shim/` takes random numbers from the operating system instead of the ESP32 hardware.
 * **Memory:** the ML-KEM data (about 6.5 KB) is kept in a global object, not on the stack. The libraries never use `malloc`. ML-DSA-44 signing is the step that needs the most stack.
-* **Library source:** only the plain C files of mlkem-native v2.0.0 are included, with its original license (`LICENSE.mlkem-native`).
+* **Library source:** only the plain C files of mlkem-native v2.1.0 and mldsa-native v2.1.0 are included, with their original licenses (`LICENSE.mlkem-native`, `LICENSE.mldsa-native`).
 
 ## How it was tested
-* **Correct results:** our ML-KEM-512 and ML-DSA-44 libraries give exactly the same output as two independent reference programs (kyber-py and dilithium-py) in 1,000 random tests (9,000 / 9,000 checks). See the [system benchmark](benchmarking/system_benchmark/README.md).
-* **Same gateway key as before:** the libraries built with `build_native_libs.sh` create the same gateway key as the earlier library, so the key in `config.h` did not have to change.
+* **Correct results:** our ML-KEM-512 and ML-DSA-44 libraries give exactly the same output as two independent reference programs (kyber-py and dilithium-py) in random tests. See [Part D of the whole-VPN benchmark](../Benchmarking/4_whole_vpn/README.md).
 * **Rekeying, 12 / 12 tests passed** against the real gateway:
   * Two rekeys in a row work, and data keeps flowing after each one.
   * A message sent with the old key after a rekey is rejected.
@@ -177,5 +173,4 @@ The first time an ESP32 starts, it creates its ML-DSA-44 key, saves it in flash,
   * A broken `authorized_devices.json` keeps everyone connected, and a removed device is disconnected while the others stay.
   * The gateway survives an error while starting a connection.
   * The printouts of different devices never mix.
-* **ESP32 code:** builds without any warnings, and uses 79% of the flash.
 * **Real hardware:** an ESP32 and the laptop (over a phone hotspot) completed the full handshake, got the same `K_session` on both sides, and exchanged more than 50 encrypted messages.

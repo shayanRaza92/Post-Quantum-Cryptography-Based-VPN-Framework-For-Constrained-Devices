@@ -1,0 +1,13 @@
+algorithm,style,largest_tested_one_packet_B,smallest_tested_split_B
+Ed25519,udp,64,
+Ed25519,v2ext,64,
+ECDSA-P256,udp,64,
+ECDSA-P256,v2ext,64,
+RSA-3072,udp,64,
+RSA-3072,v2ext,0,64
+ML-DSA-44,udp,0,64
+ML-DSA-44,v2ext,0,64
+ML-DSA-65,udp,0,64
+ML-DSA-65,v2ext,0,64
+ML-DSA-87,udp,0,64
+ML-DSA-87,v2ext,0,64

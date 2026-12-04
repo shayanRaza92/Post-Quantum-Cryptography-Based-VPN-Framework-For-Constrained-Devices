@@ -13,7 +13,8 @@
 local p = Proto("droneauth", "Drone Authentication (Step 3)")
 
 local TYPES = { [1] = "HELLO", [2] = "GETKEY", [3] = "PUBKEY", [4] = "CHALLENGE", [5] = "AUTH",
-                [6] = "RESULT", [7] = "STAT", [8] = "DONE" }
+                [6] = "RESULT", [7] = "STAT", [8] = "DONE", [9] = "GCSKEY", [10] = "GCSKEY_OK",
+                [11] = "DCHALLENGE", [12] = "GCSAUTH", [13] = "DRESULT" }
 local ALGS = { [0] = "Ed25519", [1] = "ECDSA P-256", [2] = "RSA-3072", [3] = "ML-DSA-44",
                [4] = "ML-DSA-65", [5] = "ML-DSA-87" }
 local STYLES = { [0] = "udp", [1] = "mav", [2] = "tunnel", [3] = "v2ext" }
@@ -96,13 +97,16 @@ function p.dissector(buf, pinfo, tree)
           or string.format("WRONG (expected 0x%04x)", want))
       end
     end
+    -- system id 1 = drone (AUTH), 255 = ground station (GCSAUTH, mutual authentication)
+    local from_gcs = buf(5, 1):uint() == 255
+    local what = from_gcs and "GCSAUTH" or "AUTH"
     local t = tree:add(p, buf(15, 5), "Drone Authentication fragment")
     t:add(f.mav_msg, MAVLINK_MSG[msgid] or tostring(msgid))
-    t:add(f.type, 5); t:add(f.seq, buf(15, 2))
+    t:add(f.type, from_gcs and 12 or 5); t:add(f.seq, buf(15, 2))
     t:add(f.frame_idx, buf(17, 1)); t:add(f.frame_count, buf(18, 1)); t:add(f.frag_len, buf(19, 1))
     pinfo.cols.protocol = "MAVLink 2"
-    pinfo.cols.info = string.format("%s  AUTH seq=%d  part %d/%d (%d B of the signed message)",
-      MAVLINK_MSG[msgid] or tostring(msgid), buf(15, 2):uint(), buf(17, 1):uint() + 1, buf(18, 1):uint(),
+    pinfo.cols.info = string.format("%s  %s seq=%d  part %d/%d (%d B of the signed message)",
+      MAVLINK_MSG[msgid] or tostring(msgid), what, buf(15, 2):uint(), buf(17, 1):uint() + 1, buf(18, 1):uint(),
       buf(19, 1):uint())
     return
   end

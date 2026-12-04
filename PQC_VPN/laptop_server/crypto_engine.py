@@ -28,20 +28,22 @@ def _load_mldsa44_lib():
     ]
     lib.PQCP_MLDSA_NATIVE_MLDSA44_keypair_internal.restype = ctypes.c_int
 
-    # int PQCP_MLDSA_NATIVE_MLDSA44_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen,
+    # mldsa-native v2.1.0: the signature is always SIGNATURE_LENGTH bytes, so there is no siglen.
+    # int PQCP_MLDSA_NATIVE_MLDSA44_signature(uint8_t *sig, const uint8_t *m, size_t mlen,
     #                                         const uint8_t *ctx, size_t ctxlen, const uint8_t *sk)
     lib.PQCP_MLDSA_NATIVE_MLDSA44_signature.argtypes = [
-        ctypes.c_char_p, ctypes.POINTER(ctypes.c_size_t),
+        ctypes.c_char_p,
         ctypes.c_char_p, ctypes.c_size_t,
         ctypes.c_char_p, ctypes.c_size_t,
         ctypes.c_char_p
     ]
     lib.PQCP_MLDSA_NATIVE_MLDSA44_signature.restype = ctypes.c_int
 
-    # int PQCP_MLDSA_NATIVE_MLDSA44_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen,
+    # int PQCP_MLDSA_NATIVE_MLDSA44_verify(const uint8_t *sig, const uint8_t *m, size_t mlen,
     #                                      const uint8_t *ctx, size_t ctxlen, const uint8_t *pk)
+    # (the caller must check that sig is exactly SIGNATURE_LENGTH bytes)
     lib.PQCP_MLDSA_NATIVE_MLDSA44_verify.argtypes = [
-        ctypes.c_char_p, ctypes.c_size_t,
+        ctypes.c_char_p,
         ctypes.c_char_p, ctypes.c_size_t,
         ctypes.c_char_p, ctypes.c_size_t,
         ctypes.c_char_p
@@ -261,14 +263,13 @@ class GatewayCrypto:
         """Signs 32-byte Server Transcript digest using server's ML-DSA-44 secret key (2,420B signature)."""
         digest = self.build_server_transcript(msg1, server_nonce, kem_ciphertext)
         sig_buf = ctypes.create_string_buffer(SIGNATURE_LENGTH)
-        sig_len = ctypes.c_size_t(0)
         rc = _MLDSA_LIB.PQCP_MLDSA_NATIVE_MLDSA44_signature(
-            sig_buf, ctypes.byref(sig_len),
+            sig_buf,
             digest, len(digest),
             None, 0,
             self._secret_bytes
         )
-        if rc != 0 or sig_len.value != SIGNATURE_LENGTH:
+        if rc != 0:
             raise RuntimeError(f"ML-DSA-44 server signing failed (rc={rc})")
         return sig_buf.raw
 
@@ -279,7 +280,7 @@ class GatewayCrypto:
             return False
         digest = self.build_client_transcript(msg1, msg2)
         rc = _MLDSA_LIB.PQCP_MLDSA_NATIVE_MLDSA44_verify(
-            signature_bytes, len(signature_bytes),
+            signature_bytes,
             digest, len(digest),
             None, 0,
             client_public_bytes

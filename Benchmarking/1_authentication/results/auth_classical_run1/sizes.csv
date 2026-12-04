@@ -1,0 +1,3 @@
+Ed25519,pk=32,sk=64,sig_min=64,sig_max=64
+ECDSA-P256,pk=65,sk=32,sig_min=69,sig_max=72
+RSA-3072,pk=384,sk=1766,sig_min=384,sig_max=384

@@ -1,0 +1,11 @@
+algorithm,operation,stack_bytes,peak_heap_bytes
+_calibration,16384_byte_array,16196,
+X25519,keygen,1200,0
+X25519,respond,1200,0
+X25519,finish,976,0
+ECDH-P256,keygen,1184,3340
+ECDH-P256,respond,1344,3432
+ECDH-P256,finish,1188,3416
+DH-3072,keygen,420,1260
+DH-3072,respond,420,1680
+DH-3072,finish,388,1680

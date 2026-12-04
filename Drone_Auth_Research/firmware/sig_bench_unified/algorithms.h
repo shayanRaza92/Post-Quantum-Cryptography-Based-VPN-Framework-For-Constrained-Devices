@@ -28,6 +28,12 @@ struct SigAlgorithm {
   // Step 3 only: copy the public key (raw encoding, pk_bytes long) to out. nullptr when
   // ENABLE_LINK_TEST is 0. RSA: the 384-byte modulus (e = 65537).
   size_t (*export_pk)(uint8_t* out, size_t max);
+  // Mutual authentication (Step 3): the public key of ANOTHER party (the ground station), same raw
+  // encoding as export_pk. set_peer_pk loads it ONCE (parsing, RSA/ECDSA key setup), when it is
+  // registered; verify_peer then checks a signature with the loaded key, as a drone that keeps the
+  // ground station's key would. 0 = success / valid. nullptr when ENABLE_LINK_TEST is 0.
+  int (*set_peer_pk)(const uint8_t* pk, size_t pklen);
+  int (*verify_peer)(const uint8_t* m, size_t len, const uint8_t* sig, size_t siglen);
 };
 
 // Set up shared state (random generator for mbedTLS, libsodium). Returns false on error.

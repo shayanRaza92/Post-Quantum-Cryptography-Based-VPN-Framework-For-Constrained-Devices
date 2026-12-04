@@ -1,5 +1,4 @@
 #include <WiFi.h>          // Library to connect the ESP32 to your local Wi-Fi router
-#define MLD_CONFIG_API_NO_SUPERCOP
 #include <sodium.h>        // Libsodium cryptography library for SHA-256/HMAC-SHA256 & memzero
 #include <MLDSA44.h>       // NIST FIPS 204 ML-DSA-44 post-quantum digital signatures
 #include <MLKEM512.h>      // NIST FIPS 203 ML-KEM-512 post-quantum key encapsulation (mlkem-native)

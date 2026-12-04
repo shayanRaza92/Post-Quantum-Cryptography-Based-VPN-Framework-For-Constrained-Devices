@@ -1,0 +1,11 @@
+algorithm,operation,stack_bytes,peak_heap_bytes
+_calibration,16384_byte_array,16196,
+Ed25519,keygen,1072,0
+Ed25519,sign,1504,0
+Ed25519,verify,3344,0
+ECDSA-P256,keygen,1332,3392
+ECDSA-P256,sign,1876,3808
+ECDSA-P256,verify,1584,4040
+RSA-3072,keygen,1040,5688
+RSA-3072,sign,1072,8884
+RSA-3072,verify,692,2100

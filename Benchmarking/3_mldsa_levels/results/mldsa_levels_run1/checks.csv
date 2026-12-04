@@ -1,0 +1,5 @@
+algorithm,known_answer_test,runs_checked,runs_wrong,free_heap_before,free_heap_after
+Ed25519,PASS,1000,0,279668,279316
+ML-DSA-44,PASS,1000,0,279316,279272
+ML-DSA-65,PASS,1000,0,279272,279228
+ML-DSA-87,PASS,1000,0,279228,279184

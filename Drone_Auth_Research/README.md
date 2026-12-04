@@ -158,6 +158,15 @@ Wireshark (`dumpcap`) records every packet. From the capture we measure, for eac
 3. Terminal 2: `tools/.venv/bin/python tools/gcs_link_test.py --iface wlo1 --runs 100 --styles tunnel,v2ext --sizes 64,1024`
 4. `python3 tools/analyze_link.py results/e3/raw/link_<date>_<time>` (adds a radio table calculated from the real MAVLink packet bytes)
 
+**Mutual authentication run (the ground station also proves itself to the drone, about 15 minutes):**
+1. Upload the current firmware (it contains the mutual messages) and start the drone as in steps 1-2 above. Check first: `powerprofilesctl get` shows `performance` and `iwconfig wlo1` shows `Power Management:off`.
+2. Terminal 2: `tools/.venv/bin/python tools/gcs_link_test.py --iface wlo1 --runs 100 --styles udp,v2ext --sizes 64 --mutual`
+   Only the sizes given with `--sizes` are tested (no automatic one-packet-limit sizes). Packets to the drone are sent 2 ms apart (`--gcs-gap-ms`), because the ESP32 queues at most 6 incoming UDP datagrams per socket.
+   For each algorithm the ground station makes its own key pair and registers the public key with the drone (`GCSKEY`); the drone loads it once (`set_peer_pk`) and verifies every GCS signature with the loaded key. One warm-up sends a deliberately corrupted ground-station signature: the drone must answer "rejected" (printed, and stored in `meta.json` as `mutual_negative_tests`). Then, after every normal AUTH, the drone sends its own 32-byte challenge (`DCHALLENGE`), the ground station signs it (`GCSAUTH`: in pieces of at most 1,400 B over UDP, because this ESP32 build cannot reassemble IP fragments, or as real MAVLink 2 packets with system id 255), and the drone verifies it with the registered key and reports the verdict and its timings (`DRESULT`).
+3. `python3 tools/analyze_link.py results/e3/raw/link_<date>_<time>` then `python3 tools/analyze_mutual.py results/e3/raw/link_<date>_<time>` (writes `mutual_summary.csv`: one-way and mutual time with 95% CI, drone verification time, ground-station packets, and the air time of both signed messages).
+
+To test the ground-station program without the ESP32: `tools/.venv/bin/python tools/fake_drone_mutual.py &` and then the command of step 2 with `--no-capture --runs 3` (a pretend drone on the laptop; its times mean nothing, delete that run folder afterwards).
+
 To look at the packets in Wireshark with readable names: `wireshark -X lua_script:tools/wireshark/drone_auth.lua results/e3/raw/link_<date>_<time>/capture.pcapng`
 
 For a real MAVLink 2 run the same plug-in decodes every TUNNEL / V2_EXTENSION packet field by field (header, message ID, payload fields) and recomputes its MAVLink checksum, then names the authentication fragment it carries. Filter one authentication with e.g. `droneauth.seq == 1829 && droneauth.type != 7`. (`tools/wireshark/mavlink_2_common.lua` is the full MAVLink dissector generated with pymavlink's `mavgen`, kept for reference; it is not needed.)
@@ -170,9 +179,10 @@ Afterwards set `ENABLE_LINK_TEST` back to `0` and the Wi-Fi password back to the
 
 Three diagrams that show who sends what, in which order, with the numbers measured in Steps 1–3 written on them:
 
-* **fig8**: one authentication (challenge, sign, send, verify, result) with the time and size of each part.
-* **fig9**: the same authentication as real packets, Ed25519 (1 frame) against ML-DSA-44 (10 frames), with times from the Step 3 Wireshark recording.
+* **fig8**: one authentication (challenge, sign, send, verify, result), steps only; the measured times and sizes are in the tables.
+* **fig9**: the same authentication as real MAVLink 2 V2_EXTENSION packets, Ed25519 (1 packet) against ML-DSA-44 (11 packets), with times from the Wireshark recording.
 * **fig10**: where signatures are used in a whole drone mission (registration, before take-off, signed commands, signed sensor data).
+* **fig_system** (`python3 tools/draw_system_figure.py`): the system figure of the paper, the drone (ESP32) and the ground station (laptop) with the authentication steps between them. Written as `fig_system.drawio` (open and edit at app.diagrams.net, export with File > Export as > PDF, Crop ticked) and as `fig_system.pdf` (printed by Google Chrome) for the paper.
 
 To draw them again: `python3 tools/draw_sequence_diagrams.py` (writes PDF and PNG to `results/e4/figures/`). The explanation is in `results/e4/report/step4_progress_report.pdf`.
 

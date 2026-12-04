@@ -4,15 +4,14 @@
     python3 tools/draw_sequence_diagrams.py
 
 Writes to results/e4/figures/ (PDF for the paper, PNG for viewing):
-  fig8_seq_authentication   the challenge-response authentication tested in Step 3
-  fig9_seq_packets          one real authentication as packets: Ed25519 vs ML-DSA-44
-                            (MAVLink-sized frames; times from the Step 3 Wireshark recording)
+  fig8_seq_authentication   the challenge-response protocol of Step 3 (steps only; the measured
+                            times and sizes are in the paper's tables, not in the figure)
+  fig9_seq_packets          one real authentication as real MAVLink 2 V2_EXTENSION packets:
+                            Ed25519 (1 packet) vs ML-DSA-44 (11 packets), times from the Wireshark
+                            recording of run link_20261128_004020
   fig10_seq_mission         where authentication fits in a drone mission
 
-The numbers on the arrows are measured values: signing times are the Step 1 medians
-(1,000 runs). Packet sizes and the per-packet times of fig9 come from the Step 3 run
-link_20261124_210648; the challenge-to-verified medians of fig8 from the 100-run
-run link_20261127_231755 (the packet sizes are identical in both).
+fig8 and fig9 are drawn at IEEE column width (3.5 in), so their text prints at 7-9 pt.
 """
 from pathlib import Path
 
@@ -82,66 +81,87 @@ class Diagram:
         plt.close(self.fig)
 
 
+def _lanes(ax, xs, names, top, bottom, fs=8):
+    """Name boxes and dashed lifelines, in inch coordinates."""
+    for x, name in zip(xs, names):
+        w = 0.075 * len(name) + 0.25
+        ax.add_patch(FancyBboxPatch((x - w / 2, top - 0.3), w, 0.3, boxstyle="round,pad=0.02",
+                                    fc=SOFT, ec=INK2, lw=0.8))
+        ax.text(x, top - 0.15, name, ha="center", va="center", fontsize=fs, weight="bold", color=INK)
+        ax.plot([x, x], [top - 0.3, bottom], color=INK2, lw=0.7, ls=(0, (4, 3)), zorder=0)
+
+
+def _arrow(ax, x0, x1, y, label, color, dashed=False, fs=8, bold=True):
+    ax.annotate("", xy=(x1, y), xytext=(x0, y),
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=1.2, shrinkA=0, shrinkB=0,
+                                ls=(0, (4, 2)) if dashed else "-"))
+    ax.text((x0 + x1) / 2, y + 0.04, label, ha="center", va="bottom", fontsize=fs,
+            weight="bold" if bold else "normal", color=INK)
+
+
+def _box(ax, xc, y, text, w, fs=8):
+    ax.add_patch(FancyBboxPatch((xc - w / 2, y - 0.14), w, 0.28, boxstyle="round,pad=0.02",
+                                fc="white", ec=INK2, lw=0.8))
+    ax.text(xc, y, text, ha="center", va="center", fontsize=fs, color=INK)
+
+
 def fig8():
-    d = Diagram(7.0, 5.45, {"Drone (ESP32)": 1.6, "Ground station": 5.4})
-    D, G = "Drone (ESP32)", "Ground station"
-    d.phase(-1.0, -1.88, "Before flight: registration (once)")
-    d.arrow(D, G, -1.47, "Public key of the drone", "Ed25519 32 B · ECDSA 65 B · RSA 384 B · ML-DSA-44 1,312 B · "
-            "ML-DSA-87 2,592 B\n(Step 3: sent on request; in practice stored when the drone is registered)",
-            dashed=True, color=INK2)
-    d.phase(-1.98, -5.08, "Authentication (measured in Step 3)")
-    d.arrow(G, D, -2.45, "1  CHALLENGE", "fresh 32-byte random number (72 B on the network)", color=BLUE)
-    d.note(D, -2.82, "2  Build  M = header | challenge | drone ID | clock | data\n"
-                     "    Sign:  sig = Sign(secret key, M)\n"
-                     "    Ed25519 9.4 ms · ML-DSA-44 55 ms (up to 486 ms) · RSA 373 ms",
-           width=4.15, side="right")
-    d.arrow(D, G, -3.72, "3  AUTH = M | sig", "64 B of data:  Ed25519 168 B in 1 packet  ·  ML-DSA-44 2,544 B in "
-            "2 Wi-Fi packets\n(11 real MAVLink 2 V2_EXTENSION packets, or 21 TUNNEL packets)", color=ORANGE)
-    d.note(G, -4.18, "4  Check: challenge is the one sent\n    Verify(public key, M, sig): under 1.2 ms (laptop)",
-           width=3.05, side="left")
-    d.arrow(G, D, -4.85, "5  RESULT", "accepted / rejected (41 B)", color=BLUE)
-    d.ax.text(3.5, -5.3, "Challenge to verified signature (Wi-Fi, UDP, 64 B of data, median of 100):  "
-              "Ed25519 17.8 ms  ·  ML-DSA-44 65.4 ms  ·  RSA-3072 389 ms",
-              ha="center", va="center", fontsize=7, color=INK, bbox=dict(fc="white", ec="none", pad=0.6))
-    d.save("fig8_seq_authentication")
+    """The protocol only, drawn at IEEE column width (3.5 in) so the text prints at 8 pt.
+    Times and sizes are in Tables III-V of the paper, not in the figure."""
+    W, H = 3.5, 2.75
+    fig, ax = plt.subplots(figsize=(W, H))
+    ax.set_xlim(0, W); ax.set_ylim(-H, 0); ax.axis("off")
+    xd, xg = 0.75, 2.6
+    _lanes(ax, (xd, xg), ("Drone", "GCS"), -0.02, -2.6)
+    _arrow(ax, xd, xg, -0.62, "public key (once)", INK2, dashed=True, bold=False)
+    _arrow(ax, xg, xd, -0.98, "1  CHALLENGE (32 B)", BLUE)
+    _box(ax, xd, -1.3, r"2  $\sigma$ = Sign($sk$, $M$)", 1.3)
+    _arrow(ax, xd, xg, -1.72, r"3  AUTH = $M \parallel \sigma$", ORANGE)
+    _box(ax, xg, -2.04, r"4  Verify($pk$, $M$, $\sigma$)", 1.4)
+    _arrow(ax, xg, xd, -2.45, "5  RESULT", BLUE)
+    # T_auth bracket on the GCS side: challenge sent -> signature verified
+    xb = 3.38
+    ax.plot([xb - 0.06, xb, xb, xb - 0.06], [-0.98, -0.98, -2.18, -2.18], color=INK2, lw=0.8)
+    ax.text(xb + 0.05, -1.58, r"$T_{\mathrm{auth}}$", ha="left", va="center", fontsize=8, color=INK)
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / "fig8_seq_authentication.pdf")
+    fig.savefig(OUT / "fig8_seq_authentication.png")
+    plt.close(fig)
 
 
 def fig9():
-    """Two real exchanges side by side: real MAVLink 2 V2_EXTENSION packets, 64 B of data, not to scale.
-    Median examples from the 100-run real-MAVLink run link_20261128_004020 (seq 249 and 1829)."""
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.3))
-    cases = [("Ed25519", [("0.00 ms", "CHALLENGE", "G"), ("18.03 ms", "AUTH: V2_EXTENSION (162 B)", "D"),
-                          ("18.27 ms", "RESULT", "G")], "1 MAVLink 2 packet, 162 B:\n28 ms at 57,600 baud"),
-             ("ML-DSA-44", [("0.00 ms", "CHALLENGE", "G"), ("62.43 ms", "AUTH 1/11 (266 B)", "D"),
-                            ("", "packet 2/11", "D"), ("", "packet 3/11", "D"), ("", "...", "dots"),
-                            ("", "packet 10/11", "D"), ("65.19 ms", "AUTH 11/11 (78 B)", "D"),
-                            ("65.40 ms", "RESULT", "G")], "11 MAVLink 2 packets, 2,738 B:\n475 ms at 57,600 baud")]
+    """One real authentication each, as captured (real MAVLink 2 V2_EXTENSION packets, 64 B of data),
+    drawn at IEEE column width (3.5 in). Median examples from run link_20261128_004020 (seq 249, 1829).
+    Times (ms) are from the Wireshark recording, challenge = 0. Not to scale."""
+    W, H = 3.5, 2.55
+    fig, axes = plt.subplots(1, 2, figsize=(W, H))
+    fig.subplots_adjust(left=0, right=1, bottom=0, top=1, wspace=0.04)
+    cases = [("Ed25519", [("0", "CHALLENGE", "G"), ("18.0", "AUTH", "D"), ("18.3", "RESULT", "G")],
+              "1 packet, 162 B"),
+             ("ML-DSA-44", [("0", "CHALLENGE", "G"), ("62.4", "AUTH 1/11", "D"), ("", "2/11", "D"),
+                            ("", None, "dots"), ("", "10/11", "D"), ("65.2", "AUTH 11/11", "D"),
+                            ("65.4", "RESULT", "G")], "11 packets, 2,738 B")]
+    w = W / 2
     for ax, (alg, events, footer) in zip(axes, cases):
-        ax.set_xlim(0, 3.6)
-        ax.set_ylim(-3.35, 0.4)
-        ax.axis("off")
-        xd, xg = 0.85, 2.85
-        for x, name in ((xd, "Drone"), (xg, "Ground station")):
-            ax.add_patch(FancyBboxPatch((x - 0.68, -0.42), 1.36, 0.34, boxstyle="round,pad=0.02", fc=SOFT, ec=INK2, lw=0.8))
-            ax.text(x, -0.25, name, ha="center", va="center", fontsize=7.5, weight="bold")
-            ax.plot([x, x], [-0.42, -2.85], color=INK2, lw=0.7, ls=(0, (4, 3)), zorder=0)
-        ax.text((xd + xg) / 2, 0.3, alg, ha="center", va="top", fontsize=9, weight="bold", color=INK)
-        y = -0.72
-        step = 2.0 / max(len(events) - 1, 1)
-        for t, label, who in events:
+        ax.set_xlim(0, w); ax.set_ylim(-H, 0); ax.axis("off")
+        xd, xg = 0.66, 1.45
+        ax.text((xd + xg) / 2, -0.02, alg, ha="center", va="top", fontsize=9, weight="bold", color=INK)
+        _lanes(ax, (xd, xg), ("Drone", "GCS"), -0.27, -2.15, fs=7.5)
+        ax.text(0.02, -0.6, "ms", ha="left", va="center", fontsize=7, color=INK2)
+        y0, y1 = -0.83, -2.05
+        step = (y0 - y1) / (len(cases[1][1]) - 1)
+        # Ed25519 rows are spread over the same height as ML-DSA-44 rows
+        stride = (len(cases[1][1]) - 1) / (len(events) - 1)
+        for i, (t, label, who) in enumerate(events):
+            y = y0 - i * stride * step
             if who == "dots":
-                ax.text((xd + xg) / 2, y + 0.02, "⋮", ha="center", va="center", fontsize=9, color=INK2)
-            else:
-                x0, x1, col = (xg, xd, BLUE) if who == "G" else (xd, xg, ORANGE)
-                ax.annotate("", xy=(x1, y), xytext=(x0, y),
-                            arrowprops=dict(arrowstyle="-|>", color=col, lw=1.0, shrinkA=0, shrinkB=0))
-                ax.text((xd + xg) / 2, y + 0.03, label, ha="center", va="bottom", fontsize=6.3, color=INK)
-                if t:
-                    ax.text(0.12, y, t, ha="left", va="center", fontsize=6, color=INK2)
-            y -= step
-        ax.text((xd + xg) / 2, -3.15, footer, ha="center", va="center", fontsize=6.8, color=INK, linespacing=1.3)
-    fig.text(0.5, 0.005, "Real MAVLink 2 packets (official C library), times from the Wireshark recording (challenge leaving "
-             "the ground station = 0).\nRadio times: calculated from the captured MAVLink 2 packet bytes (10 bits per byte).", linespacing=1.4, ha="center", va="bottom", fontsize=6.3, color=INK2)
+                ax.text((xd + xg) / 2, y, "⋮", ha="center", va="center", fontsize=9, color=INK2)
+                continue
+            x0, x1, col = (xg, xd, BLUE) if who == "G" else (xd, xg, ORANGE)
+            _arrow(ax, x0, x1, y, label, col, fs=7, bold=False)
+            if t:
+                ax.text(0.02, y, t, ha="left", va="center", fontsize=7, color=INK2)
+        ax.text((xd + xg) / 2, -2.38, footer, ha="center", va="center", fontsize=8, weight="bold", color=INK)
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "fig9_seq_packets.pdf")
     fig.savefig(OUT / "fig9_seq_packets.png")

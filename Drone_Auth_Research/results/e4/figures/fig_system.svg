@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262pt" height="282pt" viewBox="0 0 262 282" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="m52514e" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker><marker id="m2a78d6" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/></marker><marker id="meb6834" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#eb6834"/></marker><marker id="s52514e" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#52514e"/></marker></defs>
+<line x1="74" y1="44" x2="74" y2="276" stroke="#52514e" stroke-width="0.7" stroke-dasharray="3,2"/>
+<line x1="190" y1="44" x2="190" y2="276" stroke="#52514e" stroke-width="0.7" stroke-dasharray="3,2"/>
+<line x1="245" y1="84" x2="250" y2="84" stroke="#52514e" stroke-width="0.8"/>
+<line x1="250" y1="84" x2="250" y2="158" stroke="#52514e" stroke-width="0.8"/>
+<line x1="245" y1="158" x2="250" y2="158" stroke="#52514e" stroke-width="0.8"/>
+<line x1="17" y1="84" x2="12" y2="84" stroke="#52514e" stroke-width="0.8"/>
+<line x1="12" y1="84" x2="12" y2="268" stroke="#52514e" stroke-width="0.8"/>
+<line x1="17" y1="268" x2="12" y2="268" stroke="#52514e" stroke-width="0.8"/>
+<rect x="26" y="4" width="96" height="40" rx="3" fill="#f3f2ee" stroke="#52514e" stroke-width="0.8"/>
+<text x="74.0" y="21.3" font-size="8" text-anchor="middle" fill="#0b0b0b" font-weight="bold">Drone</text>
+<text x="74.0" y="32.3" font-size="8" text-anchor="middle" fill="#0b0b0b">ESP32, 240 MHz</text>
+<rect x="134" y="4" width="112" height="40" rx="3" fill="#f3f2ee" stroke="#52514e" stroke-width="0.8"/>
+<text x="190.0" y="21.3" font-size="8" text-anchor="middle" fill="#0b0b0b" font-weight="bold">Ground station (GCS)</text>
+<text x="190.0" y="32.3" font-size="8" text-anchor="middle" fill="#0b0b0b">Laptop, Ubuntu 24.04</text>
+<rect x="28" y="96" width="92" height="18" rx="3" fill="#ffffff" stroke="#52514e" stroke-width="0.8"/>
+<text x="74.0" y="107.8" font-size="8" text-anchor="middle" fill="#0b0b0b">2  σ = Sign(sk, M)</text>
+<rect x="142" y="140" width="96" height="18" rx="3" fill="#ffffff" stroke="#52514e" stroke-width="0.8"/>
+<text x="190.0" y="151.8" font-size="8" text-anchor="middle" fill="#0b0b0b">4  Verify(pk, M, σ)</text>
+<rect x="138" y="206" width="104" height="18" rx="3" fill="#ffffff" stroke="#52514e" stroke-width="0.8"/>
+<text x="190.0" y="217.8" font-size="8" text-anchor="middle" fill="#0b0b0b">6  σ<tspan font-size="0.72em" baseline-shift="-22%">G</tspan> = Sign(sk<tspan font-size="0.72em" baseline-shift="-22%">G</tspan>, M<tspan font-size="0.72em" baseline-shift="-22%">G</tspan>)</text>
+<rect x="18" y="250" width="112" height="18" rx="3" fill="#ffffff" stroke="#52514e" stroke-width="0.8"/>
+<text x="74.0" y="261.8" font-size="8" text-anchor="middle" fill="#0b0b0b">8  Verify(pk<tspan font-size="0.72em" baseline-shift="-22%">G</tspan>, M<tspan font-size="0.72em" baseline-shift="-22%">G</tspan>, σ<tspan font-size="0.72em" baseline-shift="-22%">G</tspan>)</text>
+<line x1="74" y1="62" x2="190" y2="62" stroke="#52514e" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#m52514e)" marker-start="url(#s52514e)"/>
+<line x1="190" y1="84" x2="74" y2="84" stroke="#2a78d6" stroke-width="1.2" marker-end="url(#m2a78d6)"/>
+<line x1="74" y1="130" x2="190" y2="130" stroke="#eb6834" stroke-width="1.2" marker-end="url(#meb6834)"/>
+<line x1="74" y1="184" x2="190" y2="184" stroke="#eb6834" stroke-width="1.2" marker-end="url(#meb6834)"/>
+<line x1="190" y1="240" x2="74" y2="240" stroke="#2a78d6" stroke-width="1.2" marker-end="url(#m2a78d6)"/>
+<text x="132.0" y="58" font-size="8" text-anchor="middle" fill="#52514e">public keys (once)</text>
+<text x="132.0" y="80" font-size="8" text-anchor="middle" fill="#0b0b0b" font-weight="bold">1  CHALLENGE c (32 B)</text>
+<text x="132.0" y="126" font-size="8" text-anchor="middle" fill="#0b0b0b" font-weight="bold">3  AUTH (M, σ)</text>
+<text x="132.0" y="180" font-size="8" text-anchor="middle" fill="#0b0b0b" font-weight="bold">5  CHALLENGE c<tspan font-size="0.72em" baseline-shift="-22%">D</tspan> (32 B)</text>
+<text x="132.0" y="236" font-size="8" text-anchor="middle" fill="#0b0b0b" font-weight="bold">7  AUTH (M<tspan font-size="0.72em" baseline-shift="-22%">G</tspan>, σ<tspan font-size="0.72em" baseline-shift="-22%">G</tspan>)</text>
+<text x="258" y="121" font-size="8" fill="#0b0b0b" font-style="italic" text-anchor="middle" transform="rotate(-90 258 121)">T<tspan font-size="7" font-style="normal" dy="2">auth</tspan></text>
+<text x="8" y="176" font-size="8" fill="#0b0b0b" font-style="italic" text-anchor="middle" transform="rotate(-90 8 176)">T<tspan font-size="7" font-style="normal" dy="2">mutual</tspan></text>
+</svg>

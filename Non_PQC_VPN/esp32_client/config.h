@@ -50,9 +50,9 @@ const unsigned long REKEY_AFTER_MS            = 300000;  // 5 minutes (reached f
 const unsigned long REKEY_MIN_AGE_MS          = 6000;    // Never rekey sooner (gateway refuses < 5 s)
 const unsigned long REKEY_RESPONSE_TIMEOUT_MS = 10000;   // Gateway must answer a REKEY_REQ within 10 s
 
-// --- System Benchmark Mode (see benchmarking/system_benchmark/README.md) ---
+// --- System Benchmark Mode (see FYP/Benchmarking/4_whole_vpn/README.md) ---
 // 1 = after Wi-Fi connects, run the end-to-end benchmark once instead of the normal VPN loop.
-// Start the gateway with:  python3 benchmarking/system_benchmark/gateway_benchmark.py --serve
+// Start the gateway with:  python3 Benchmarking/4_whole_vpn/gateway_benchmark.py --vpn classical --serve
 #define BENCHMARK_MODE 0
 const uint16_t      BENCH_ECHO_PORT        = 9001;   // Plain TCP echo on the laptop (no-VPN baseline)
 const int           BENCH_HANDSHAKES       = 100;    // Handshakes to time in test B2

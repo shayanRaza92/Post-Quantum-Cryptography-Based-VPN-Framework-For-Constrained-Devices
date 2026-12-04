@@ -1,8 +1,7 @@
 /*
- * [ESP32 VPN] Arduino build configuration for mlkem-native v2.0.0.
- * Copied from upstream mlkem/mlkem_native_config.h with exactly two changes,
- * both marked "[ESP32 VPN]": parameter set 512 and the ESP32 TRNG hook.
- * The sources in mlkem_native/ find this file via the library's src/ include path.
+ * [ESP32 VPN] Arduino build configuration for mlkem-native v2.1.0.
+ * Copied from upstream mlkem/mlkem_native_config.h; the only changes are marked
+ * "[ESP32 VPN]": parameter set and the ESP32 random-generator hook.
  */
 /*
  * Copyright (c) The mlkem-native project authors
@@ -41,7 +40,7 @@
  */
 #ifndef MLK_CONFIG_PARAMETER_SET
 #define MLK_CONFIG_PARAMETER_SET \
-  512 /* [ESP32 VPN] ML-KEM-512 (NIST Category 1), paired with ML-DSA-44 */
+  512 /* [ESP32 VPN] ML-KEM-512 (NIST category 1), paired with ML-DSA-44 */
 #endif
 
 /**
@@ -166,16 +165,55 @@
  */
 /* #define MLK_CONFIG_CONSTANTS_ONLY */
 
+/**
+ * MLK_CONFIG_KEYGEN_PCT
+ *
+ * Compliance with @[FIPS140_3_IG, p.87] requires a Pairwise Consistency
+ * Test (PCT) to be carried out on a freshly generated keypair before it
+ * can be exported.
+ *
+ * Set this option if such a check should be implemented. In this case,
+ * keypair_derand and keypair will return
+ * MLK_ERR_PCT_FAIL if the PCT failed.
+ *
+ * @note This feature will drastically lower the performance of key
+ *       generation.
+ */
+/* #define MLK_CONFIG_KEYGEN_PCT */
+
+/**
+ * MLK_CONFIG_CONTEXT_PARAMETER
+ *
+ * Set this to add a context parameter that is provided to public API
+ * functions and is then available in custom callbacks.
+ *
+ * The type of the context parameter is configured via
+ * MLK_CONFIG_CONTEXT_PARAMETER_TYPE.
+ *
+ * The context is passed to MLK_CUSTOM_ALLOC and MLK_CUSTOM_FREE; see
+ * MLK_CONFIG_CUSTOM_ALLOC_FREE.
+ */
+/* #define MLK_CONFIG_CONTEXT_PARAMETER */
+
+/**
+ * MLK_CONFIG_CONTEXT_PARAMETER_TYPE
+ *
+ * Set this to define the type for the context parameter used by
+ * MLK_CONFIG_CONTEXT_PARAMETER.
+ *
+ * This is only relevant if MLK_CONFIG_CONTEXT_PARAMETER is set.
+ */
+/* #define MLK_CONFIG_CONTEXT_PARAMETER_TYPE void* */
+
 /******************************************************************************
  *
  * Build-only configuration options
  *
- * The remaining configurations are build-options only.
- * They do not affect the API described in mlkem_native.h.
+ * The remaining configurations only affect the build, not the API
+ * described in mlkem_native.h.
  *
  *****************************************************************************/
 
-#if defined(MLK_BUILD_INTERNAL)
 /**
  * MLK_CONFIG_MULTILEVEL_WITH_SHARED
  *
@@ -411,9 +449,9 @@
    #endif
 */
 
-/* [ESP32 VPN] Route mlkem-native randomness to the ESP32 hardware TRNG.
- * Using the custom hook (instead of a global randombytes()) avoids a
- * duplicate-symbol clash with the MLDSA44 Arduino library. */
+/* [ESP32 VPN] Route mlkem-native randomness to the ESP32 hardware random generator.
+ * The private hook is used because libsodium in the ESP32 core already exports a global
+ * randombytes() with a different signature. */
 #define MLK_CONFIG_CUSTOM_RANDOMBYTES
 #if !defined(__ASSEMBLER__)
 #include <stddef.h>
@@ -447,6 +485,8 @@ static inline int mlk_randombytes(uint8_t *ptr, size_t len)
  * must use this option.
  */
 /* #define MLK_CONFIG_CUSTOM_CAPABILITY_FUNC
+   #if !defined(__ASSEMBLER__)
+   #include "src/sys.h"
    static MLK_INLINE int mlk_sys_check_capability(mlk_sys_cap cap)
    __contract__(
      ensures(return_value == 0 || return_value == 1)
@@ -454,10 +494,11 @@ static inline int mlk_randombytes(uint8_t *ptr, size_t len)
    {
        ... your implementation ...
    }
+   #endif
 */
 
 /**
- * MLK_CONFIG_CUSTOM_ALLOC_FREE [EXPERIMENTAL]
+ * MLK_CONFIG_CUSTOM_ALLOC_FREE
  *
  * Set this option and define `MLK_CUSTOM_ALLOC` and `MLK_CUSTOM_FREE` if
  * you want to use custom allocation for large local structures or buffers.
@@ -475,9 +516,10 @@ static inline int mlk_randombytes(uint8_t *ptr, size_t len)
  *  - T: Type of structure to be freed.
  *  - N: Number of elements to be freed.
  *
- * @warning This option is experimental. Its scope, configuration and
- *          function/macro signatures may change at any time. We expect a
- *          stable API in a future version.
+ * If MLK_CONFIG_CONTEXT_PARAMETER is set, both macros receive the
+ * context as a fourth parameter, e.g. MLK_CUSTOM_ALLOC(v, T, N, context):
+ *  - context: The context passed to the public API function, of type
+ *    MLK_CONFIG_CONTEXT_PARAMETER_TYPE.
  *
  * @note Even if this option is set, some allocations further down the call
  *       stack will still be made from the stack, consuming up to 3KB of
@@ -597,22 +639,6 @@ static inline int mlk_randombytes(uint8_t *ptr, size_t len)
 /* #define MLK_CONFIG_NO_ASM_VALUE_BARRIER */
 
 /**
- * MLK_CONFIG_KEYGEN_PCT
- *
- * Compliance with @[FIPS140_3_IG, p.87] requires a Pairwise Consistency
- * Test (PCT) to be carried out on a freshly generated keypair before it
- * can be exported.
- *
- * Set this option if such a check should be implemented. In this case,
- * keypair_derand and keypair will return
- * MLK_ERR_PCT_FAIL if the PCT failed.
- *
- * @note This feature will drastically lower the performance of key
- *       generation.
- */
-/* #define MLK_CONFIG_KEYGEN_PCT */
-
-/**
  * MLK_CONFIG_KEYGEN_PCT_BREAKAGE_TEST
  *
  * If this option is set, the user must provide a runtime function
@@ -652,30 +678,7 @@ static inline int mlk_randombytes(uint8_t *ptr, size_t len)
  */
 /* #define MLK_CONFIG_SERIAL_FIPS202_ONLY */
 
-/**
- * MLK_CONFIG_CONTEXT_PARAMETER
- *
- * Set this to add a context parameter that is provided to public API
- * functions and is then available in custom callbacks.
- *
- * The type of the context parameter is configured via
- * MLK_CONFIG_CONTEXT_PARAMETER_TYPE.
- */
-/* #define MLK_CONFIG_CONTEXT_PARAMETER */
-
-/**
- * MLK_CONFIG_CONTEXT_PARAMETER_TYPE
- *
- * Set this to define the type for the context parameter used by
- * MLK_CONFIG_CONTEXT_PARAMETER.
- *
- * This is only relevant if MLK_CONFIG_CONTEXT_PARAMETER is set.
- */
-/* #define MLK_CONFIG_CONTEXT_PARAMETER_TYPE void* */
-
 /*************************  Config internals  ********************************/
-
-#endif /* MLK_BUILD_INTERNAL */
 
 /* Default namespace
  *

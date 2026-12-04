@@ -12,10 +12,15 @@ The ESP32 (the drone) runs the firmware in mode "W". This program, on the laptop
        v2ext   real MAVLink 2 V2_EXTENSION packets (same)
   4. verifies every signature (OpenSSL via 'cryptography' for the classical algorithms, our
      own ML-DSA build for ML-DSA), and writes one CSV line per authentication.
+  5. with --mutual: also proves its OWN identity to the drone. It registers a ground-station key
+     with the drone (GCSKEY); after each AUTH the drone sends its own challenge (DCHALLENGE), the
+     ground station signs it (GCSAUTH: as DF frames in styles udp/mav, as real MAVLink 2 packets in
+     styles tunnel/v2ext) and the drone verifies it and reports the verdict (DRESULT).
 
     python3 tools/gcs_link_test.py --iface wlo1
     python3 tools/gcs_link_test.py --iface wlo1 --runs 5          # quick test
     tools/.venv/bin/python tools/gcs_link_test.py --iface wlo1 --runs 100 --styles tunnel,v2ext --sizes 64,1024
+    tools/.venv/bin/python tools/gcs_link_test.py --iface wlo1 --runs 100 --styles udp,v2ext --sizes 64 --mutual
                                        # real MAVLink 2 (needs pymavlink: python3 -m venv --system-site-packages
                                        # tools/.venv && tools/.venv/bin/pip install pymavlink)
 
@@ -45,6 +50,15 @@ VERSION = 1
 HDR, FHDR, MAV_PAYLOAD, MIN_DATA = 12, 10, 255, 56
 UDP_MAX_ONE_PACKET = 1472           # 1500-byte Wi-Fi/Ethernet MTU - 20 (IPv4) - 8 (UDP)
 HELLO, GETKEY, PUBKEY, CHALLENGE, AUTH, RESULT, STAT, DONE = range(1, 9)
+GCSKEY, GCSKEY_OK, DCHALLENGE, GCSAUTH, DRESULT = range(9, 14)
+STYLE_MUTUAL = 0x80
+GCS_UDP_CHUNK = 1400                # DF frame payload towards the drone (it cannot reassemble IP fragments)
+GCS_ID = b"GCS-LAPTOP-01".ljust(16, b"\0")
+# Gap between consecutive packets sent TO the drone (s). The ESP32 queues at most 6 UDP datagrams
+# per socket (CONFIG_LWIP_UDP_RECVMBOX_SIZE 6); a back-to-back burst of 11-20 MAVLink packets over
+# Wi-Fi overflows it. A real 57,600-baud radio delivers one 266-byte packet only every ~46 ms.
+GCS_GAP = 0.002
+MLDSA_SK = {"ML-DSA-44": 2560, "ML-DSA-65": 4032, "ML-DSA-87": 4896}
 ALGS = ["Ed25519", "ECDSA-P256", "RSA-3072", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
 SIG_MAX = {"Ed25519": 64, "ECDSA-P256": 72, "RSA-3072": 384, "ML-DSA-44": 2420, "ML-DSA-65": 3309, "ML-DSA-87": 4627}
 PK_LEN = {"Ed25519": 32, "ECDSA-P256": 65, "RSA-3072": 384, "ML-DSA-44": 1312, "ML-DSA-65": 1952, "ML-DSA-87": 2592}
@@ -145,6 +159,120 @@ class Verifier:
             return False
 
 
+class Signer:
+    """The ground station's own key pair (mutual authentication), same encodings as the drone."""
+    def __init__(self, alg, mldsa_lib):
+        from cryptography.hazmat.primitives import serialization as ser
+        self.alg = alg
+        if alg == "Ed25519":
+            self.key = ed25519.Ed25519PrivateKey.generate()
+            self.pk = self.key.public_key().public_bytes(ser.Encoding.Raw, ser.PublicFormat.Raw)
+        elif alg == "ECDSA-P256":
+            self.key = ec.generate_private_key(ec.SECP256R1())
+            self.pk = self.key.public_key().public_bytes(ser.Encoding.X962, ser.PublicFormat.UncompressedPoint)
+        elif alg == "RSA-3072":
+            self.key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
+            self.pk = self.key.public_key().public_numbers().n.to_bytes(384, "big")
+        else:
+            lvl = alg[-2:]
+            pk = ctypes.create_string_buffer(PK_LEN[alg])
+            self.sk = ctypes.create_string_buffer(MLDSA_SK[alg])
+            if getattr(mldsa_lib, f"DRONE_MLDSA{lvl}_keypair")(pk, self.sk) != 0:
+                raise RuntimeError(f"{alg}: key generation failed")
+            self.pk = pk.raw
+            self.fn = getattr(mldsa_lib, f"DRONE_MLDSA{lvl}_signature")
+        assert len(self.pk) == PK_LEN[alg]
+
+    def sign(self, msg):
+        if self.alg == "Ed25519":
+            return self.key.sign(msg)
+        if self.alg == "ECDSA-P256":
+            return self.key.sign(msg, ec.ECDSA(hashes.SHA256()))          # DER, as mbedTLS expects
+        if self.alg == "RSA-3072":
+            return self.key.sign(msg, padding.PKCS1v15(), hashes.SHA256())
+        sig = ctypes.create_string_buffer(SIG_MAX[self.alg])
+        slen = ctypes.c_size_t(0)
+        if self.fn(sig, ctypes.byref(slen), msg, ctypes.c_size_t(len(msg)), None, ctypes.c_size_t(0), self.sk) != 0:
+            raise RuntimeError(f"{self.alg}: signing failed")
+        return sig.raw[:slen.value]
+
+
+def send_frames(sock, drone, mtype, alg, msg, chunk):
+    """A whole message to the drone as DF frames of at most chunk bytes. Returns (frames, bytes)."""
+    seq = msg[6:8]
+    count = (len(msg) + chunk - 1) // chunk
+    sent = 0
+    for idx in range(count):
+        part = msg[idx * chunk:(idx + 1) * chunk]
+        f = b"DF" + bytes([mtype, alg]) + seq + bytes([idx, count]) + len(part).to_bytes(2, "big") + part
+        if idx:
+            time.sleep(GCS_GAP)
+        sock.sendto(f, drone)
+        sent += len(f)
+    return count, sent
+
+
+MAVWRITER = None
+
+
+def send_mavlink_to_drone(sock, drone, msg, style):
+    """GCSAUTH as real MAVLink 2 packets (pymavlink, GCS sysid 255). Returns (packets, MAVLink bytes)."""
+    global MAVWRITER
+    if MAVWRITER is None:
+        from pymavlink.dialects.v20 import common
+        MAVWRITER = common.MAVLink(None, srcSystem=255, srcComponent=190)
+    chunk = STYLE_CHUNK["tunnel" if style == 2 else "v2ext"]
+    count = (len(msg) + chunk - 1) // chunk
+    total = 0
+    for idx in range(count):
+        part = msg[idx * chunk:(idx + 1) * chunk]
+        frag = msg[6:8] + bytes([idx, count, len(part)]) + part
+        if style == 2:
+            m = MAVWRITER.tunnel_encode(1, 191, 32769, len(frag), list(frag.ljust(128, b"\0")))
+        else:
+            m = MAVWRITER.v2_extension_encode(0, 1, 191, 32769, list(frag.ljust(249, b"\0")))
+        buf = m.pack(MAVWRITER)
+        if idx:
+            time.sleep(GCS_GAP)
+        sock.sendto(buf, drone)
+        total += len(buf)
+    return count, total
+
+
+def mutual_reverse(sock, drone, signer, ai, st, seq, corrupt=False):
+    """Answer the drone's DCHALLENGE with a GCSAUTH and read its DRESULT. Returns a dict (empty if lost)."""
+    dch, _ = receive_message(sock, DCHALLENGE, seq, 0, time.monotonic() + 5)
+    if dch is None:
+        return {}
+    t_dc = time.perf_counter()
+    c_d = dch[HDR:HDR + 32]
+    clock = int(time.time() * 1e6).to_bytes(8, "big")
+    data = c_d + GCS_ID + clock + bytes(8)              # 64 B of data, the same layout as the drone's
+    signed = header(GCSAUTH, ai, st, seq, len(data), 0) + data
+    ts0 = time.perf_counter()
+    sig = signer.sign(signed)
+    ts1 = time.perf_counter()
+    if corrupt:                                          # negative test: the drone must reject this
+        sig = bytes([sig[0] ^ 1]) + sig[1:]
+    msg = header(GCSAUTH, ai, st, seq, len(data), len(sig)) + data + sig
+    if st >= 2:
+        frames, nbytes = send_mavlink_to_drone(sock, drone, msg, st)
+    else:
+        frames, nbytes = send_frames(sock, drone, GCSAUTH, ai, msg, MAV_PAYLOAD if st == 1 else GCS_UDP_CHUNK)
+    res, _ = receive_message(sock, DRESULT, seq, 0, time.monotonic() + 5)
+    t_end = time.perf_counter()
+    out = {"gcs_sign_ms": round((ts1 - ts0) * 1000, 3), "gcsauth_frames": frames, "gcsauth_bytes": nbytes,
+           "gcsauth_message_len": len(msg)}
+    if res is None:
+        out["mutual_lost"] = 1
+        return out
+    v = [int.from_bytes(res[HDR + 4 * i:HDR + 4 * i + 4], "big") for i in range(4)]
+    out.update({"mutual_lost": 0, "mutual_ok": res[HDR], "drone_verify_ms": v[1] / 1000,
+                "drone_recv_ms": v[2] / 1000, "drone_reverse_ms": v[3] / 1000,
+                "reverse_ms": round((t_end - t_dc) * 1000, 3), "t_end": t_end})
+    return out
+
+
 # ---- receiving --------------------------------------------------------------------------
 MAVREADER = None
 
@@ -187,8 +315,15 @@ def main():
     ap.add_argument("--styles", default="udp,mav", help="any of udp,mav,tunnel,v2ext")
     ap.add_argument("--sizes", help="base data sizes, e.g. 64,1024 (default 64,256,1024,4096,8192)")
     ap.add_argument("--no-capture", action="store_true", help="do not start dumpcap")
+    ap.add_argument("--gcs-gap-ms", type=float, default=2.0,
+                    help="gap between packets sent to the drone (ms); the ESP32 queues only 6 datagrams")
+    ap.add_argument("--mutual", action="store_true",
+                    help="mutual authentication: the ground station also proves its identity to the drone "
+                         "(tests only the --sizes given, without the automatic one-packet-limit sizes)")
     args = ap.parse_args()
     styles = [s for s in args.styles.split(",") if s in STYLES]
+    global GCS_GAP
+    GCS_GAP = args.gcs_gap_ms / 1000
     base_sizes = [int(x) for x in args.sizes.split(",")] if args.sizes else BASE_SIZES
     global MAVREADER
     if any(STYLES[s] >= 2 for s in styles):
@@ -247,7 +382,8 @@ def main():
 
     meta = {"date": dt.datetime.now().isoformat(timespec="seconds"), "iface": args.iface, "drone_ip": drone[0],
             "drone_id": drone_id, "runs": args.runs, "styles": styles, "base_sizes": base_sizes,
-            "udp_max_one_packet": UDP_MAX_ONE_PACKET, "mav_payload": MAV_PAYLOAD, "gcs_wifi_power_save": power_save}
+            "udp_max_one_packet": UDP_MAX_ONE_PACKET, "mav_payload": MAV_PAYLOAD, "gcs_wifi_power_save": power_save,
+            "mutual": args.mutual, "mutual_negative_tests": {}, "gcs_gap_ms": args.gcs_gap_ms}
     rows, seq = [], 0
     started = time.time()
     for ai, alg in enumerate(ALGS):
@@ -263,21 +399,39 @@ def main():
         if len(pk) != PK_LEN[alg]:
             sys.exit(f"{alg}: public key has {len(pk)} bytes, expected {PK_LEN[alg]}")
         ver = Verifier(alg, pk, mldsa)
-        for _ in range(3):           # warm-up exchanges after the key generation (not recorded)
+        signer = None
+        if args.mutual:              # register the ground station's public key with the drone
+            signer = Signer(alg, mldsa)
             seq = (seq + 1) & 0xFFFF
-            sock.sendto(header(CHALLENGE, ai, 0, seq, 64, 0) + os.urandom(32), drone)
+            send_frames(sock, drone, GCSKEY, ai, header(GCSKEY, ai, 0, seq, 0, len(signer.pk)) + signer.pk,
+                        GCS_UDP_CHUNK)
+            ack, _ = receive_message(sock, GCSKEY_OK, seq, 0, time.monotonic() + 5)
+            if ack is None or ack[HDR] != 1:
+                sys.exit(f"{alg}: the drone did not accept the ground-station key")
+            print(f"  ground-station key registered ({len(signer.pk)} B)")
+        for w in range(4 if args.mutual else 3):   # warm-up exchanges (not recorded)
+            seq = (seq + 1) & 0xFFFF
+            sock.sendto(header(CHALLENGE, ai, STYLE_MUTUAL if args.mutual else 0, seq, 64, 0) + os.urandom(32), drone)
             receive_message(sock, AUTH, seq, 0, time.monotonic() + 5)
             receive_message(sock, STAT, seq, 0, time.monotonic() + 1)
+            if args.mutual:
+                bad = w == 0         # the first warm-up sends a corrupted GCS signature on purpose
+                r = mutual_reverse(sock, drone, signer, ai, 0, seq, corrupt=bad)
+                if bad:
+                    meta["mutual_negative_tests"][alg] = "rejected" if r.get("mutual_ok") == 0 else f"FAILED {r}"
+                    print(f"  corrupted GCS signature: {meta['mutual_negative_tests'][alg]}")
         for style in styles:
             st = STYLES[style]
-            for dlen in sizes_for(alg, style, base_sizes):
+            # mutual runs: only the sizes asked for (no automatic one-packet-limit sizes)
+            for dlen in (base_sizes if args.mutual else sizes_for(alg, style, base_sizes)):
                 ok_count = lost = 0
                 for rep in range(args.runs):
                     seq = (seq + 1) & 0xFFFF
                     nonce = os.urandom(32)
                     t_send = time.time()
                     t0 = time.perf_counter()
-                    sock.sendto(header(CHALLENGE, ai, st, seq, dlen, 0) + nonce, drone)
+                    sock.sendto(header(CHALLENGE, ai, st | (STYLE_MUTUAL if args.mutual else 0), seq, dlen, 0) + nonce,
+                                drone)
                     msg, frames = receive_message(sock, AUTH, seq, st, time.monotonic() + 5)
                     t1 = time.perf_counter()
                     row = {"algorithm": alg, "style": style, "data_len": dlen, "rep": rep, "seq": seq,
@@ -300,6 +454,14 @@ def main():
                             v = [int.from_bytes(stat[HDR + 4 * i:HDR + 4 * i + 4], "big") for i in range(4)]
                             row.update({"drone_sign_ms": v[0] / 1000, "drone_total_ms": v[1] / 1000,
                                         "drone_send_waits": v[2], "drone_free_heap": v[3]})
+                        if args.mutual:
+                            r = mutual_reverse(sock, drone, signer, ai, st, seq)
+                            t_end = r.pop("t_end", None)
+                            row.update(r)
+                            row["mutual"] = 1
+                            if t_end is not None:
+                                row["mutual_total_ms"] = round((t_end - t0) * 1000, 3)
+                            ok = ok and r.get("mutual_ok") == 1
                         ok_count += int(ok and fresh)
                     else:
                         lost += 1
@@ -319,7 +481,9 @@ def main():
 
     cols = ["algorithm", "style", "data_len", "rep", "seq", "t_send_epoch", "lost", "frames", "sig_len",
             "message_len", "auth_ok", "challenge_ok", "rtt_ms", "verify_ms", "drone_sign_ms", "drone_total_ms",
-            "drone_send_waits", "drone_free_heap"]
+            "drone_send_waits", "drone_free_heap", "mutual", "gcs_sign_ms", "gcsauth_frames", "gcsauth_bytes",
+            "gcsauth_message_len", "mutual_lost", "mutual_ok", "drone_verify_ms", "drone_recv_ms", "drone_reverse_ms",
+            "reverse_ms", "mutual_total_ms"]
     with open(out / "gcs_log.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()

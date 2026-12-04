@@ -7,9 +7,9 @@
 #ifndef MLD_SYS_H
 #define MLD_SYS_H
 
-#if !defined(MLD_CONFIG_NO_ASM) && (defined(__GNUC__) || defined(__clang__))
-#define MLD_HAVE_INLINE_ASM
-#endif
+/* This header must not depend on configuration options: configuration
+ * hooks may include it before all options are defined, and its include
+ * guard prevents re-evaluation. Evaluate options in common.h instead. */
 
 /* Try to find endianness, if not forced through CFLAGS already */
 #if !defined(MLD_SYS_LITTLE_ENDIAN) && !defined(MLD_SYS_BIG_ENDIAN)
@@ -39,22 +39,44 @@
 #define MLD_SYS_AARCH64
 #endif
 
+/* Check if the AArch64 compilation target supports NEON (Advanced SIMD).
+ *
+ * Some compilers also define __ARM_NEON__, but __ARM_NEON is the most reliable
+ * signal. Specifically, clang on Apple appears to keep __ARM_NEON__ set even if
+ * -march=armv8-a+nosimd is set.
+ *
+ * gcc 4.8 -- the first gcc version introducing Neon support -- sets neither
+ * __ARM_NEON nor __ARM_NEON__; in fact, there is no preprocessor signal that
+ * Neon is enabled. If you use gcc 4.8 and need Neon, you should set
+ * MLD_SYS_AARCH64_NEON manually. gcc 4.9 onwards do set __ARM_NEON.
+ */
+#if defined(MLD_SYS_AARCH64) && defined(__ARM_NEON)
+#define MLD_SYS_AARCH64_NEON
+#endif
+
 /* Check if we're running on an AArch64 big endian system. */
 #if defined(__AARCH64EB__)
 #define MLD_SYS_AARCH64_EB
 #endif
 
-/* Check if we're running on an Armv8.1-M system with MVE */
-#if defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_FEATURE_MVE)
+/* Check if the Armv8.1-M compilation target supports MVE. Armv8.1-M
+ * architecture support alone does not imply that MVE is enabled. */
+#if defined(__ARM_FEATURE_MVE)
 #define MLD_SYS_ARMV81M_MVE
 #endif
 
-#if defined(__x86_64__)
+/* Check if we're running on an x86_64 system. */
+#if defined(__x86_64__) || defined(_M_X64) || defined(_M_AMD64)
 #define MLD_SYS_X86_64
 #if defined(__AVX2__)
 #define MLD_SYS_X86_64_AVX2
 #endif
-#endif /* __x86_64__ */
+/* Check if the compilation target supports the AVX-512 extensions used by
+ * the AVX-512 backend: AVX-512F, AVX-512VL and AVX-512DQ. */
+#if defined(__AVX512F__) && defined(__AVX512VL__) && defined(__AVX512DQ__)
+#define MLD_SYS_X86_64_AVX512
+#endif
+#endif /* __x86_64__ || _M_X64 || _M_AMD64 */
 
 #if defined(MLD_SYS_LITTLE_ENDIAN) && defined(__powerpc64__)
 #define MLD_SYS_PPC64LE
@@ -71,7 +93,10 @@
 
 #if defined(__riscv) && defined(__riscv_xlen) && __riscv_xlen == 32
 #define MLD_SYS_RISCV32
+#if defined(__riscv_mul) && !defined(__riscv_32e)
+#define MLD_SYS_RISCV32_M
 #endif
+#endif /* __riscv && __riscv_xlen && __riscv_xlen == 32 */
 
 #if defined(_WIN64) || defined(_WIN32)
 #define MLD_SYS_WINDOWS
@@ -153,6 +178,22 @@
 #endif
 #endif /* !MLD_ALWAYS_INLINE */
 
+/*
+ * MLD_NOINLINE: Prevent inlining.
+ * - MSVC: __declspec(noinline)
+ * - GCC/Clang: __attribute__((noinline))
+ * - Other: empty
+ */
+#if !defined(MLD_NOINLINE)
+#if defined(_MSC_VER)
+#define MLD_NOINLINE __declspec(noinline)
+#elif defined(__GNUC__) || defined(__clang__)
+#define MLD_NOINLINE __attribute__((noinline))
+#else
+#define MLD_NOINLINE
+#endif
+#endif /* !MLD_NOINLINE */
+
 #ifndef MLD_STATIC_TESTABLE
 #define MLD_STATIC_TESTABLE static
 #endif
@@ -185,7 +226,7 @@
 #endif
 
 
-/* New X86_64 CPUs support Conflow-flow protection using the CET instructions.
+/* New X86_64 CPUs support control-flow protection using the CET instructions.
  * When enabled (through -fcf-protection=), all compilation units (including
  * empty ones) need to support CET for this to work.
  * For assembly, this means that source files need to signal support for
@@ -210,59 +251,51 @@
 #endif
 #endif /* MLD_SYS_X86_64 */
 
-#if defined(MLD_CONFIG_CT_TESTING_ENABLED) && !defined(__ASSEMBLER__)
-#include <valgrind/memcheck.h>
-#define MLD_CT_TESTING_SECRET(ptr, len) \
-  VALGRIND_MAKE_MEM_UNDEFINED((ptr), (len))
-#define MLD_CT_TESTING_DECLASSIFY(ptr, len) \
-  VALGRIND_MAKE_MEM_DEFINED((ptr), (len))
-#else /* MLD_CONFIG_CT_TESTING_ENABLED && !__ASSEMBLER__ */
-#define MLD_CT_TESTING_SECRET(ptr, len) \
-  do                                    \
-  {                                     \
-  } while (0)
-#define MLD_CT_TESTING_DECLASSIFY(ptr, len) \
-  do                                        \
-  {                                         \
-  } while (0)
-#endif /* !(MLD_CONFIG_CT_TESTING_ENABLED && !__ASSEMBLER__) */
-
 #if defined(__GNUC__) || defined(__clang__)
 #define MLD_MUST_CHECK_RETURN_VALUE __attribute__((warn_unused_result))
 #else
 #define MLD_MUST_CHECK_RETURN_VALUE
 #endif
 
+/* The x86_64 assembly backend uses the SysV calling convention. On Windows,
+ * where the Microsoft x64 calling convention is the default, it can still be
+ * used with compilers that allow choosing the calling convention per
+ * function: GCC and Clang support __attribute__((sysv_abi)), which makes
+ * calls to the annotated function follow the SysV calling convention.
+ *
+ * MLD_SYSV_ABI_SUPPORTED signals that the toolchain can call SysV assembly
+ * routines; the x86_64 assembly backend is only enabled if it is defined.
+ * MLD_SYSV_ABI is the attribute carried by declarations of x86_64 assembly
+ * routines. Both macros can be set externally for toolchains offering an
+ * equivalent mechanism that is not recognized here. */
+#if defined(MLD_SYS_X86_64) && !defined(MLD_SYSV_ABI_SUPPORTED)
+#if !defined(MLD_SYS_WINDOWS) || defined(__GNUC__) || defined(__clang__)
+#define MLD_SYSV_ABI_SUPPORTED
+#endif
+#endif
+
+#if !defined(MLD_SYSV_ABI)
+#if defined(MLD_SYS_WINDOWS) && defined(MLD_SYSV_ABI_SUPPORTED)
+#define MLD_SYSV_ABI __attribute__((sysv_abi))
+#else
+#define MLD_SYSV_ABI
+#endif
+#endif /* !MLD_SYSV_ABI */
 
 #if !defined(__ASSEMBLER__)
 /* System capability enumeration */
 typedef enum
 {
   /* x86_64 */
-  MLD_SYS_CAP_AVX2,
+  MLD_SYS_CAP_X86_64_AVX2,
+  /* AVX-512F, AVX-512VL and AVX-512DQ */
+  MLD_SYS_CAP_X86_64_AVX512,
   /* AArch64 */
-  MLD_SYS_CAP_SHA3
+  MLD_SYS_CAP_AARCH64_NEON,
+  MLD_SYS_CAP_AARCH64_SHA3,
+  /* Armv8.1-M */
+  MLD_SYS_CAP_ARMV81M_MVE
 } mld_sys_cap;
-
-#if !defined(MLD_CONFIG_CUSTOM_CAPABILITY_FUNC)
-#include "cbmc.h"
-
-MLD_MUST_CHECK_RETURN_VALUE
-static MLD_INLINE int mld_sys_check_capability(mld_sys_cap cap)
-__contract__(
-  ensures(return_value == 0 || return_value == 1)
-)
-{
-  /* By default, we rely on compile-time feature detection/specification:
-   * If a feature is enabled at compile-time, we assume it is supported by
-   * the host that the resulting library/binary will be built on.
-   * If this assumption is not true, you MUST overwrite this function.
-   * See the documentation of MLD_CONFIG_CUSTOM_CAPABILITY_FUNC in
-   * mldsa_native_config.h for more information. */
-  (void)cap;
-  return 1;
-}
-#endif /* !MLD_CONFIG_CUSTOM_CAPABILITY_FUNC */
 #endif /* !__ASSEMBLER__ */
 
 #endif /* !MLD_SYS_H */

@@ -1,0 +1,8 @@
+algorithm,operation,stack_bytes,peak_heap_bytes
+_calibration,16384_byte_array,16196,
+X25519,keygen,1200,0
+X25519,respond,1200,0
+X25519,finish,976,0
+ML-KEM-512,keygen,9728,0
+ML-KEM-512,respond,12352,0
+ML-KEM-512,finish,13056,0

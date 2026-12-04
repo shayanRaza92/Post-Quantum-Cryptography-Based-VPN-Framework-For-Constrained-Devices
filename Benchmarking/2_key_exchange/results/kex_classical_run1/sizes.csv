@@ -1,0 +1,3 @@
+X25519,initiator_sends=32,responder_sends=32,initiator_secret_key=32,shared_secret=32
+ECDH-P256,initiator_sends=65,responder_sends=65,initiator_secret_key=32,shared_secret=32
+DH-3072,initiator_sends=384,responder_sends=384,initiator_secret_key=384,shared_secret=384

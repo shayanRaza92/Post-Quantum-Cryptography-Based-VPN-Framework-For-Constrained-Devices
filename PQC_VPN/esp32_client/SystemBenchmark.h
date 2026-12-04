@@ -4,7 +4,7 @@
 // ============================================================================
 // End-to-end system benchmark of the whole VPN on the ESP32 (identical file in
 // Non_PQC_VPN and PQC_VPN, so both VPNs are measured the same way).
-// Enabled with BENCHMARK_MODE 1 in config.h; see benchmarking/system_benchmark/README.md.
+// Enabled with BENCHMARK_MODE 1 in config.h; see FYP/Benchmarking/4_whole_vpn/README.md.
 //
 // Measures: AES-256-GCM known-answer test, handshake time, per-message AES-GCM
 // cost, added round-trip latency (VPN vs. plain TCP), sustained throughput,

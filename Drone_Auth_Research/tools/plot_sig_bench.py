@@ -91,14 +91,14 @@ def fig1(summary, out):
 
 def fig2(samples, out):
     """Empirical CDF of signing time for all six algorithms, with drone deadlines."""
-    fig, ax = plt.subplots(figsize=(3.5, 2.7))
+    fig, ax = plt.subplots(figsize=(3.5, 2.4))
     for a in ALL:
         v = np.sort(samples[(a, "sign")])
         y = np.arange(1, len(v) + 1) / len(v) * 100
         ax.plot(v, y, color=COLOR[a], ls=DASH[a], lw=1.4, label=name(a))
     for d in (20, 100):
         ax.axvline(d, color=INK2, lw=0.7, ls=":")
-        ax.text(d, 102, f"{d} ms", color=INK2, fontsize=6, ha="center", va="bottom")
+        ax.text(d, 102, f"{d} ms", color=INK2, fontsize=7, ha="center", va="bottom")
     ax.set_xscale("log")
     ax.set_xlim(5, 1500)
     ax.set_ylim(0, 101)

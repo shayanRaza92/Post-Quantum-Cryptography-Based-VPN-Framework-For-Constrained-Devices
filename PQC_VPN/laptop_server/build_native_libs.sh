@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the two native PQC shared libraries loaded by crypto_engine.py via ctypes:
-#   libmlkem512.so : ML-KEM-512 (FIPS 203), mlkem-native v2.0.0
-#   libmldsa44.so  : ML-DSA-44  (FIPS 204), mldsa-native v1.0.0-beta2
+#   libmlkem512.so : ML-KEM-512 (FIPS 203), mlkem-native v2.1.0
+#   libmldsa44.so  : ML-DSA-44  (FIPS 204), mldsa-native v2.1.0
 #
 # Works OFFLINE: it compiles the C sources bundled in ../arduino_libraries/, with the
 # same *_native_config.h the ESP32 firmware uses (parameter sets, REDUCE_RAM, ...).
@@ -31,8 +31,8 @@ build() {  # build <name> <library src dir> <native sub-folder>
   echo "      -> $OUT_DIR/$name"
 }
 
-echo "[1/2] Building libmlkem512.so (mlkem-native v2.0.0, ML-KEM-512) ..."
+echo "[1/2] Building libmlkem512.so (mlkem-native v2.1.0, ML-KEM-512) ..."
 build libmlkem512.so "$LIBS/MLKEM512/src" mlkem_native
 
-echo "[2/2] Building libmldsa44.so (mldsa-native v1.0.0-beta2, ML-DSA-44) ..."
+echo "[2/2] Building libmldsa44.so (mldsa-native v2.1.0, ML-DSA-44) ..."
 build libmldsa44.so "$LIBS/MLDSA44/src" mldsa_native

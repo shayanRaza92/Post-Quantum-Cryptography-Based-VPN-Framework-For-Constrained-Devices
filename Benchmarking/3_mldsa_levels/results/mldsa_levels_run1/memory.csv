@@ -1,0 +1,14 @@
+algorithm,operation,stack_bytes,peak_heap_bytes
+_calibration,16384_byte_array,16196,
+Ed25519,keygen,1072,0
+Ed25519,sign,1504,0
+Ed25519,verify,3296,0
+ML-DSA-44,keygen,9312,0
+ML-DSA-44,sign,11616,0
+ML-DSA-44,verify,11264,0
+ML-DSA-65,keygen,10336,0
+ML-DSA-65,sign,13696,0
+ML-DSA-65,verify,12336,0
+ML-DSA-87,keygen,12400,0
+ML-DSA-87,sign,16000,0
+ML-DSA-87,verify,14656,0

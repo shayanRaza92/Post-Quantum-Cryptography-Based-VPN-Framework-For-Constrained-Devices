@@ -1,0 +1,2 @@
+X25519,initiator_sends=32,responder_sends=32,initiator_secret_key=32,shared_secret=32
+ML-KEM-512,initiator_sends=800,responder_sends=768,initiator_secret_key=1632,shared_secret=32
