@@ -1,0 +1,121 @@
+HOST,date,2026-12-05T03:46:05
+HOST,git_commit,unknown
+HOST,git_uncommitted_changes,no
+HOST,port,/dev/ttyUSB0
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+
+Connecting to Wi-Fi ...
+Wi-Fi connected, IP 10.60.60.39, RSSI -23 dBm
+
+==============================================================================
+SYSTEM BENCHMARK: Classical TLS 1.3 (X25519 + Ed25519 certificates + AES-256-GCM)
+Server 192.168.1.35:9100 | ESP32 @ 240 MHz
+META,build,Dec  5 2026 03:44:34
+META,protocol,mutual TLS 1.3, one certificate each way, no session resumption
+META,wolfssl,5.9.4
+META,arduino_core,3.3.12
+META,esp_idf,v5.5.5
+META,chip,ESP32-D0WD rev 100, 2 cores, CPU 240 MHz
+META,wifi_rssi_dbm,-23
+META,heap_free_before_tests,100460 bytes, largest free block 42996 bytes
+META,x25519_ed25519_code,normal speed (FYP_FAST_25519)
+META,mldsa_mode,low-memory (WOLFSSL_MLDSA_SIGN_SMALL_MEM)
+META,cert_sizes_bytes,ca=338 client=341
+==============================================================================
+BENCH,id,metric,n,mean,median,p95,std,min,max,unit
+CHECK,first handshake OK: group X25519, cipher TLS_AES_256_GCM_SHA384, 154.0 ms, 667 B sent, 716 B received
+
+------------------------------------------------------------------------------
+[T1] WOLFSSL CRYPTO SPEED ON THE ESP32 (100 runs each, no network)
+------------------------------------------------------------------------------
+  T1   x25519_keygen                            n=100  mean=   18.533 median=   18.531 p95=   18.544 std=   0.006 min=   18.525 max=   18.552 ms
+BENCH,T1,x25519_keygen,100,18.5328,18.5315,18.5441,0.0057,18.5250,18.5520,ms
+  T1   x25519_shared_secret                     n=100  mean=   18.443 median=   18.442 p95=   18.454 std=   0.007 min=   18.436 max=   18.490 ms
+BENCH,T1,x25519_shared_secret,100,18.4431,18.4420,18.4541,0.0068,18.4360,18.4900,ms
+  T1   ed25519_sign                             n=100  mean=   10.622 median=   10.613 p95=   10.677 std=   0.033 min=   10.557 max=   10.826 ms
+BENCH,T1,ed25519_sign,100,10.6215,10.6125,10.6772,0.0333,10.5570,10.8260,ms
+  T1   ed25519_verify                           n=100  mean=   20.170 median=   20.168 p95=   20.410 std=   0.160 min=   19.767 max=   20.489 ms
+BENCH,T1,ed25519_verify,100,20.1700,20.1685,20.4103,0.1603,19.7670,20.4890,ms
+  T1   crypto_failures                                 0.000 count
+BENCH,T1,crypto_failures,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+
+------------------------------------------------------------------------------
+[T2] TLS HANDSHAKE TIME OVER WI-FI (100 runs, 2200 ms apart)
+------------------------------------------------------------------------------
+  ... 10/100 handshakes done
+  ... 20/100 handshakes done
+  ... 30/100 handshakes done
+  ... 40/100 handshakes done
+  ... 50/100 handshakes done
+  ... 60/100 handshakes done
+  ... 70/100 handshakes done
+  ... 80/100 handshakes done
+  ... 90/100 handshakes done
+  ... 100/100 handshakes done
+  T2   tcp_connect_time                         n=100  mean=  111.757 median=   64.047 p95=  273.753 std=  96.463 min=   15.359 max=  445.775 ms
+BENCH,T2,tcp_connect_time,100,111.7572,64.0470,273.7528,96.4632,15.3590,445.7750,ms
+  T2   tls_handshake                            n=100  mean=  173.240 median=  157.990 p95=  235.159 std=  45.704 min=  144.699 max=  458.663 ms
+BENCH,T2,tls_handshake,100,173.2402,157.9905,235.1590,45.7035,144.6990,458.6630,ms
+  T2   connect_plus_handshake_total             n=100  mean=  284.997 median=  233.793 p95=  485.637 std= 107.153 min=  162.394 max=  634.483 ms
+BENCH,T2,connect_plus_handshake_total,100,284.9974,233.7925,485.6366,107.1527,162.3940,634.4830,ms
+  T2   handshake_failures                              0.000 count
+BENCH,T2,handshake_failures,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  T2   handshake_bytes_sent                     n=100  mean=  667.000 median=  667.000 p95=  667.000 std=   0.000 min=  667.000 max=  667.000 bytes
+BENCH,T2,handshake_bytes_sent,100,667.0000,667.0000,667.0000,0.0000,667.0000,667.0000,bytes
+  T2   handshake_bytes_received                 n=100  mean=  716.000 median=  716.000 p95=  716.000 std=   0.000 min=  716.000 max=  716.000 bytes
+BENCH,T2,handshake_bytes_received,100,716.0000,716.0000,716.0000,0.0000,716.0000,716.0000,bytes
+  T2   handshake_bytes_on_wire                      1383.000 bytes
+BENCH,T2,handshake_bytes_on_wire,1,1383.0000,1383.0000,1383.0000,0,1383.0000,1383.0000,bytes
+  T2   handshake_heap_used                      n=100  mean=10073.280 median=10008.000 p95=10612.000 std= 405.505 min= 9684.000 max=12412.000 bytes
+BENCH,T2,handshake_heap_used,100,10073.2803,10008.0000,10612.0000,405.5051,9684.0000,12412.0000,bytes
+
+------------------------------------------------------------------------------
+[T3] ROUND-TRIP LATENCY: PLAIN TCP vs. TLS, alternating, 200 pairs per size
+------------------------------------------------------------------------------
+  T3   rtt_plain_tcp_64B                        n=200  mean=   24.759 median=   19.913 p95=   43.890 std=  23.982 min=   10.971 max=  221.138 ms
+BENCH,T3,rtt_plain_tcp_64B,200,24.7586,19.9130,43.8898,23.9817,10.9710,221.1380,ms
+  T3   rtt_tls_encrypted_64B                    n=200  mean=   22.916 median=   20.857 p95=   37.019 std=   9.401 min=   10.597 max=  113.507 ms
+BENCH,T3,rtt_tls_encrypted_64B,200,22.9160,20.8570,37.0189,9.4006,10.5970,113.5070,ms
+  T3   added_latency_median_64B                        0.944 ms
+BENCH,T3,added_latency_median_64B,1,0.9440,0.9440,0.9440,0,0.9440,0.9440,ms
+  T3   added_latency_mean_64B                         -1.843 ms
+BENCH,T3,added_latency_mean_64B,1,-1.8426,-1.8426,-1.8426,0,-1.8426,-1.8426,ms
+  T3   rtt_plain_tcp_1023B                      n=200  mean=   21.306 median=   19.247 p95=   31.792 std=   7.970 min=   11.668 max=   78.819 ms
+BENCH,T3,rtt_plain_tcp_1023B,200,21.3060,19.2465,31.7916,7.9699,11.6680,78.8190,ms
+  T3   rtt_tls_encrypted_1023B                  n=200  mean=   28.907 median=   25.353 p95=   42.459 std=  18.700 min=   15.698 max=  226.859 ms
+BENCH,T3,rtt_tls_encrypted_1023B,200,28.9066,25.3525,42.4589,18.6996,15.6980,226.8590,ms
+  T3   added_latency_median_1023B                      6.106 ms
+BENCH,T3,added_latency_median_1023B,1,6.1060,6.1060,6.1060,0,6.1060,6.1060,ms
+  T3   added_latency_mean_1023B                        7.601 ms
+BENCH,T3,added_latency_mean_1023B,1,7.6006,7.6006,7.6006,0,7.6006,7.6006,ms
+
+------------------------------------------------------------------------------
+[T7] MEMORY AND FLASH
+------------------------------------------------------------------------------
+  T7   heap_total                                 315740.000 bytes
+BENCH,T7,heap_total,1,315740.0000,315740.0000,315740.0000,0,315740.0000,315740.0000,bytes
+  T7   heap_peak_used                             188020.000 bytes
+BENCH,T7,heap_peak_used,1,188020.0000,188020.0000,188020.0000,0,188020.0000,188020.0000,bytes
+  T7   heap_free_now                              140024.000 bytes
+BENCH,T7,heap_free_now,1,140024.0000,140024.0000,140024.0000,0,140024.0000,140024.0000,bytes
+  T7   heap_largest_free_block                     42996.000 bytes
+BENCH,T7,heap_largest_free_block,1,42996.0000,42996.0000,42996.0000,0,42996.0000,42996.0000,bytes
+  T7   task_stack_never_used                       62748.000 bytes
+BENCH,T7,task_stack_never_used,1,62748.0000,62748.0000,62748.0000,0,62748.0000,62748.0000,bytes
+  T7   task_stack_used                              2788.000 bytes
+BENCH,T7,task_stack_used,1,2788.0000,2788.0000,2788.0000,0,2788.0000,2788.0000,bytes
+  T7   flash_firmware_size                       1143680.000 bytes
+BENCH,T7,flash_firmware_size,1,1143680.0000,1143680.0000,1143680.0000,0,1143680.0000,1143680.0000,bytes
+
+==============================================================================
+BENCHMARK COMPLETE.
