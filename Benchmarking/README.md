@@ -16,7 +16,8 @@ Benchmarking/
 ├── 2_key_exchange/              key exchange: X25519 vs ML-KEM, and the classical options
 ├── 3_mldsa_levels/              ML-DSA-44 vs 65 vs 87
 ├── 4_whole_vpn/                 the whole VPN over Wi-Fi, classical vs post-quantum
-└── 5_tls_vs_vpn/                our VPN vs mutual TLS 1.3 (wolfSSL) on the same ESP32
+├── 5_tls_vs_vpn/                our VPN vs mutual TLS 1.3 (wolfSSL) on the same ESP32
+└── 6_wireguard/                 WireGuard on the ESP32, with vs without the tunnel, and why existing VPNs don't fit
 ```
 
 ## Results so far (ESP32 at 240 MHz, median of 1,000 runs)

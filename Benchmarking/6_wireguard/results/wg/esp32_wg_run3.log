@@ -1,0 +1,295 @@
+HOST,date,2026-12-05T21:59:45
+HOST,git_commit,unknown
+HOST,git_uncommitted_changes,no
+HOST,port,COM11
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0,�A%]A�0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+�+��0x3fff0030,len:1344
+load:0x40078000,len:13964
+load:0x40080400,len:3600
+entry 0x400805f0
+
+Connecting to Wi-Fi ...
+Wi-Fi connected, IP 10.93.180.58, RSSI -57 dBm
+
+==============================================================================
+SYSTEM BENCHMARK: WireGuard vs no VPN (same run)
+Laptop 10.93.180.253 (direct) / 10.8.0.1 (tunnel) | ESP32 @ 240 MHz
+META,build,Dec  5 2026 20:48:36
+META,protocol,WireGuard (Noise_IKpsk2: X25519, ChaCha20-Poly1305, BLAKE2s), no pre-shared key
+META,wireguard_library,WireGuard-ESP32 (ciniml) 0.1.5
+META,arduino_core,2.0.17
+META,esp_idf,v4.4.7-dirty
+META,chip,ESP32-D0WD rev 1, 2 cores, CPU 240 MHz
+META,wifi_rssi_dbm,-57
+META,clock_synced,yes
+==============================================================================
+BENCH,id,metric,n,mean,median,p95,std,min,max,unit
+
+------------------------------------------------------------------------------
+[T0] SET-UP BEFORE A TUNNEL CAN EXIST
+------------------------------------------------------------------------------
+  T0   wifi_join_time                               2310.808 ms
+BENCH,T0,wifi_join_time,1,2310.8081,2310.8081,2310.8081,0,2310.8081,2310.8081,ms
+  T0   ntp_clock_sync_time                           699.841 ms
+BENCH,T0,ntp_clock_sync_time,1,699.8410,699.8410,699.8410,0,699.8410,699.8410,ms
+  T0   ntp_clock_synced                                1.000 bool
+BENCH,T0,ntp_clock_synced,1,1.0000,1.0000,1.0000,0,1.0000,1.0000,bool
+CHECK,direct path OK (echo server answers)
+CHECK,first tunnel OK: up after 587.5 ms, 42 probes, heap used 1332 B
+
+------------------------------------------------------------------------------
+[T1] WIREGUARD LIBRARY CRYPTO SPEED (100 runs each, no network)
+------------------------------------------------------------------------------
+  T1   x25519_keygen                            n=100  mean=   29.830 median=   29.829 p95=   29.838 std=   0.005 min=   29.818 max=   29.850 ms
+BENCH,T1,x25519_keygen,100,29.8295,29.8290,29.8380,0.0051,29.8180,29.8500,ms
+  T1   x25519_shared_secret                     n=100  mean=   29.859 median=   29.860 p95=   29.872 std=   0.007 min=   29.835 max=   29.874 ms
+BENCH,T1,x25519_shared_secret,100,29.8591,29.8600,29.8720,0.0071,29.8350,29.8740,ms
+  T1   chacha20poly1305_encrypt_64B             n=100  mean=    0.048 median=    0.046 p95=    0.054 std=   0.012 min=    0.045 max=    0.167 ms
+BENCH,T1,chacha20poly1305_encrypt_64B,100,0.0475,0.0460,0.0540,0.0122,0.0450,0.1670,ms
+  T1   chacha20poly1305_decrypt_64B             n=100  mean=    0.044 median=    0.044 p95=    0.044 std=   0.002 min=    0.043 max=    0.056 ms
+BENCH,T1,chacha20poly1305_decrypt_64B,100,0.0441,0.0440,0.0444,0.0021,0.0430,0.0560,ms
+  T1   chacha20poly1305_encrypt_1023B           n=100  mean=    0.346 median=    0.344 p95=    0.352 std=   0.004 min=    0.343 max=    0.352 ms
+BENCH,T1,chacha20poly1305_encrypt_1023B,100,0.3459,0.3440,0.3520,0.0038,0.3430,0.3520,ms
+  T1   chacha20poly1305_decrypt_1023B           n=100  mean=    0.344 median=    0.341 p95=    0.349 std=   0.004 min=    0.340 max=    0.352 ms
+BENCH,T1,chacha20poly1305_decrypt_1023B,100,0.3439,0.3410,0.3490,0.0039,0.3400,0.3520,ms
+  T1   crypto_failures                                 0.000 count
+BENCH,T1,crypto_failures,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+
+------------------------------------------------------------------------------
+[T2] WIREGUARD TUNNEL SET-UP OVER WI-FI (100 runs, 2200 ms apart)
+------------------------------------------------------------------------------
+HEAP,cycle,free_before_begin,free_tunnel_up,free_after_end
+HEAP,1,184492,183252,184492
+HEAP,2,184492,183156,184396
+HEAP,3,184396,183164,184396
+HEAP,4,184396,183164,184396
+HEAP,5,184396,183164,184396
+HEAP,6,184396,183164,184396
+HEAP,7,184396,183164,184396
+HEAP,8,184396,183164,184396
+HEAP,9,184396,183164,184396
+HEAP,10,184396,183164,184396
+  ... 10/100 tunnel set-ups done
+HEAP,11,184396,183164,184396
+HEAP,12,184396,183164,184396
+HEAP,13,184396,183164,184396
+HEAP,14,184396,183164,184396
+HEAP,15,184396,183164,184396
+HEAP,16,184396,183164,184396
+HEAP,17,184396,183164,184396
+HEAP,18,184396,183164,184396
+HEAP,19,184396,183164,184396
+HEAP,20,184396,183164,184396
+  ... 20/100 tunnel set-ups done
+HEAP,21,184396,183164,184396
+HEAP,22,184396,183164,184396
+HEAP,23,184396,183164,184396
+HEAP,24,184396,183164,184396
+HEAP,25,184396,183164,184396
+HEAP,26,184396,183164,184396
+HEAP,27,184396,183164,184396
+HEAP,28,184396,183164,184396
+HEAP,29,184396,183164,184396
+HEAP,30,184396,183164,184396
+  ... 30/100 tunnel set-ups done
+HEAP,31,184396,183164,184396
+HEAP,32,184396,183164,184396
+HEAP,33,184396,183164,184396
+HEAP,34,184396,183164,184396
+HEAP,35,184396,183164,184396
+HEAP,36,184396,183164,184396
+HEAP,37,184396,183164,184396
+HEAP,38,184396,183164,184396
+HEAP,39,184396,183164,184396
+HEAP,40,184396,183164,184396
+  ... 40/100 tunnel set-ups done
+HEAP,41,184396,183164,184396
+HEAP,42,184396,183164,184396
+HEAP,43,184396,183164,184396
+HEAP,44,184396,183164,184396
+HEAP,45,184396,183164,184396
+HEAP,46,184396,183164,184396
+HEAP,47,184396,183164,184396
+HEAP,48,184396,183164,184396
+HEAP,49,184396,183164,184396
+HEAP,50,184396,183164,184396
+  ... 50/100 tunnel set-ups done
+HEAP,51,184396,183164,184396
+HEAP,52,184396,183164,184396
+HEAP,53,184396,183164,184396
+HEAP,54,184396,183164,184396
+HEAP,55,184396,183164,184396
+HEAP,56,184396,183164,184396
+HEAP,57,184396,183164,184396
+HEAP,58,184396,183164,184396
+HEAP,59,184396,183164,184396
+HEAP,60,184396,183164,184396
+  ... 60/100 tunnel set-ups done
+HEAP,61,184396,183164,184396
+HEAP,62,184396,183164,184396
+HEAP,63,184396,183164,184396
+HEAP,64,184396,183164,184396
+HEAP,65,184396,183164,184396
+HEAP,66,184396,183164,184396
+HEAP,67,184396,183164,184396
+HEAP,68,184396,183164,184396
+HEAP,69,184396,183164,184396
+HEAP,70,184396,183164,184396
+  ... 70/100 tunnel set-ups done
+HEAP,71,184396,183164,184396
+HEAP,72,184396,183164,184396
+HEAP,73,184396,183164,184396
+HEAP,74,184396,183164,184396
+HEAP,75,184396,183164,184396
+HEAP,76,184396,183164,184396
+HEAP,77,184396,183164,184396
+HEAP,78,184396,183164,184396
+HEAP,79,184396,183164,184396
+HEAP,80,184396,183164,184396
+  ... 80/100 tunnel set-ups done
+HEAP,81,184396,183164,184396
+HEAP,82,184396,183164,184396
+HEAP,83,184396,183164,184396
+HEAP,84,184396,183164,184396
+HEAP,85,184396,183164,184396
+HEAP,86,184396,183164,184396
+HEAP,87,184396,183164,184396
+HEAP,88,184396,183164,184396
+HEAP,89,184396,183164,184396
+HEAP,90,184396,183164,184396
+  ... 90/100 tunnel set-ups done
+HEAP,91,184396,183164,184396
+HEAP,92,184396,183164,184396
+HEAP,93,184396,183164,184396
+HEAP,94,184396,183164,184396
+HEAP,95,184396,183164,184396
+HEAP,96,184396,183164,184396
+HEAP,97,184396,183164,184396
+HEAP,98,184396,183164,184396
+HEAP,99,184396,183164,184396
+HEAP,100,184396,183164,184396
+  ... 100/100 tunnel set-ups done
+  T2   wg_begin_call                            n=100  mean=   61.063 median=   61.061 p95=   61.070 std=   0.013 min=   61.056 max=   61.167 ms
+BENCH,T2,wg_begin_call,100,61.0633,61.0610,61.0701,0.0125,61.0560,61.1670,ms
+  T2   tunnel_up_time                           n=100  mean=  577.104 median=  570.379 p95=  606.839 std=  21.126 min=  564.870 max=  720.350 ms
+BENCH,T2,tunnel_up_time,100,577.1037,570.3790,606.8394,21.1257,564.8700,720.3500,ms
+  T2   probes_until_up                          n=100  mean=   40.790 median=   40.000 p95=   44.000 std=   2.100 min=   40.000 max=   55.000 count
+BENCH,T2,probes_until_up,100,40.7900,40.0000,44.0000,2.1000,40.0000,55.0000,count
+  T2   handshake_failures                              0.000 count
+BENCH,T2,handshake_failures,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  T2   tunnel_heap_cost                         n=100  mean= 1233.120 median= 1232.000 p95= 1232.000 std=  10.423 min= 1232.000 max= 1336.000 bytes
+BENCH,T2,tunnel_heap_cost,100,1233.1200,1232.0000,1232.0000,10.4227,1232.0000,1336.0000,bytes
+  T2   heap_lost_per_reconnect                         0.970 bytes
+BENCH,T2,heap_lost_per_reconnect,1,0.9697,0.9697,0.9697,0,0.9697,0.9697,bytes
+
+------------------------------------------------------------------------------
+[T5] CLOCK DEPENDENCY: HANDSHAKE WITH A WRONG CLOCK, THEN WITH THE CLOCK FIXED
+------------------------------------------------------------------------------
+  T5   tunnel_up_with_clock_1970                       0.000 bool
+BENCH,T5,tunnel_up_with_clock_1970,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,bool
+  T5   tunnel_up_after_clock_fixed                     1.000 bool
+BENCH,T5,tunnel_up_after_clock_fixed,1,1.0000,1.0000,1.0000,0,1.0000,1.0000,bool
+  wrong clock: NO tunnel within the timeout; clock fixed: tunnel came up
+
+------------------------------------------------------------------------------
+[T3] ROUND-TRIP TIME: DIRECT vs WIREGUARD, UDP and TCP, 200 per size and path
+------------------------------------------------------------------------------
+  T3   rtt_udp_direct_64B                       n=200  mean=    8.458 median=    5.709 p95=   33.322 std=   8.493 min=    2.698 max=   41.882 ms
+BENCH,T3,rtt_udp_direct_64B,200,8.4583,5.7095,33.3224,8.4930,2.6980,41.8820,ms
+  T3   udp_lost_direct_64B                             0.000 count
+BENCH,T3,udp_lost_direct_64B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  T3   rtt_tcp_direct_64B                       n=200  mean=    6.650 median=    5.892 p95=   10.546 std=   3.763 min=    3.316 max=   40.689 ms
+BENCH,T3,rtt_tcp_direct_64B,200,6.6501,5.8920,10.5459,3.7631,3.3160,40.6890,ms
+  T3   tcp_timeouts_direct_64B                         0.000 count
+BENCH,T3,tcp_timeouts_direct_64B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  T3   rtt_udp_wireguard_64B                    n=200  mean=    7.229 median=    6.256 p95=   11.857 std=   5.238 min=    3.041 max=   43.638 ms
+BENCH,T3,rtt_udp_wireguard_64B,200,7.2287,6.2560,11.8573,5.2383,3.0410,43.6380,ms
+  T3   udp_lost_wireguard_64B                          0.000 count
+BENCH,T3,udp_lost_wireguard_64B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  T3   rtt_tcp_wireguard_64B                    n=200  mean=    7.679 median=    6.448 p95=   12.806 std=   5.234 min=    4.022 max=   47.870 ms
+BENCH,T3,rtt_tcp_wireguard_64B,200,7.6786,6.4475,12.8055,5.2344,4.0220,47.8700,ms
+  T3   tcp_timeouts_wireguard_64B                      0.000 count
+BENCH,T3,tcp_timeouts_wireguard_64B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  T3   added_latency_udp_median_64B                    0.547 ms
+BENCH,T3,added_latency_udp_median_64B,1,0.5465,0.5465,0.5465,0,0.5465,0.5465,ms
+  T3   added_latency_tcp_median_64B                    0.556 ms
+BENCH,T3,added_latency_tcp_median_64B,1,0.5555,0.5555,0.5555,0,0.5555,0.5555,ms
+  T3   rtt_udp_direct_1023B                     n=200  mean=   15.180 median=   10.417 p95=   39.721 std=  14.405 min=    4.778 max=  114.795 ms
+BENCH,T3,rtt_udp_direct_1023B,200,15.1799,10.4175,39.7210,14.4049,4.7780,114.7950,ms
+  T3   udp_lost_direct_1023B                           0.000 count
+BENCH,T3,udp_lost_direct_1023B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  T3   rtt_tcp_direct_1023B                     n=200  mean=   15.600 median=   11.038 p95=   35.775 std=  17.651 min=    5.211 max=  214.293 ms
+BENCH,T3,rtt_tcp_direct_1023B,200,15.6002,11.0375,35.7749,17.6514,5.2110,214.2930,ms
+  T3   tcp_timeouts_direct_1023B                       0.000 count
+BENCH,T3,tcp_timeouts_direct_1023B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+  T3   rtt_udp_wireguard_1023B                  n=198  mean=   15.588 median=   11.651 p95=   39.625 std=  11.127 min=    6.319 max=   64.468 ms
+BENCH,T3,rtt_udp_wireguard_1023B,198,15.5885,11.6510,39.6247,11.1272,6.3190,64.4680,ms
+  T3   udp_lost_wireguard_1023B                        2.000 count
+BENCH,T3,udp_lost_wireguard_1023B,1,2.0000,2.0000,2.0000,0,2.0000,2.0000,count
+  T3   rtt_tcp_wireguard_1023B                  n=198  mean=   24.688 median=   13.529 p95=   48.731 std=  97.341 min=    6.928 max= 1376.994 ms
+BENCH,T3,rtt_tcp_wireguard_1023B,198,24.6885,13.5290,48.7307,97.3407,6.9280,1376.9940,ms
+  T3   tcp_timeouts_wireguard_1023B                    2.000 count
+BENCH,T3,tcp_timeouts_wireguard_1023B,1,2.0000,2.0000,2.0000,0,2.0000,2.0000,count
+  T3   added_latency_udp_median_1023B                  1.234 ms
+BENCH,T3,added_latency_udp_median_1023B,1,1.2335,1.2335,1.2335,0,1.2335,1.2335,ms
+  T3   added_latency_tcp_median_1023B                  2.491 ms
+BENCH,T3,added_latency_tcp_median_1023B,1,2.4915,2.4915,2.4915,0,2.4915,2.4915,ms
+
+------------------------------------------------------------------------------
+[T4] THROUGHPUT: DIRECT vs WIREGUARD (5 reps; TCP 256 KB upload; UDP 2000 x 1000 B)
+------------------------------------------------------------------------------
+  ... 1/5 throughput rounds done
+  ... 2/5 throughput rounds done
+  ... 3/5 throughput rounds done
+  ... 4/5 throughput rounds done
+  ... 5/5 throughput rounds done
+  T4   tcp_goodput_direct                       n=5    mean= 1019.657 median=  321.651 p95= 2278.833 std=1072.351 min=  151.143 max= 2340.462 kbps
+BENCH,T4,tcp_goodput_direct,5,1019.6569,321.6509,2278.8330,1072.3510,151.1434,2340.4617,kbps
+  T4   udp_offered_direct                       n=5    mean= 3805.872 median= 1584.573 p95= 9045.012 std=3911.813 min=  603.726 max= 9938.395 kbps
+BENCH,T4,udp_offered_direct,5,3805.8721,1584.5728,9045.0117,3911.8132,603.7260,9938.3945,kbps
+  T4   udp_delivered_direct                     n=5    mean= 3803.624 median= 1582.196 p95= 9045.012 std=3913.928 min=  595.576 max= 9938.395 kbps
+BENCH,T4,udp_delivered_direct,5,3803.6235,1582.1958,9045.0117,3913.9280,595.5757,9938.3945,kbps
+  T4   udp_loss_direct                          n=5    mean=    0.310 median=    0.050 p95=    1.110 std=   0.585 min=    0.000 max=    1.350 percent
+BENCH,T4,udp_loss_direct,5,0.3100,0.0500,1.1100,0.5846,0.0000,1.3500,percent
+  T4   udp_send_errors_direct                   n=5    mean= 8791.200 median= 8336.000 p95=21533.000 std=9714.588 min=   53.000 max=24566.000 count
+BENCH,T4,udp_send_errors_direct,5,8791.2002,8336.0000,21533.0000,9714.5879,53.0000,24566.0000,count
+  T4   tcp_goodput_wireguard                    n=5    mean=  951.490 median=  708.440 p95= 1739.615 std= 621.975 min=  354.259 max= 1839.063 kbps
+BENCH,T4,tcp_goodput_wireguard,5,951.4901,708.4403,1739.6145,621.9755,354.2591,1839.0634,kbps
+  T4   udp_offered_wireguard                    n=5    mean= 1307.207 median=  303.147 p95= 4371.312 std=2274.486 min=  242.570 max= 5375.174 kbps
+BENCH,T4,udp_offered_wireguard,5,1307.2073,303.1470,4371.3125,2274.4858,242.5703,5375.1738,kbps
+  T4   udp_delivered_wireguard                  n=5    mean= 1303.076 median=  300.267 p95= 4370.067 std=2276.796 min=  237.112 max= 5375.174 kbps
+BENCH,T4,udp_delivered_wireguard,5,1303.0757,300.2671,4370.0674,2276.7959,237.1125,5375.1738,kbps
+  T4   udp_loss_wireguard                       n=5    mean=    1.460 median=    1.750 p95=    2.330 std=   0.986 min=    0.000 max=    2.350 percent
+BENCH,T4,udp_loss_wireguard,5,1.4600,1.7500,2.3300,0.9864,0.0000,2.3500,percent
+  T4   udp_send_errors_wireguard                n=5    mean=35987.000 median=42938.000 p95=51685.199 std=21022.248 min=   61.000 max=52480.000 count
+BENCH,T4,udp_send_errors_wireguard,5,35987.0000,42938.0000,51685.1992,21022.2480,61.0000,52480.0000,count
+
+------------------------------------------------------------------------------
+[T7] MEMORY AND FLASH
+------------------------------------------------------------------------------
+  T7   heap_total                                 293816.000 bytes
+BENCH,T7,heap_total,1,293816.0000,293816.0000,293816.0000,0,293816.0000,293816.0000,bytes
+  T7   heap_free_before_wireguard                 184752.000 bytes
+BENCH,T7,heap_free_before_wireguard,1,184752.0000,184752.0000,184752.0000,0,184752.0000,184752.0000,bytes
+  T7   heap_peak_used                             167944.000 bytes
+BENCH,T7,heap_peak_used,1,167944.0000,167944.0000,167944.0000,0,167944.0000,167944.0000,bytes
+  T7   heap_free_now                              182872.000 bytes
+BENCH,T7,heap_free_now,1,182872.0000,182872.0000,182872.0000,0,182872.0000,182872.0000,bytes
+  T7   heap_largest_free_block                    110580.000 bytes
+BENCH,T7,heap_largest_free_block,1,110580.0000,110580.0000,110580.0000,0,110580.0000,110580.0000,bytes
+  T7   task_stack_never_used                       29460.000 bytes
+BENCH,T7,task_stack_never_used,1,29460.0000,29460.0000,29460.0000,0,29460.0000,29460.0000,bytes
+  T7   task_stack_used                              3308.000 bytes
+BENCH,T7,task_stack_used,1,3308.0000,3308.0000,3308.0000,0,3308.0000,3308.0000,bytes
+  T7   flash_firmware_size                        786272.000 bytes
+BENCH,T7,flash_firmware_size,1,786272.0000,786272.0000,786272.0000,0,786272.0000,786272.0000,bytes
+  T7   wireguard_linked                                1.000 bool
+BENCH,T7,wireguard_linked,1,1.0000,1.0000,1.0000,0,1.0000,1.0000,bool
+
+==============================================================================
+BENCHMARK COMPLETE.

@@ -38,3 +38,7 @@ Benchmarking/5_tls_vs_vpn/third_party/
 Benchmarking/5_tls_vs_vpn/laptop/build/
 Benchmarking/5_tls_vs_vpn/certs/
 Benchmarking/5_tls_vs_vpn/esp32_tls_bench/certs.h
+
+# WireGuard benchmark: lab keys made by laptop/setup_wireguard.sh
+Benchmarking/6_wireguard/laptop/keys/
+Benchmarking/6_wireguard/esp32_wg_bench/wg_keys.h

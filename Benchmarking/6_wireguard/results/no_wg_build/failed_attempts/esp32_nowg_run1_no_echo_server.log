@@ -1,0 +1,79 @@
+HOST,date,2026-12-06T01:00:52
+HOST,git_commit,unknown
+HOST,git_uncommitted_changes,no
+HOST,port,COM11
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:1344
+load:0x40078000,len:13964
+load:0x40080400,len:3600
+entry 0x400805f0
+
+Connecting to Wi-Fi ...
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:1344
+load:0x40078000,len:13964
+load:0x40080400,len:3600
+entry 0x400805f0
+
+Connecting to Wi-Fi ...
+Wi-Fi connected, IP 10.93.180.58, RSSI -52 dBm
+
+==============================================================================
+SYSTEM BENCHMARK: no VPN only (WireGuard not linked)
+Laptop 10.93.180.253 (direct) / 10.8.0.1 (tunnel) | ESP32 @ 240 MHz
+META,build,Dec  6 2026 00:57:34
+META,protocol,WireGuard (Noise_IKpsk2: X25519, ChaCha20-Poly1305, BLAKE2s), no pre-shared key
+META,wireguard_library,not linked
+META,arduino_core,2.0.17
+META,esp_idf,v4.4.7-dirty
+META,chip,ESP32-D0WD rev 1, 2 cores, CPU 240 MHz
+META,wifi_rssi_dbm,-52
+META,clock_synced,yes
+==============================================================================
+BENCH,id,metric,n,mean,median,p95,std,min,max,unit
+
+------------------------------------------------------------------------------
+[T0] SET-UP BEFORE A TUNNEL CAN EXIST
+------------------------------------------------------------------------------
+  T0   wifi_join_time                             159757.812 ms
+BENCH,T0,wifi_join_time,1,159757.8125,159757.8125,159757.8125,0,159757.8125,159757.8125,ms
+  T0   ntp_clock_sync_time                          1099.861 ms
+BENCH,T0,ntp_clock_sync_time,1,1099.8610,1099.8610,1099.8610,0,1099.8610,1099.8610,ms
+  T0   ntp_clock_synced                                1.000 bool
+BENCH,T0,ntp_clock_synced,1,1.0000,1.0000,1.0000,0,1.0000,1.0000,bool
+ERROR: no UDP echo from 10.93.180.253:9202. Is laptop/echo_server.py running, and the firewall open?
+
+------------------------------------------------------------------------------
+[T7] MEMORY AND FLASH
+------------------------------------------------------------------------------
+  T7   heap_total                                 310540.000 bytes
+BENCH,T7,heap_total,1,310540.0000,310540.0000,310540.0000,0,310540.0000,310540.0000,bytes
+  T7   heap_free_before_wireguard                 201116.000 bytes
+BENCH,T7,heap_free_before_wireguard,1,201116.0000,201116.0000,201116.0000,0,201116.0000,201116.0000,bytes
+  T7   heap_peak_used                             113316.000 bytes
+BENCH,T7,heap_peak_used,1,113316.0000,113316.0000,113316.0000,0,113316.0000,113316.0000,bytes
+  T7   heap_free_now                              201116.000 bytes
+BENCH,T7,heap_free_now,1,201116.0000,201116.0000,201116.0000,0,201116.0000,201116.0000,bytes
+  T7   heap_largest_free_block                    110580.000 bytes
+BENCH,T7,heap_largest_free_block,1,110580.0000,110580.0000,110580.0000,0,110580.0000,110580.0000,bytes
+  T7   task_stack_never_used                       30808.000 bytes
+BENCH,T7,task_stack_never_used,1,30808.0000,30808.0000,30808.0000,0,30808.0000,30808.0000,bytes
+  T7   task_stack_used                              1960.000 bytes
+BENCH,T7,task_stack_used,1,1960.0000,1960.0000,1960.0000,0,1960.0000,1960.0000,bytes
+  T7   flash_firmware_size                        762032.000 bytes
+BENCH,T7,flash_firmware_size,1,762032.0000,762032.0000,762032.0000,0,762032.0000,762032.0000,bytes
+  T7   wireguard_linked                                0.000 bool
+BENCH,T7,wireguard_linked,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,bool
+
+==============================================================================
+BENCHMARK COMPLETE.

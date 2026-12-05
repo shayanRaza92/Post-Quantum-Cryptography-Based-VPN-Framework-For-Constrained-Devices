@@ -60,7 +60,7 @@ def main():
     commit, dirty = git_commit()
     bench_lines, done = [], False
     deadline = time.time() + args.timeout * 60
-    with serial.Serial(args.port, args.baud, timeout=1) as port, open(log_path, "w") as log:
+    with serial.Serial(args.port, args.baud, timeout=1) as port, open(log_path, "w", encoding="utf-8") as log:
         port.setDTR(False); port.setRTS(True); time.sleep(0.1); port.setRTS(False)   # reset the ESP32
         log.write(f"HOST,date,{dt.datetime.now().isoformat(timespec='seconds')}\n")
         log.write(f"HOST,git_commit,{commit}\nHOST,git_uncommitted_changes,{dirty}\nHOST,port,{args.port}\n")
@@ -80,7 +80,7 @@ def main():
                 done = True
                 break
     if bench_lines:
-        csv_path.write_text("\n".join(bench_lines) + "\n")
+        csv_path.write_text("\n".join(bench_lines) + "\n", encoding="utf-8")
     print(f"\n{'Finished' if done else 'STOPPED (timeout, run incomplete)'}: {log_path}"
           + (f" and {csv_path} ({len(bench_lines) - 1} results)" if bench_lines else ""))
 
