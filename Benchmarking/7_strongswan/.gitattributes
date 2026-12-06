@@ -1,0 +1,6 @@
+# Files copied into / run inside the Linux containers must keep Unix line endings.
+# With Windows line endings (core.autocrlf=true on checkout) "#!/bin/sh\r" fails and
+# the containers do not start.
+*.sh                text eol=lf
+docker/Dockerfile   text eol=lf
+container_scripts/* text eol=lf
