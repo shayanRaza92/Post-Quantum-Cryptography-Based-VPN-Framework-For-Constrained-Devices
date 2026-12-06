@@ -1,0 +1,13 @@
+item,bytes
+charon_binary,22416
+libcharon,578760
+libstrongswan,406688
+plugins_all,1376456
+plugins_count,51
+plugins_minimal_set,530992
+libcrypto,4997904
+libssl,851832
+openssl_providers_dir,104280
+musl_libc,670312
+swanctl_binary,84256
+strongswan_pkg_installed,3123200

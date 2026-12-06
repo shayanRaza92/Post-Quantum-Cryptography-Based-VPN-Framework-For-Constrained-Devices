@@ -1,0 +1,16 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+P_hybrid_mlkem512,handshake_on_wire_time,100,7.7659,7.0610,12.3093,2.1704,5.2099,15.9612,ms
+P_hybrid_mlkem512,init_response_time,100,1.2471,1.1485,1.6778,0.7313,0.7510,7.9272,ms
+P_hybrid_mlkem512,intermediate_time,100,1.0963,0.9621,1.5482,0.8679,0.5648,9.3122,ms
+P_hybrid_mlkem512,handshake_messages,100,6.0000,6.0000,6.0000,0.0000,6.0000,6.0000,count
+P_hybrid_mlkem512,handshake_ip_bytes,100,3558.0000,3558.0000,3558.0000,0.0000,3558.0000,3558.0000,B
+P_hybrid_mlkem512,handshake_ike_bytes,100,3390.0000,3390.0000,3390.0000,0.0000,3390.0000,3390.0000,B
+P_hybrid_mlkem512,init_ip_bytes,100,585.0000,585.0000,585.0000,0.0000,585.0000,585.0000,B
+P_hybrid_mlkem512,intermediate_ip_bytes,100,1754.0000,1754.0000,1754.0000,0.0000,1754.0000,1754.0000,B
+P_hybrid_mlkem512,auth_ip_bytes,100,1219.0000,1219.0000,1219.0000,0.0000,1219.0000,1219.0000,B
+P_hybrid_mlkem512,largest_message_ip_bytes,100,893.0000,893.0000,893.0000,0.0000,893.0000,893.0000,B
+P_hybrid_mlkem512,teardown_ip_bytes,100,178.0000,178.0000,178.0000,0.0000,178.0000,178.0000,B
+P_hybrid_mlkem512,complete_handshakes,1,100.0000,100.0000,100.0000,0,100.0000,100.0000,count
+P_hybrid_mlkem512,ip_fragments,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+P_hybrid_mlkem512,esp_packets,1,400.0000,400.0000,400.0000,0,400.0000,400.0000,count
+P_hybrid_mlkem512,esp_bytes,1,56000.0000,56000.0000,56000.0000,0,56000.0000,56000.0000,B

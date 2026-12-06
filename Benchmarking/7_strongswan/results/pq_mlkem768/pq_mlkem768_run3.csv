@@ -1,0 +1,6 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+S_pq_mlkem768,ike_initiate_time,100,17.097,16.530,22.641,2.811,11.695,26.056,ms
+S_pq_mlkem768,charon_rss_tunnel_up,100,9671.680,9728.000,9728.000,63.858,9600.000,9728.000,kB
+S_pq_mlkem768,ping_rtt_plain,200,0.110,0.108,0.168,0.030,0.051,0.263,ms
+S_pq_mlkem768,ping_rtt_esp,200,0.146,0.140,0.230,0.050,0.069,0.309,ms
+S_pq_mlkem768,handshake_failures,100,0,,,,,,count

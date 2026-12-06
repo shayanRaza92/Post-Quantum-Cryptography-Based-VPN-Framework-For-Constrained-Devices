@@ -1,0 +1,4 @@
+# generated helper files (rebuilt on every run)
+_shim_headers/
+_config_esp32.h
+_errt_rename.h

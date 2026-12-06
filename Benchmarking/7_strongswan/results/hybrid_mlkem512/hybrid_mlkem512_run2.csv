@@ -1,0 +1,6 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+S_hybrid_mlkem512,ike_initiate_time,100,33.041,33.176,42.873,6.088,20.574,49.876,ms
+S_hybrid_mlkem512,charon_rss_tunnel_up,100,9451.520,9472.000,9600.000,92.266,9344.000,9600.000,kB
+S_hybrid_mlkem512,ping_rtt_plain,200,0.149,0.155,0.196,0.039,0.052,0.431,ms
+S_hybrid_mlkem512,ping_rtt_esp,200,0.209,0.212,0.286,0.045,0.090,0.368,ms
+S_hybrid_mlkem512,handshake_failures,100,0,,,,,,count

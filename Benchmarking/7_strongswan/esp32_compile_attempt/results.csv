@@ -1,0 +1,21 @@
+file,layer,purpose,result,errors,implicit_functions,first_problem,detail
+src/libstrongswan/collections/linked_list.c,libstrongswan,list container (plain C),FAILED,1,0,missing header,poll.h
+src/libstrongswan/utils/chunk.c,libstrongswan,byte buffers (plain C + file mapping),FAILED,1,0,missing header,sys/mman.h
+src/libstrongswan/crypto/proposal/proposal_keywords.c,libstrongswan,parses 'aes256gcm16-...-mlkem768',FAILED,1,0,missing header,poll.h
+src/libstrongswan/networking/host.c,libstrongswan,IP address object,FAILED,1,0,missing header,poll.h
+src/libstrongswan/library.c,libstrongswan,library start-up,FAILED,1,0,missing header,poll.h
+src/libstrongswan/threading/thread.c,libstrongswan,"threads (pthread cancel, TLS)",FAILED,1,0,missing header,poll.h
+src/libstrongswan/threading/mutex.c,libstrongswan,locks / condition variables,FAILED,1,0,missing header,poll.h
+src/libstrongswan/processing/scheduler.c,libstrongswan,timers for rekey / retransmit,FAILED,1,0,missing header,poll.h
+src/libstrongswan/plugins/plugin_loader.c,libstrongswan,loads plugins (dlopen),FAILED,1,0,missing header,poll.h
+src/libstrongswan/networking/streams/stream_unix.c,libstrongswan,Unix socket (swanctl <-> charon),FAILED,1,0,missing header,poll.h
+src/libstrongswan/utils/capabilities.c,libstrongswan,drops root rights (Linux capabilities),FAILED,1,0,missing header,poll.h
+src/libcharon/daemon.c,libcharon,charon daemon core,FAILED,1,0,missing header,syslog.h
+src/libcharon/sa/ikev2/tasks/ike_init.c,libcharon,IKE_SA_INIT / key exchange task,FAILED,1,0,missing header,poll.h
+src/libcharon/network/receiver.c,libcharon,receives IKE packets,FAILED,1,0,missing header,poll.h
+src/libcharon/plugins/socket_default/socket_default_socket.c,plugin,UDP 500/4500 socket,FAILED,1,0,missing header,poll.h
+src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c,plugin,installs ESP keys in the kernel (XFRM),FAILED,1,0,missing header,sys/utsname.h
+src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c,plugin,routes / addresses via netlink,FAILED,1,0,missing header,sys/utsname.h
+src/libcharon/plugins/vici/vici_socket.c,plugin,control interface for swanctl,FAILED,1,0,missing header,poll.h
+src/libstrongswan/plugins/openssl/openssl_kem.c,plugin,ML-KEM (through OpenSSL 3.5),FAILED,1,0,missing header,poll.h
+src/charon/charon.c,charon,"main(): daemon, signals, user/group",FAILED,1,0,missing header,sys/utsname.h

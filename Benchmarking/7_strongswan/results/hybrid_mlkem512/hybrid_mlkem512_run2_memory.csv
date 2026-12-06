@@ -1,0 +1,5 @@
+side,phase,RssAnon_kB,RssFile_kB,Threads,VmData_kB,VmHWM_kB,VmPeak_kB,VmRSS_kB,VmSize_kB
+gw,idle_config_loaded,2176,6656,9,2636,8832,18092,8832,18092
+cl,idle_config_loaded,2304,6912,9,2636,9216,18092,9216,18092
+gw,after_cycles,2560,6784,9,2880,9344,18380,9344,18336
+cl,after_cycles,2688,6912,9,2868,9600,18372,9600,18324

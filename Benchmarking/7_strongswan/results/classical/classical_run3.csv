@@ -1,0 +1,6 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+S_classical,ike_initiate_time,100,31.520,31.499,42.681,6.343,17.639,49.685,ms
+S_classical,charon_rss_tunnel_up,100,9640.960,9600.000,9856.000,92.553,9600.000,9856.000,kB
+S_classical,ping_rtt_plain,200,0.139,0.134,0.189,0.034,0.049,0.319,ms
+S_classical,ping_rtt_esp,200,0.208,0.212,0.268,0.041,0.050,0.359,ms
+S_classical,handshake_failures,100,0,,,,,,count

@@ -1,0 +1,16 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+P_classical,handshake_on_wire_time,100,4.7448,4.5869,6.6051,0.8448,3.2208,7.7479,ms
+P_classical,init_response_time,100,1.0124,0.9875,1.4349,0.2293,0.6008,1.8442,ms
+P_classical,intermediate_time,100,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,ms
+P_classical,handshake_messages,100,4.0000,4.0000,4.0000,0.0000,4.0000,4.0000,count
+P_classical,handshake_ip_bytes,100,1772.0000,1772.0000,1772.0000,0.0000,1772.0000,1772.0000,B
+P_classical,handshake_ike_bytes,100,1660.0000,1660.0000,1660.0000,0.0000,1660.0000,1660.0000,B
+P_classical,init_ip_bytes,100,553.0000,553.0000,553.0000,0.0000,553.0000,553.0000,B
+P_classical,intermediate_ip_bytes,100,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,B
+P_classical,auth_ip_bytes,100,1219.0000,1219.0000,1219.0000,0.0000,1219.0000,1219.0000,B
+P_classical,largest_message_ip_bytes,100,644.0000,644.0000,644.0000,0.0000,644.0000,644.0000,B
+P_classical,teardown_ip_bytes,100,178.0000,178.0000,178.0000,0.0000,178.0000,178.0000,B
+P_classical,complete_handshakes,1,100.0000,100.0000,100.0000,0,100.0000,100.0000,count
+P_classical,ip_fragments,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+P_classical,esp_packets,1,400.0000,400.0000,400.0000,0,400.0000,400.0000,count
+P_classical,esp_bytes,1,56000.0000,56000.0000,56000.0000,0,56000.0000,56000.0000,B
