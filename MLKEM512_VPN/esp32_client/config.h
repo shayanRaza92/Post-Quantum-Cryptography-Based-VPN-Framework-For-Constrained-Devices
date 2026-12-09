@@ -8,7 +8,7 @@ const char* const WIFI_SSID     = "Redmi 13C";     // Name of your Wi-Fi network
 const char* const WIFI_PASSWORD = "92144444";      // Password of your Wi-Fi network
 
 // --- Server Network Settings ---
-const char* const GATEWAY_IP      = "10.60.60.216";   // IP address of your laptop running the server
+const char* const GATEWAY_IP      = "10.190.71.253";   // IP address of your laptop running the server
 const uint16_t    GATEWAY_PORT    = 9200;             // This VPN's gateway port (classical VPN: 9000)
 
 // --- Protocol Version & Algorithm Identifiers ---

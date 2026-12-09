@@ -17,6 +17,13 @@ SHIM="$HERE/host_shim"
 OUT_DIR="${OUT_DIR:-$HERE}"
 CC="${CC:-cc}"
 CFLAGS=(-O2 -fPIC -shared -std=c99)
+LDLIBS=()
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)  # Windows: OS CSPRNG is BCryptGenRandom; avoid libgcc DLL dependency
+    CFLAGS=(-O2 -shared -std=c99 -static-libgcc)
+    LDLIBS=(-lbcrypt)
+    ;;
+esac
 
 build() {  # build <name> <library src dir> <native sub-folder>
   local name="$1" src="$2" native="$3"
@@ -26,7 +33,7 @@ build() {  # build <name> <library src dir> <native sub-folder>
   fi
   "$CC" "${CFLAGS[@]}" -I"$SHIM" -I"$src" -I"$src/$native" \
       "$src/$native"/*.c "$src/$native"/fips202/*.c "$SHIM/host_random.c" \
-      -o "$OUT_DIR/$name"
+      -o "$OUT_DIR/$name" "${LDLIBS[@]}"
   echo "      -> $OUT_DIR/$name"
 }
 

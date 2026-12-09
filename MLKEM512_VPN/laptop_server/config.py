@@ -1,7 +1,7 @@
 from pathlib import Path  # Helps safely find file paths regardless of the operating system
 
 # --- Network Configuration ---
-HOST = "0.0.0.0"           # Listen on all network adapters (Wi-Fi, Ethernet, localhost)
+HOST = "10.190.71.253"           # Listen on all network adapters (Wi-Fi, Ethernet, localhost)
 PORT = 9200                # Port of this gateway (classical VPN: 9000), so both can run at once
 HANDSHAKE_TIMEOUT = 15.0   # Overall seconds allowed for an incoming client to complete the handshake
 TUNNEL_IDLE_TIMEOUT = 30.0 # Inactivity timeout in seconds before closing an idle authenticated tunnel
