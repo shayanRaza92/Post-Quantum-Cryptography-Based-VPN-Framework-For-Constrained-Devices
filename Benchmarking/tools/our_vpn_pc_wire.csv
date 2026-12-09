@@ -1,0 +1,3 @@
+build,handshakes,packets,data_packets,ip_bytes,client_ip_bytes,server_ip_bytes,largest_packet,tcp_payload,mtu
+classical,100,9.0,4.0,830.0,446.0,384.0,180.0,346.0,1500
+pqc,100,15.0,7.0,7358.0,3726.0,3632.0,1500.0,6562.0,1500

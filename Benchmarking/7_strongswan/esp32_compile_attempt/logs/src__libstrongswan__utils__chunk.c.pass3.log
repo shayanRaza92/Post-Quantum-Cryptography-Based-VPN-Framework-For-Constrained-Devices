@@ -1,0 +1,37 @@
+In file included from <strongswan>/src/libstrongswan/utils/chunk.h:35,
+                 from <strongswan>/src/libstrongswan/utils/chunk.c:32:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+<strongswan>/src/libstrongswan/utils/chunk.c: In function 'chunk_map':
+<strongswan>/src/libstrongswan/utils/chunk.c:375:30: error: implicit declaration of function 'mmap' [-Wimplicit-function-declaration]
+  375 |                 chunk->map = mmap(NULL, chunk->len, PROT_READ | PROT_WRITE,
+      |                              ^~~~
+<strongswan>/src/libstrongswan/utils/chunk.c:375:53: error: 'PROT_READ' undeclared (first use in this function); did you mean 'REG_READ'?
+  375 |                 chunk->map = mmap(NULL, chunk->len, PROT_READ | PROT_WRITE,
+      |                                                     ^~~~~~~~~
+      |                                                     REG_READ
+<strongswan>/src/libstrongswan/utils/chunk.c:375:53: note: each undeclared identifier is reported only once for each function it appears in
+<strongswan>/src/libstrongswan/utils/chunk.c:375:65: error: 'PROT_WRITE' undeclared (first use in this function); did you mean 'REG_WRITE'?
+  375 |                 chunk->map = mmap(NULL, chunk->len, PROT_READ | PROT_WRITE,
+      |                                                                 ^~~~~~~~~~
+      |                                                                 REG_WRITE
+<strongswan>/src/libstrongswan/utils/chunk.c:376:56: error: 'MAP_SHARED' undeclared (first use in this function)
+  376 |                                                   wr ? MAP_SHARED : MAP_PRIVATE, chunk->fd, 0);
+      |                                                        ^~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/chunk.c:376:69: error: 'MAP_PRIVATE' undeclared (first use in this function)
+  376 |                                                   wr ? MAP_SHARED : MAP_PRIVATE, chunk->fd, 0);
+      |                                                                     ^~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/chunk.c:377:35: error: 'MAP_FAILED' undeclared (first use in this function); did you mean 'FAILED'?
+  377 |                 if (chunk->map == MAP_FAILED)
+      |                                   ^~~~~~~~~~
+      |                                   FAILED
+<strongswan>/src/libstrongswan/utils/chunk.c: In function 'chunk_unmap_internal':
+<strongswan>/src/libstrongswan/utils/chunk.c:411:41: error: 'MAP_FAILED' undeclared (first use in this function); did you mean 'FAILED'?
+  411 |         if (chunk->map && chunk->map != MAP_FAILED)
+      |                                         ^~~~~~~~~~
+      |                                         FAILED
+<strongswan>/src/libstrongswan/utils/chunk.c:417:23: error: implicit declaration of function 'munmap' [-Wimplicit-function-declaration]
+  417 |                 ret = munmap(chunk->map, chunk->len) == 0;
+      |                       ^~~~~~

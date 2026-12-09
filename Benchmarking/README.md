@@ -17,8 +17,9 @@ Benchmarking/
 ├── 3_mldsa_levels/              ML-DSA-44 vs 65 vs 87
 ├── 4_whole_vpn/                 the whole VPN over Wi-Fi, classical vs post-quantum
 ├── 5_tls_vs_vpn/                our VPN vs mutual TLS 1.3 (wolfSSL) on the same ESP32
-├── 6_wireguard/                 WireGuard on the ESP32, with vs without the tunnel, and why existing VPNs don't fit
-└── 7_strongswan/                strongSwan 6.1 (IKEv2 + ML-KEM) in Docker vs the ESP32 limits; why it cannot run there
+├── 6_wireguard/                 WireGuard on the ESP32, with vs without the tunnel, next to our VPN; why it doesn't fit PQC
+├── 7_strongswan/                strongSwan 6.1 (IKEv2 + ML-KEM) in Docker vs the ESP32 limits and our VPN; why it cannot run there
+└── 8_openvpn/                   OpenVPN 2.7 (TLS 1.3, ML-KEM + ML-DSA-44 certificates) in Docker vs the ESP32 limits and our VPN
 ```
 
 ## Results so far (ESP32 at 240 MHz, median of 1,000 runs)

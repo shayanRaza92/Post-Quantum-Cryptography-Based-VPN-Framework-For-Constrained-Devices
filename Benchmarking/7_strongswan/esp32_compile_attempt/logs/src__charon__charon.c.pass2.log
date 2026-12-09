@@ -1,0 +1,191 @@
+In file included from <strongswan>/src/libstrongswan/library.h:102,
+                 from <strongswan>/src/libcharon/sa/ike_sa.h:36,
+                 from <strongswan>/src/libcharon/attributes/attribute_provider.h:25,
+                 from <strongswan>/src/libcharon/attributes/attribute_manager.h:25,
+                 from <strongswan>/src/libcharon/daemon.h:181,
+                 from <strongswan>/src/charon/charon.c:31:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from <strongswan>/src/libstrongswan/utils/utils.h:51:
+<strongswan>/src/libstrongswan/utils/utils/types.h:68:21: error: conflicting types for 'err_t'; have 'const char *'
+   68 | typedef const char *err_t;
+      |                     ^~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/netif.h:44,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <strongswan>/src/libstrongswan/utils/utils.h:43:
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/err.h:96:14: note: previous declaration of 'err_t' with type 'err_t' {aka 'signed char'}
+   96 | typedef s8_t err_t;
+      |              ^~~~~
+<strongswan>/src/charon/charon.c: In function 'check_pidfile':
+<strongswan>/src/charon/charon.c:44:18: error: 'IPSEC_PIDDIR' undeclared (first use in this function)
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/charon/charon.c:194:19: note: in expansion of macro 'PID_FILE'
+  194 |         fd = open(PID_FILE, O_RDONLY | flags);
+      |                   ^~~~~~~~
+<strongswan>/src/charon/charon.c:44:18: note: each undeclared identifier is reported only once for each function it appears in
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/charon/charon.c:194:19: note: in expansion of macro 'PID_FILE'
+  194 |         fd = open(PID_FILE, O_RDONLY | flags);
+      |                   ^~~~~~~~
+<strongswan>/src/charon/charon.c:44:31: error: expected ')' before string constant
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                               ^~~~~~~~~~~~~
+<strongswan>/src/charon/charon.c:194:19: note: in expansion of macro 'PID_FILE'
+  194 |         fd = open(PID_FILE, O_RDONLY | flags);
+      |                   ^~~~~~~~
+<strongswan>/src/charon/charon.c:194:18: note: to match this '('
+  194 |         fd = open(PID_FILE, O_RDONLY | flags);
+      |                  ^
+<strongswan>/src/charon/charon.c:194:14: error: too few arguments to function 'open'
+  194 |         fd = open(PID_FILE, O_RDONLY | flags);
+      |              ^~~~
+In file included from <esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/sys/fcntl.h:3,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/newlib/platform_include/sys/fcntl.h:8,
+                 from <esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/fcntl.h:1,
+                 from <strongswan>/src/charon/charon.c:28:
+<esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/sys/_default_fcntl.h:213:12: note: declared here
+  213 | extern int open (const char *, int, ...);
+      |            ^~~~
+In file included from <strongswan>/src/libcharon/control/controller.h:26,
+                 from <strongswan>/src/libcharon/daemon.h:186:
+<strongswan>/src/charon/charon.c:44:18: error: expected ')' before 'IPSEC_PIDDIR'
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:74: note: in definition of macro 'DBG1'
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                                          ^~~~~~
+<strongswan>/src/charon/charon.c:220:74: note: in expansion of macro 'PID_FILE'
+  220 |                                 DBG1(DBG_DMN, "charon already running ('"PID_FILE"' exists)");
+      |                                                                          ^~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:50: note: to match this '('
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                  ^
+<strongswan>/src/charon/charon.c:220:33: note: in expansion of macro 'DBG1'
+  220 |                                 DBG1(DBG_DMN, "charon already running ('"PID_FILE"' exists)");
+      |                                 ^~~~
+<strongswan>/src/charon/charon.c:44:18: error: expected ')' before 'IPSEC_PIDDIR'
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:74: note: in definition of macro 'DBG1'
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                                          ^~~~~~
+<strongswan>/src/charon/charon.c:232:51: note: in expansion of macro 'PID_FILE'
+  232 |                 DBG1(DBG_DMN, "removing pidfile '"PID_FILE"', process not running");
+      |                                                   ^~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:50: note: to match this '('
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                  ^
+<strongswan>/src/charon/charon.c:232:17: note: in expansion of macro 'DBG1'
+  232 |                 DBG1(DBG_DMN, "removing pidfile '"PID_FILE"', process not running");
+      |                 ^~~~
+<strongswan>/src/charon/charon.c:44:31: error: expected ')' before string constant
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                               ^~~~~~~~~~~~~
+<strongswan>/src/charon/charon.c:233:24: note: in expansion of macro 'PID_FILE'
+  233 |                 unlink(PID_FILE);
+      |                        ^~~~~~~~
+<strongswan>/src/charon/charon.c:233:23: note: to match this '('
+  233 |                 unlink(PID_FILE);
+      |                       ^
+<strongswan>/src/charon/charon.c:44:31: error: expected ')' before string constant
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                               ^~~~~~~~~~~~~
+<strongswan>/src/charon/charon.c:237:19: note: in expansion of macro 'PID_FILE'
+  237 |         fd = open(PID_FILE, O_CREAT | O_EXCL | O_WRONLY, 0644);
+      |                   ^~~~~~~~
+<strongswan>/src/charon/charon.c:237:18: note: to match this '('
+  237 |         fd = open(PID_FILE, O_CREAT | O_EXCL | O_WRONLY, 0644);
+      |                  ^
+<strongswan>/src/charon/charon.c:237:14: error: too few arguments to function 'open'
+  237 |         fd = open(PID_FILE, O_CREAT | O_EXCL | O_WRONLY, 0644);
+      |              ^~~~
+<esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/sys/_default_fcntl.h:213:12: note: declared here
+  213 | extern int open (const char *, int, ...);
+      |            ^~~~
+<strongswan>/src/charon/charon.c:44:18: error: expected ')' before 'IPSEC_PIDDIR'
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:74: note: in definition of macro 'DBG1'
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                                          ^~~~~~
+<strongswan>/src/charon/charon.c:240:59: note: in expansion of macro 'PID_FILE'
+  240 |                 DBG1(DBG_DMN, "unable to create pidfile '"PID_FILE"'");
+      |                                                           ^~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:50: note: to match this '('
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                  ^
+<strongswan>/src/charon/charon.c:240:17: note: in expansion of macro 'DBG1'
+  240 |                 DBG1(DBG_DMN, "unable to create pidfile '"PID_FILE"'");
+      |                 ^~~~
+<strongswan>/src/charon/charon.c:44:18: error: expected ')' before 'IPSEC_PIDDIR'
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:74: note: in definition of macro 'DBG1'
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                                          ^~~~~~
+<strongswan>/src/charon/charon.c:245:57: note: in expansion of macro 'PID_FILE'
+  245 |                 DBG1(DBG_LIB, "setting FD_CLOEXEC for '"PID_FILE"' failed: %s",
+      |                                                         ^~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:50: note: to match this '('
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                  ^
+<strongswan>/src/charon/charon.c:245:17: note: in expansion of macro 'DBG1'
+  245 |                 DBG1(DBG_LIB, "setting FD_CLOEXEC for '"PID_FILE"' failed: %s",
+      |                 ^~~~
+<strongswan>/src/charon/charon.c:44:18: error: expected ')' before 'IPSEC_PIDDIR'
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:74: note: in definition of macro 'DBG1'
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                                          ^~~~~~
+<strongswan>/src/charon/charon.c:269:57: note: in expansion of macro 'PID_FILE'
+  269 |                 DBG1(DBG_DMN, "unable to open pidfile '"PID_FILE"': %s",
+      |                                                         ^~~~~~~~
+<strongswan>/src/libcharon/bus/bus.h:55:50: note: to match this '('
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                  ^
+<strongswan>/src/charon/charon.c:269:17: note: in expansion of macro 'DBG1'
+  269 |                 DBG1(DBG_DMN, "unable to open pidfile '"PID_FILE"': %s",
+      |                 ^~~~
+<strongswan>/src/charon/charon.c:44:31: error: expected ')' before string constant
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                               ^~~~~~~~~~~~~
+<strongswan>/src/charon/charon.c:272:24: note: in expansion of macro 'PID_FILE'
+  272 |                 unlink(PID_FILE);
+      |                        ^~~~~~~~
+<strongswan>/src/charon/charon.c:272:23: note: to match this '('
+  272 |                 unlink(PID_FILE);
+      |                       ^
+<strongswan>/src/charon/charon.c: In function 'unlink_pidfile':
+<strongswan>/src/charon/charon.c:44:18: error: 'IPSEC_PIDDIR' undeclared (first use in this function)
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/charon/charon.c:293:24: note: in expansion of macro 'PID_FILE'
+  293 |                 unlink(PID_FILE);
+      |                        ^~~~~~~~
+<strongswan>/src/charon/charon.c:44:31: error: expected ')' before string constant
+   44 | #define PID_FILE IPSEC_PIDDIR "/charon.pid"
+      |                               ^~~~~~~~~~~~~
+<strongswan>/src/charon/charon.c:293:24: note: in expansion of macro 'PID_FILE'
+  293 |                 unlink(PID_FILE);
+      |                        ^~~~~~~~
+<strongswan>/src/charon/charon.c:293:23: note: to match this '('
+  293 |                 unlink(PID_FILE);
+      |                       ^
+<strongswan>/src/charon/charon.c: In function 'main':
+<strongswan>/src/charon/charon.c:325:24: error: storage size of 'utsname' isn't known
+  325 |         struct utsname utsname;
+      |                        ^~~~~~~
+<strongswan>/src/charon/charon.c:424:13: error: implicit declaration of function 'uname' [-Wimplicit-function-declaration]
+  424 |         if (uname(&utsname) != 0)
+      |             ^~~~~
+<strongswan>/src/charon/charon.c:440:86: error: 'PLUGINS' undeclared (first use in this function); did you mean 'PLUGIN_H_'?
+  440 |                                 lib->settings->get_str(lib->settings, "charon.load", PLUGINS)))
+      |                                                                                      ^~~~~~~
+      |                                                                                      PLUGIN_H_

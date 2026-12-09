@@ -1,0 +1,9 @@
+# generated helper files (rebuilt on every run)
+_shim_headers/
+_cfg/
+# full source tree made by get_openvpn_source.sh
+openvpn-2.7.10/
+# copy of OpenVPN's sources made by arduino_ide_attempt/prepare_sketch.py (regenerable)
+arduino_ide_attempt/openvpn_on_arduino/src/
+# downloaded tarball
+openvpn-*.tar.gz

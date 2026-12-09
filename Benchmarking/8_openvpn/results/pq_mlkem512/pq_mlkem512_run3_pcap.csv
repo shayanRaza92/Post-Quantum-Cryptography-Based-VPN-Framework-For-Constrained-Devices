@@ -1,0 +1,14 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+P_pq_mlkem512,handshake_on_wire_time,100,12.9542,11.7515,22.5673,4.2217,6.7749,25.7161,ms
+P_pq_mlkem512,tls_until_first_reply_time,100,2.4298,2.4285,3.2778,0.5914,1.1349,3.8218,ms
+P_pq_mlkem512,handshake_messages,100,14.0100,14.0000,14.0000,0.1000,14.0000,15.0000,count
+P_pq_mlkem512,handshake_ip_bytes,100,5687.9300,5687.0000,5687.0000,9.3000,5687.0000,5780.0000,B
+P_pq_mlkem512,control_packets_client,100,4.0100,4.0000,4.0000,0.1000,4.0000,5.0000,count
+P_pq_mlkem512,control_packets_server,100,6.0000,6.0000,6.0000,0.0000,6.0000,6.0000,count
+P_pq_mlkem512,ack_packets,100,4.0000,4.0000,4.0000,0.0000,4.0000,4.0000,count
+P_pq_mlkem512,client_ip_bytes,100,2779.9300,2779.0000,2779.0000,9.3000,2779.0000,2872.0000,B
+P_pq_mlkem512,server_ip_bytes,100,2908.0000,2908.0000,2908.0000,0.0000,2908.0000,2908.0000,B
+P_pq_mlkem512,largest_message_ip_bytes,100,1250.0000,1250.0000,1250.0000,0.0000,1250.0000,1250.0000,B
+P_pq_mlkem512,complete_handshakes,1,100.0000,100.0000,100.0000,0,100.0000,100.0000,count
+P_pq_mlkem512,ip_fragments,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+P_pq_mlkem512,data_packet_ip_bytes,1,140.0000,140.0000,140.0000,0,140.0000,140.0000,B

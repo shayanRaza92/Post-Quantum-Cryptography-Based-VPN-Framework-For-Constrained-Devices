@@ -1,0 +1,15 @@
+In file included from <strongswan>/src/libstrongswan/library.h:102,
+                 from <strongswan>/src/libstrongswan/utils/capabilities.h:28,
+                 from <strongswan>/src/libstrongswan/utils/capabilities.c:18:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+<strongswan>/src/libstrongswan/utils/capabilities.c: In function 'drop':
+<strongswan>/src/libstrongswan/utils/capabilities.c:427:17: error: implicit declaration of function 'prctl' [-Wimplicit-function-declaration]
+  427 |                 prctl(PR_SET_KEEPCAPS, 1, 0, 0, 0);
+      |                 ^~~~~
+<strongswan>/src/libstrongswan/utils/capabilities.c:427:23: error: 'PR_SET_KEEPCAPS' undeclared (first use in this function)
+  427 |                 prctl(PR_SET_KEEPCAPS, 1, 0, 0, 0);
+      |                       ^~~~~~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/capabilities.c:427:23: note: each undeclared identifier is reported only once for each function it appears in

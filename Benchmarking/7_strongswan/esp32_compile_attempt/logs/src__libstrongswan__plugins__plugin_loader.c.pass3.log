@@ -1,0 +1,50 @@
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:18:9: warning: "_GNU_SOURCE" redefined
+   18 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c: In function 'plugin_entry_destroy':
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:218:17: error: implicit declaration of function 'dlclose'; did you mean 'pclose'? [-Wimplicit-function-declaration]
+  218 |                 dlclose(entry->handle);
+      |                 ^~~~~~~
+      |                 pclose
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c: In function 'create_plugin':
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:382:31: error: implicit declaration of function 'dlsym' [-Wimplicit-function-declaration]
+  382 |                 constructor = dlsym(handle, create);
+      |                               ^~~~~
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:382:29: error: assignment to 'plugin_constructor_t' {aka 'plugin_t * (*)(void)'} from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  382 |                 constructor = dlsym(handle, create);
+      |                             ^
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c: In function 'verify_plugin_version':
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:431:17: error: assignment to 'char **' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  431 |         version = dlsym(handle, field);
+      |                 ^
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c: In function 'load_plugin':
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:459:20: error: 'RTLD_LAZY' undeclared (first use in this function)
+  459 |         int flag = RTLD_LAZY;
+      |                    ^~~~~~~~~
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:459:20: note: each undeclared identifier is reported only once for each function it appears in
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:460:18: error: 'RTLD_DEFAULT' undeclared (first use in this function)
+  460 |         handle = RTLD_DEFAULT;
+      |                  ^~~~~~~~~~~~
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:504:24: error: 'RTLD_NOW' undeclared (first use in this function)
+  504 |                 flag = RTLD_NOW;
+      |                        ^~~~~~~~
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:513:18: error: implicit declaration of function 'dlopen'; did you mean 'popen'? [-Wimplicit-function-declaration]
+  513 |         handle = dlopen(file, flag);
+      |                  ^~~~~~
+      |                  popen
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:513:16: error: assignment to 'void *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  513 |         handle = dlopen(file, flag);
+      |                ^
+In file included from <strongswan>/src/libstrongswan/plugins/plugin_loader.h:29,
+                 from <strongswan>/src/libstrongswan/plugins/plugin_loader.c:19:
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:516:71: error: implicit declaration of function 'dlerror'; did you mean 'perror'? [-Wimplicit-function-declaration]
+  516 |                 DBG1(DBG_LIB, "plugin '%s' failed to load: %s", name, dlerror());
+      |                                                                       ^~~~~~~
+<strongswan>/src/libstrongswan/utils/debug.h:117:53: note: in definition of macro 'DBG1'
+  117 | # define DBG1(group, fmt, ...) dbg(group, 1, fmt, ##__VA_ARGS__)
+      |                                                     ^~~~~~~~~~~
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c: In function 'plugin_loader_create':
+<strongswan>/src/libstrongswan/plugins/plugin_loader.c:1541:36: error: 'RTLD_DEFAULT' undeclared (first use in this function)
+ 1541 |         this->get_features = dlsym(RTLD_DEFAULT, "plugin_loader_feature_filter");
+      |                                    ^~~~~~~~~~~~

@@ -1,0 +1,7 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+O_pq_mlkem512,openvpn_connect_time,100,31.177,30.759,41.851,6.358,19.554,54.355,ms
+O_pq_mlkem512,client_rss_tunnel_up,100,6823.680,6784.000,6912.000,67.327,6656.000,6912.000,kB
+O_pq_mlkem512,client_rssanon_tunnel_up,100,1536.000,1536.000,1536.000,0.000,1536.000,1536.000,kB
+O_pq_mlkem512,ping_rtt_plain,200,0.109,0.104,0.164,0.033,0.052,0.365,ms
+O_pq_mlkem512,ping_rtt_tunnel,200,0.774,0.772,1.100,0.202,0.223,1.610,ms
+O_pq_mlkem512,handshake_failures,100,0,,,,,,count

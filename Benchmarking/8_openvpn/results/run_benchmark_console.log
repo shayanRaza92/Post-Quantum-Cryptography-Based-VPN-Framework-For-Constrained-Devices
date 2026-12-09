@@ -1,0 +1,32 @@
+footprint: {'openvpn_binary': '826024', 'lib:libcap-ng.so.0': '26368', 'lib:libnl-genl-3.so.200': '27328', 'lib:libnl-3.so.200': '120800', 'lib:liblzo2.so.2': '218960', 'lib:liblz4.so.1': '169664', 'lib:libpkcs11-helper.so.1': '112648', 'lib:libssl.so.3': '851832', 'lib:libcrypto.so.3': '4997904', 'musl_libc': '670312', 'openvpn_pkg_installed': '849920'}
+=== classical_run1 (X25519 / ed25519) ===
+  ok in 178s  BENCH,O_classical,handshake_failures,100,0,,,,,,count
+=== hybrid_mlkem768_run1 (X25519MLKEM768 / ed25519) ===
+  ok in 178s  BENCH,O_hybrid_mlkem768,handshake_failures,100,0,,,,,,count
+=== pq_mlkem768_run1 (MLKEM768 / ed25519) ===
+  ok in 175s  BENCH,O_pq_mlkem768,handshake_failures,100,0,,,,,,count
+=== pq_mlkem512_run1 (MLKEM512 / ed25519) ===
+  ok in 197s  BENCH,O_pq_mlkem512,handshake_failures,100,1,,,,,,count
+=== full_pq_run1 (MLKEM512 / mldsa44) ===
+  ok in 197s  BENCH,O_full_pq,handshake_failures,100,1,,,,,,count
+=== classical_run2 (X25519 / ed25519) ===
+  ok in 197s  BENCH,O_classical,handshake_failures,100,1,,,,,,count
+=== hybrid_mlkem768_run2 (X25519MLKEM768 / ed25519) ===
+  ok in 178s  BENCH,O_hybrid_mlkem768,handshake_failures,100,0,,,,,,count
+=== pq_mlkem768_run2 (MLKEM768 / ed25519) ===
+  ok in 178s  BENCH,O_pq_mlkem768,handshake_failures,100,0,,,,,,count
+=== pq_mlkem512_run2 (MLKEM512 / ed25519) ===
+  ok in 198s  BENCH,O_pq_mlkem512,handshake_failures,100,1,,,,,,count
+=== full_pq_run2 (MLKEM512 / mldsa44) ===
+  ok in 178s  BENCH,O_full_pq,handshake_failures,100,0,,,,,,count
+=== classical_run3 (X25519 / ed25519) ===
+  ok in 176s  BENCH,O_classical,handshake_failures,100,0,,,,,,count
+=== hybrid_mlkem768_run3 (X25519MLKEM768 / ed25519) ===
+  ok in 175s  BENCH,O_hybrid_mlkem768,handshake_failures,100,0,,,,,,count
+=== pq_mlkem768_run3 (MLKEM768 / ed25519) ===
+  ok in 179s  BENCH,O_pq_mlkem768,handshake_failures,100,0,,,,,,count
+=== pq_mlkem512_run3 (MLKEM512 / ed25519) ===
+  ok in 178s  BENCH,O_pq_mlkem512,handshake_failures,100,0,,,,,,count
+=== full_pq_run3 (MLKEM512 / mldsa44) ===
+  ok in 178s  BENCH,O_full_pq,handshake_failures,100,0,,,,,,count
+all done

@@ -1,0 +1,12 @@
+item,bytes
+openvpn_binary,826024
+lib:libcap-ng.so.0,26368
+lib:libnl-genl-3.so.200,27328
+lib:libnl-3.so.200,120800
+lib:liblzo2.so.2,218960
+lib:liblz4.so.1,169664
+lib:libpkcs11-helper.so.1,112648
+lib:libssl.so.3,851832
+lib:libcrypto.so.3,4997904
+musl_libc,670312
+openvpn_pkg_installed,849920

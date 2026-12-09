@@ -1,0 +1,4 @@
+<strongswan>/src/libcharon/daemon.c:49:10: fatal error: syslog.h: No such file or directory
+   49 | #include <syslog.h>
+      |          ^~~~~~~~~~
+compilation terminated.

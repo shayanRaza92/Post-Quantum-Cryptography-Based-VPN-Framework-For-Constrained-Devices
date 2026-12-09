@@ -1,77 +1,76 @@
 group,kpi,id,metric,column,mean,ci95,runs,unit
-rtt,"UDP round trip 64B (median), no VPN",T3,rtt_udp_direct_64B,median,7.0145,4.2216,3,ms
-rtt,"UDP round trip 64B (median), WireGuard",T3,rtt_udp_wireguard_64B,median,7.1353,3.7408,3,ms
-rtt,UDP added delay 64B,T3,added_latency_udp_median_64B,mean,0.1208,0.9188,3,ms
-rtt,"UDP round trip 1023B (median), no VPN",T3,rtt_udp_direct_1023B,median,10.3620,6.8758,3,ms
-rtt,"UDP round trip 1023B (median), WireGuard",T3,rtt_udp_wireguard_1023B,median,11.4375,5.2280,3,ms
-rtt,UDP added delay 1023B,T3,added_latency_udp_median_1023B,mean,1.0755,1.7013,3,ms
-rtt,"TCP round trip 64B (median), no VPN",T3,rtt_tcp_direct_64B,median,6.8648,3.3227,3,ms
-rtt,"TCP round trip 64B (median), WireGuard",T3,rtt_tcp_wireguard_64B,median,7.7322,4.3932,3,ms
-rtt,TCP added delay 64B,T3,added_latency_tcp_median_64B,mean,0.8673,1.0705,3,ms
-rtt,"TCP round trip 1023B (median), no VPN",T3,rtt_tcp_direct_1023B,median,10.7450,5.3703,3,ms
-rtt,"TCP round trip 1023B (median), WireGuard",T3,rtt_tcp_wireguard_1023B,median,12.7212,6.1480,3,ms
-rtt,TCP added delay 1023B,T3,added_latency_tcp_median_1023B,mean,1.9762,1.2439,3,ms
-throughput,"TCP upload speed (median of reps), no VPN",T4,tcp_goodput_direct,median,1394.0826,2923.3473,3,kbps
-throughput,"TCP upload speed (median of reps), WireGuard",T4,tcp_goodput_wireguard,median,1119.2756,2443.0930,3,kbps
-throughput,"TCP upload speed (median of reps), WireGuard vs no VPN (paired)",T4,tcp_goodput_wireguard/tcp_goodput_direct,median,12.8397,239.5298,3,%
-throughput,"UDP send rate the ESP32 reached, no VPN",T4,udp_offered_direct,median,4131.9826,12792.6642,3,kbps
-throughput,"UDP send rate the ESP32 reached, WireGuard",T4,udp_offered_wireguard,median,2008.4544,6692.2326,3,kbps
-throughput,"UDP send rate the ESP32 reached, WireGuard vs no VPN (paired)",T4,udp_offered_wireguard/udp_offered_direct,median,-49.7455,76.6015,3,%
-throughput,"UDP rate that arrived, no VPN",T4,udp_delivered_direct,median,4124.4143,12810.7121,3,kbps
-throughput,"UDP rate that arrived, WireGuard",T4,udp_delivered_wireguard,median,2007.4944,6694.4982,3,kbps
-throughput,"UDP rate that arrived, WireGuard vs no VPN (paired)",T4,udp_delivered_wireguard/udp_delivered_direct,median,-49.0493,79.5666,3,%
-throughput,"UDP packet loss, no VPN",T4,udp_loss_direct,median,0.4167,1.6865,3,%
-throughput,"UDP packet loss, WireGuard",T4,udp_loss_wireguard,median,0.9833,2.2232,3,%
-throughput,"UDP packet loss, WireGuard vs no VPN (paired)",T4,udp_loss_wireguard/udp_loss_direct,median,0.5667,2.4384,3,points
-setup,Wi-Fi join (before anything),T0,wifi_join_time,mean,1612.1421,2897.3282,3,ms
-setup,Getting the real time by NTP (WireGuard needs it),T0,ntp_clock_sync_time,mean,1833.1897,4557.8403,3,ms
-setup,"Tunnel up: wg.begin() to first packet back, median",T2,tunnel_up_time,median,585.3045,63.9170,3,ms
-setup,"Tunnel up, p95",T2,tunnel_up_time,p95,652.6916,256.4527,3,ms
-setup,Time inside wg.begin(),T2,wg_begin_call,median,61.0613,0.0014,3,ms
-setup,Failed tunnel set-ups (of 100),T2,handshake_failures,mean,0.0000,0.0000,3,
-setup,"Handshake on the wire (pcap), median",P1,handshake_on_wire_time,median,69.7485,13.3540,2,ms
-setup,  of which the laptop's work (pcap),P1,laptop_response_time,median,1.5186,0.1982,2,ms
-setup,  of which Wi-Fi + the ESP32's work on the reply (pcap),P1,esp32_confirm_time,median,68.3386,13.4950,2,ms
-setup,"Handshake bytes, UDP payload (pcap)",P1,handshake_bytes_on_wire,mean,240.0000,0.0000,2,B
-setup,Repeated initiations (no handshake completed),P1,initiations_without_completed_handshake,mean,9.5000,57.1770,2,
-setup,X25519 key pair (WireGuard library code),T1,x25519_keygen,median,29.8297,0.0014,3,ms
-setup,X25519 Diffie-Hellman (WireGuard library code),T1,x25519_shared_secret,median,29.8597,0.0014,3,ms
+rtt,"UDP round trip 64B (median), no VPN",T3,rtt_udp_direct_64B,median,12.9505,25.0544,3,ms
+rtt,"UDP round trip 64B (median), WireGuard",T3,rtt_udp_wireguard_64B,median,11.1332,19.8608,3,ms
+rtt,UDP added delay 64B,T3,added_latency_udp_median_64B,mean,-1.8173,5.2113,3,ms
+rtt,"UDP round trip 1023B (median), no VPN",T3,rtt_udp_direct_1023B,median,18.3450,36.1681,3,ms
+rtt,"UDP round trip 1023B (median), WireGuard",T3,rtt_udp_wireguard_1023B,median,16.1935,22.3620,3,ms
+rtt,UDP added delay 1023B,T3,added_latency_udp_median_1023B,mean,-2.1515,13.9185,3,ms
+rtt,"TCP round trip 64B (median), no VPN",T3,rtt_tcp_direct_64B,median,7.2517,4.1791,3,ms
+rtt,"TCP round trip 64B (median), WireGuard",T3,rtt_tcp_wireguard_64B,median,8.2953,3.9789,3,ms
+rtt,TCP added delay 64B,T3,added_latency_tcp_median_64B,mean,1.0437,0.3765,3,ms
+rtt,"TCP round trip 1023B (median), no VPN",T3,rtt_tcp_direct_1023B,median,13.0738,13.2783,3,ms
+rtt,"TCP round trip 1023B (median), WireGuard",T3,rtt_tcp_wireguard_1023B,median,15.4287,15.7952,3,ms
+rtt,TCP added delay 1023B,T3,added_latency_tcp_median_1023B,mean,2.3548,2.5452,3,ms
+throughput,"TCP upload speed (median of reps), no VPN",T4,tcp_goodput_direct,median,1285.8305,1848.8885,3,kbps
+throughput,"TCP upload speed (median of reps), WireGuard",T4,tcp_goodput_wireguard,median,1084.6276,1319.8628,3,kbps
+throughput,"TCP upload speed (median of reps), WireGuard vs no VPN (paired)",T4,tcp_goodput_wireguard/tcp_goodput_direct,median,-11.6562,46.5925,3,%
+throughput,"UDP send rate the ESP32 reached, no VPN",T4,udp_offered_direct,median,7177.2975,3988.4552,3,kbps
+throughput,"UDP send rate the ESP32 reached, WireGuard",T4,udp_offered_wireguard,median,5164.1798,558.9005,3,kbps
+throughput,"UDP send rate the ESP32 reached, WireGuard vs no VPN (paired)",T4,udp_offered_wireguard/udp_offered_direct,median,-26.2199,30.6197,3,%
+throughput,"UDP rate that arrived, no VPN",T4,udp_delivered_direct,median,7175.2707,3993.6224,3,kbps
+throughput,"UDP rate that arrived, WireGuard",T4,udp_delivered_wireguard,median,5164.1798,558.9005,3,kbps
+throughput,"UDP rate that arrived, WireGuard vs no VPN (paired)",T4,udp_delivered_wireguard/udp_delivered_direct,median,-26.1929,30.6788,3,%
+throughput,"UDP packet loss, no VPN",T4,udp_loss_direct,median,0.0333,0.1434,3,%
+throughput,"UDP packet loss, WireGuard",T4,udp_loss_wireguard,median,0.0000,0.0000,3,%
+throughput,"UDP packet loss, WireGuard vs no VPN (paired)",T4,udp_loss_wireguard/udp_loss_direct,median,-0.0333,0.1434,3,points
+setup,Wi-Fi join (before anything),T0,wifi_join_time,mean,2325.8101,71.0104,3,ms
+setup,Getting the real time by NTP (WireGuard needs it),T0,ntp_clock_sync_time,mean,3483.2174,4063.8606,3,ms
+setup,"Tunnel up: wg.begin() to first packet back, median",T2,tunnel_up_time,median,618.6845,7.8952,3,ms
+setup,"Tunnel up, p95",T2,tunnel_up_time,p95,914.3059,236.6479,3,ms
+setup,Time inside wg.begin(),T2,wg_begin_call,median,61.0645,0.0076,3,ms
+setup,Failed tunnel set-ups (of 100),T2,handshake_failures,mean,0.3333,1.4343,3,
+setup,"Handshake on the wire (pcap), median",P1,handshake_on_wire_time,median,71.8563,1.2222,3,ms
+setup,  of which the laptop's work (pcap),P1,laptop_response_time,median,1.3603,0.2255,3,ms
+setup,  of which Wi-Fi + the ESP32's work on the reply (pcap),P1,esp32_confirm_time,median,70.6763,1.6138,3,ms
+setup,"Handshake bytes, UDP payload (pcap)",P1,handshake_bytes_on_wire,mean,240.0000,0.0000,3,B
+setup,Repeated initiations (no handshake completed),P1,initiations_without_completed_handshake,mean,6.3333,3.7949,3,
+setup,X25519 key pair (WireGuard library code),T1,x25519_keygen,median,29.8298,0.0007,3,ms
+setup,X25519 Diffie-Hellman (WireGuard library code),T1,x25519_shared_secret,median,29.8590,0.0025,3,ms
 setup,"ChaCha20-Poly1305 encrypt, 64 B",T1,chacha20poly1305_encrypt_64B,median,0.0460,0.0000,3,ms
 setup,"ChaCha20-Poly1305 encrypt, 1023 B",T1,chacha20poly1305_encrypt_1023B,median,0.3440,0.0000,3,ms
 setup,Tunnel up with the clock set to 1970 (1 = yes),T5,tunnel_up_with_clock_1970,mean,0.0000,0.0000,3,
 setup,Tunnel up after the clock was fixed (1 = yes),T5,tunnel_up_after_clock_fixed,mean,1.0000,0.0000,3,
-memory,Heap in total,T7,heap_total,mean,293800.0000,143.3185,3,bytes
-memory,Heap free before WireGuard starts,T7,heap_free_before_wireguard,mean,184752.0000,0.0000,3,bytes
-memory,Heap used by one tunnel (median),T2,tunnel_heap_cost,median,1237.3333,11.4747,3,bytes
-memory,Heap lost per reconnect (wg.end() not giving memory back),T2,heap_lost_per_reconnect,median,0.5118,1.2101,3,bytes
-memory,"Heap peak used, whole program",T7,heap_peak_used,mean,168084.0000,338.3081,3,bytes
+memory,Heap in total,T7,heap_total,mean,293789.3333,165.4900,3,bytes
+memory,Heap free before WireGuard starts,T7,heap_free_before_wireguard,mean,184928.0000,17.2120,3,bytes
+memory,Heap used by one tunnel (median),T2,tunnel_heap_cost,median,1232.0000,0.0000,3,bytes
+memory,Heap lost per reconnect (wg.end() not giving memory back),T2,heap_lost_per_reconnect,median,-0.1896,0.6703,3,bytes
+memory,"Heap peak used, whole program",T7,heap_peak_used,mean,167348.0000,3703.1942,3,bytes
 memory,Largest free heap block at the end,T7,heap_largest_free_block,mean,110580.0000,0.0000,3,bytes
-memory,"Firmware size, with WireGuard",T7,flash_firmware_size,mean,786272.0000,0.0000,3,bytes
+memory,"Firmware size, with WireGuard",T7,flash_firmware_size,mean,786288.0000,0.0000,3,bytes
 memory,"Firmware size, same sketch without WireGuard",T7,flash_firmware_size,mean,762048.0000,,1,bytes
-memory,"Heap peak used, same sketch without WireGuard",T7,heap_peak_used,mean,169344.0000,,1,bytes
-vs_others,"Handshake bytes (protocol payload), WireGuard",P1,handshake_bytes_on_wire,mean,240.0000,0.0000,2,B
+memory,"Heap peak used, same sketch without WireGuard",T7,heap_peak_used,mean,169812.0000,,1,bytes
+vs_others,"Handshake bytes (protocol payload), WireGuard",P1,handshake_bytes_on_wire,mean,240.0000,0.0000,3,B
 vs_others,"Handshake bytes (protocol payload), Our VPN",B2,handshake_bytes_on_wire,mean,346.0000,0.0000,3,B
 vs_others,"Handshake bytes (protocol payload), TLS",T2,handshake_bytes_on_wire,mean,1383.0000,,1,B
-vs_others,"Handshake time on the ESP32, median (see note), WireGuard",T2,tunnel_up_time,median,585.3045,63.9170,3,ms
+vs_others,"Handshake time on the ESP32, median (see note), WireGuard",T2,tunnel_up_time,median,618.6845,7.8952,3,ms
 vs_others,"Handshake time on the ESP32, median (see note), Our VPN",B2,handshake_msg1_to_msg4,median,85.6515,4.1678,3,ms
 vs_others,"Handshake time on the ESP32, median (see note), TLS",T2,tls_handshake,median,157.9905,,1,ms
-vs_others,"WireGuard handshake on the wire, median (pcap; without making message 1), WireGuard",P1,handshake_on_wire_time,median,69.7485,13.3540,2,ms
-vs_others,"Added delay, 64 B (median), WireGuard",T3,added_latency_tcp_median_64B,mean,0.8673,1.0705,3,ms
+vs_others,"WireGuard handshake on the wire, median (pcap; without making message 1), WireGuard",P1,handshake_on_wire_time,median,71.8563,1.2222,3,ms
+vs_others,"Added delay, 64 B (median), WireGuard",T3,added_latency_tcp_median_64B,mean,1.0437,0.3765,3,ms
 vs_others,"Added delay, 64 B (median), Our VPN",B3,added_latency_median_64B,mean,0.2587,0.8007,3,ms
 vs_others,"Added delay, 64 B (median), TLS",T3,added_latency_median_64B,mean,0.9440,,1,ms
-vs_others,"Added delay, 1023 B (median), WireGuard",T3,added_latency_tcp_median_1023B,mean,1.9762,1.2439,3,ms
+vs_others,"Added delay, 1023 B (median), WireGuard",T3,added_latency_tcp_median_1023B,mean,2.3548,2.5452,3,ms
 vs_others,"Added delay, 1023 B (median), Our VPN",B3,added_latency_median_1023B,mean,0.6938,4.9515,3,ms
 vs_others,"Added delay, 1023 B (median), TLS",T3,added_latency_median_1023B,mean,6.1060,,1,ms
-vs_others,"Heap peak used, whole program, WireGuard",T7,heap_peak_used,mean,168084.0000,338.3081,3,B
+vs_others,"Heap peak used, whole program, WireGuard",T7,heap_peak_used,mean,167348.0000,3703.1942,3,B
 vs_others,"Heap peak used, whole program, Our VPN",B7,heap_peak_used,mean,129788.0000,9244.3877,3,B
 vs_others,"Heap peak used, whole program, TLS",T7,heap_peak_used,mean,188020.0000,,1,B
-vs_others,"Firmware size, WireGuard",T7,flash_firmware_size,mean,786272.0000,0.0000,3,B
+vs_others,"Firmware size, WireGuard",T7,flash_firmware_size,mean,786288.0000,0.0000,3,B
 vs_others,"Firmware size, Our VPN",B7,flash_firmware_size,mean,1045904.0000,0.0000,3,B
 vs_others,"Firmware size, TLS",T7,flash_firmware_size,mean,1143680.0000,,1,B
 feasibility,WireGuard handshake message 1 in one UDP packet (classical),,MTU,,148,1420,,B
 feasibility,Post-quantum WireGuard message: ML-KEM-512 public key + ciphertext,,MTU,,1568,1420,,B
 feasibility,Post-quantum WireGuard message: one ML-DSA-44 signature,,MTU,,2420,1420,,B
-feasibility,Rosenpass (post-quantum add-on for WireGuard): the peer's Classic McEliece-460896 public key,,free heap,,524160,184752,,B
-feasibility,Same key against the ESP32's whole heap,,heap total,,524160,293800,,B
+feasibility,Rosenpass (post-quantum add-on for WireGuard): the peer's Classic McEliece-460896 public key,,free heap,,524160,184928,,B
+feasibility,Same key against the ESP32's whole heap,,heap total,,524160,293789,,B
 feasibility,Same key against the largest single free block,,largest block,,524160,110580,,B
-feasibility,"TLS-based VPN control channel (e.g. OpenVPN): whole-program heap peak of mutual TLS 1.3 measured in test 5, before any VPN data channel",,heap total,,188020.0,293800,,B

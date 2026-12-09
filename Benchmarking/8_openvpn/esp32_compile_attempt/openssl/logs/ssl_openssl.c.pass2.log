@@ -1,0 +1,1143 @@
+In file included from <openvpn>/src/openvpn/ssl_openssl.c:33:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+In file included from <openvpn>/src/openvpn/manage.h:50,
+                 from <openvpn>/src/openvpn/ssl_openssl.c:40:
+<openvpn>/src/openvpn/socket_util.h:62:28: error: field 'in6' has incomplete type
+   62 |         struct in6_pktinfo in6;
+      |                            ^~~
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_defined_ipi':
+<openvpn>/src/openvpn/socket_util.h:286:31: error: 'const struct in_pktinfo' has no member named 'ipi_spec_dst'
+  286 |             return lsa->pi.in4.ipi_spec_dst.s_addr != 0;
+      |                               ^
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_match':
+<openvpn>/src/openvpn/socket_util.h:342:20: error: implicit declaration of function 'IN6_ARE_ADDR_EQUAL' [-Wimplicit-function-declaration]
+  342 |             return IN6_ARE_ADDR_EQUAL(&a1->addr.in6.sin6_addr, &a2->addr.in6.sin6_addr);
+      |                    ^~~~~~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/ssl_backend.h:36,
+                 from <openvpn>/src/openvpn/ssl_openssl.c:42:
+<openvpn>/src/openvpn/ssl_openssl.h: At top level:
+<openvpn>/src/openvpn/ssl_openssl.h:41:5: error: unknown type name 'SSL_CTX'
+   41 |     SSL_CTX *ctx;
+      |     ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.h:44:5: error: expected specifier-qualifier-list before 'STACK_OF'
+   44 |     STACK_OF(X509_CRL) *crls;
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.h:49:5: error: unknown type name 'SSL'
+   49 |     SSL *ssl;     /* SSL object -- new obj created for each new key */
+      |     ^~~
+<openvpn>/src/openvpn/ssl_openssl.h:50:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   50 |     BIO *ssl_bio; /* read/write plaintext from here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h:51:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   51 |     BIO *ct_in;   /* write ciphertext to here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h:52:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   52 |     BIO *ct_out;  /* read ciphertext from here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h: In function 'tls_clear_error':
+<openvpn>/src/openvpn/ssl_openssl.h:64:5: error: implicit declaration of function 'ERR_clear_error'; did you mean 'tls_clear_error'? [-Wimplicit-function-declaration]
+   64 |     ERR_clear_error();
+      |     ^~~~~~~~~~~~~~~
+      |     tls_clear_error
+In file included from <openvpn>/src/openvpn/ssl_backend.h:37:
+<openvpn>/src/openvpn/ssl_verify_openssl.h: At top level:
+<openvpn>/src/openvpn/ssl_verify_openssl.h:37:9: error: unknown type name 'X509'
+   37 | typedef X509 openvpn_x509_cert_t;
+      |         ^~~~
+<openvpn>/src/openvpn/ssl_verify_openssl.h:71:39: error: unknown type name 'X509_STORE_CTX'
+   71 | int verify_callback(int preverify_ok, X509_STORE_CTX *ctx);
+      |                                       ^~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/crypto_backend.h:33,
+                 from <openvpn>/src/openvpn/crypto.h:125,
+                 from <openvpn>/src/openvpn/ssl_common.h:35,
+                 from <openvpn>/src/openvpn/ssl_openssl.c:43:
+<openvpn>/src/openvpn/crypto_openssl.h:41:9: error: unknown type name 'EVP_CIPHER_CTX'
+   41 | typedef EVP_CIPHER_CTX cipher_ctx_t;
+      |         ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:44:9: error: unknown type name 'EVP_MD_CTX'
+   44 | typedef EVP_MD_CTX md_ctx_t;
+      |         ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:48:9: error: unknown type name 'HMAC_CTX'
+   48 | typedef HMAC_CTX hmac_ctx_t;
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:67:15: error: unknown type name 'EVP_CIPHER'
+   67 | typedef const EVP_CIPHER evp_cipher_type;
+      |               ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:68:15: error: unknown type name 'EVP_MD'
+   68 | typedef const EVP_MD evp_md_type;
+      |               ^~~~~~
+<openvpn>/src/openvpn/crypto.h:134:20: error: 'SHA256_DIGEST_LENGTH' undeclared here (not in a function); did you mean 'MD4_DIGEST_LENGTH'?
+  134 |     uint8_t digest[SHA256_DIGEST_LENGTH];
+      |                    ^~~~~~~~~~~~~~~~~~~~
+      |                    MD4_DIGEST_LENGTH
+<openvpn>/src/openvpn/crypto_openssl.h:75:31: error: 'EVP_MAX_IV_LENGTH' undeclared here (not in a function); did you mean 'OPENVPN_MAX_IV_LENGTH'?
+   75 | #define OPENVPN_MAX_IV_LENGTH EVP_MAX_IV_LENGTH
+      |                               ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto.h:216:25: note: in expansion of macro 'OPENVPN_MAX_IV_LENGTH'
+  216 |     uint8_t implicit_iv[OPENVPN_MAX_IV_LENGTH];
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/ssl_openssl.c:45:
+<openvpn>/src/openvpn/openssl_compat.h:84:25: error: unknown type name 'EVP_PKEY'
+   84 | EVP_PKEY_get_group_name(EVP_PKEY *pkey, char *gname, size_t gname_sz, size_t *gname_len)
+      |                         ^~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:126:21: error: unknown type name 'EVP_CIPHER'
+  126 | static inline const EVP_CIPHER *
+      |                     ^~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: In function 'EVP_CIPHER_fetch':
+<openvpn>/src/openvpn/openssl_compat.h:131:12: error: implicit declaration of function 'EVP_get_cipherbyname' [-Wimplicit-function-declaration]
+  131 |     return EVP_get_cipherbyname(algorithm);
+      |            ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:131:12: error: returning 'int' from a function with return type 'const int *' makes pointer from integer without a cast [-Wint-conversion]
+  131 |     return EVP_get_cipherbyname(algorithm);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: At top level:
+<openvpn>/src/openvpn/openssl_compat.h:134:21: error: unknown type name 'EVP_MD'
+  134 | static inline const EVP_MD *
+      |                     ^~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: In function 'EVP_MD_fetch':
+<openvpn>/src/openvpn/openssl_compat.h:139:12: error: implicit declaration of function 'EVP_get_digestbyname' [-Wimplicit-function-declaration]
+  139 |     return EVP_get_digestbyname(algorithm);
+      |            ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:139:12: error: returning 'int' from a function with return type 'const int *' makes pointer from integer without a cast [-Wint-conversion]
+  139 |     return EVP_get_digestbyname(algorithm);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: At top level:
+<openvpn>/src/openvpn/openssl_compat.h:143:23: error: unknown type name 'EVP_CIPHER'
+  143 | EVP_CIPHER_free(const EVP_CIPHER *cipher)
+      |                       ^~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:149:19: error: unknown type name 'EVP_MD'
+  149 | EVP_MD_free(const EVP_MD *md)
+      |                   ^~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: In function 'ERR_get_error_all':
+<openvpn>/src/openvpn/openssl_compat.h:159:25: error: implicit declaration of function 'ERR_get_error_line_data'; did you mean 'ERR_get_error_all'? [-Wimplicit-function-declaration]
+  159 |     openssl_err_t err = ERR_get_error_line_data(file, line, data, flags);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                         ERR_get_error_all
+<openvpn>/src/openvpn/openssl_compat.h: At top level:
+<openvpn>/src/openvpn/openssl_compat.h:168:30: error: unknown type name 'SSL'
+  168 | SSL_get0_peer_signature_name(SSL *ssl, const char **sigalg)
+      |                              ^~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_init_lib':
+<openvpn>/src/openvpn/ssl_openssl.c:93:20: error: implicit declaration of function 'SSL_get_ex_new_index' [-Wimplicit-function-declaration]
+   93 |     mydata_index = SSL_get_ex_new_index(0, "struct session *", NULL, NULL, NULL);
+      |                    ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_server_new':
+<openvpn>/src/openvpn/openssl_compat.h:118:47: error: implicit declaration of function 'SSL_CTX_new'; did you mean 'SSL_CTX_new_ex'? [-Wimplicit-function-declaration]
+  118 | #define SSL_CTX_new_ex(libctx, propq, method) SSL_CTX_new((method))
+      |                                               ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:107:16: note: in expansion of macro 'SSL_CTX_new_ex'
+  107 |     ctx->ctx = SSL_CTX_new_ex(tls_libctx, NULL, SSLv23_server_method());
+      |                ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:107:49: error: implicit declaration of function 'SSLv23_server_method' [-Wimplicit-function-declaration]
+  107 |     ctx->ctx = SSL_CTX_new_ex(tls_libctx, NULL, SSLv23_server_method());
+      |                                                 ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:118:60: note: in definition of macro 'SSL_CTX_new_ex'
+  118 | #define SSL_CTX_new_ex(libctx, propq, method) SSL_CTX_new((method))
+      |                                                            ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:107:14: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  107 |     ctx->ctx = SSL_CTX_new_ex(tls_libctx, NULL, SSLv23_server_method());
+      |              ^
+<openvpn>/src/openvpn/ssl_openssl.c:113:9: error: implicit declaration of function 'ERR_peek_error' [-Wimplicit-function-declaration]
+  113 |     if (ERR_peek_error() != 0)
+      |         ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_client_new':
+<openvpn>/src/openvpn/ssl_openssl.c:125:49: error: implicit declaration of function 'SSLv23_client_method' [-Wimplicit-function-declaration]
+  125 |     ctx->ctx = SSL_CTX_new_ex(tls_libctx, NULL, SSLv23_client_method());
+      |                                                 ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:118:60: note: in definition of macro 'SSL_CTX_new_ex'
+  118 | #define SSL_CTX_new_ex(libctx, propq, method) SSL_CTX_new((method))
+      |                                                            ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:125:14: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  125 |     ctx->ctx = SSL_CTX_new_ex(tls_libctx, NULL, SSLv23_client_method());
+      |              ^
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_free':
+<openvpn>/src/openvpn/ssl_openssl.c:142:5: error: implicit declaration of function 'SSL_CTX_free' [-Wimplicit-function-declaration]
+  142 |     SSL_CTX_free(ctx->ctx);
+      |     ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:144:5: error: implicit declaration of function 'sk_X509_CRL_pop_free' [-Wimplicit-function-declaration]
+  144 |     sk_X509_CRL_pop_free(ctx->crls, X509_CRL_free);
+      |     ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:144:29: error: 'struct tls_root_ctx' has no member named 'crls'
+  144 |     sk_X509_CRL_pop_free(ctx->crls, X509_CRL_free);
+      |                             ^~
+<openvpn>/src/openvpn/ssl_openssl.c:144:37: error: 'X509_CRL_free' undeclared (first use in this function)
+  144 |     sk_X509_CRL_pop_free(ctx->crls, X509_CRL_free);
+      |                                     ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:144:37: note: each undeclared identifier is reported only once for each function it appears in
+<openvpn>/src/openvpn/ssl_openssl.c:145:8: error: 'struct tls_root_ctx' has no member named 'crls'
+  145 |     ctx->crls = NULL;
+      |        ^~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'key_state_export_keying_material':
+<openvpn>/src/openvpn/ssl_openssl.c:163:5: error: unknown type name 'SSL'
+  163 |     SSL *ssl = session->key[KS_PRIMARY].ks_ssl.ssl;
+      |     ^~~
+<openvpn>/src/openvpn/ssl_openssl.c:165:9: error: implicit declaration of function 'SSL_export_keying_material'; did you mean 'key_state_export_keying_material'? [-Wimplicit-function-declaration]
+  165 |     if (SSL_export_keying_material(ssl, ekm, ekm_size, label, label_size, NULL, 0, 0) == 1)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         key_state_export_keying_material
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:184:39: error: unknown type name 'SSL'
+  184 | info_callback(INFO_CALLBACK_SSL_CONST SSL *s, int where, int ret)
+      |                                       ^~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'info_callback':
+<openvpn>/src/openvpn/ssl_openssl.c:186:17: error: 'SSL_CB_LOOP' undeclared (first use in this function)
+  186 |     if (where & SSL_CB_LOOP)
+      |                 ^~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/errlevel.h:26,
+                 from <openvpn>/src/openvpn/ssl_openssl.c:37:
+<openvpn>/src/openvpn/ssl_openssl.c:189:22: error: 'SSL_ST_CONNECT' undeclared (first use in this function)
+  189 |              where & SSL_ST_CONNECT  ? "connect"
+      |                      ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:167:28: note: in definition of macro 'dmsg'
+  167 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:190:24: error: 'SSL_ST_ACCEPT' undeclared (first use in this function)
+  190 |              : where & SSL_ST_ACCEPT ? "accept"
+      |                        ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:167:28: note: in definition of macro 'dmsg'
+  167 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:192:14: error: implicit declaration of function 'SSL_state_string_long' [-Wimplicit-function-declaration]
+  192 |              SSL_state_string_long(s));
+      |              ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:167:28: note: in definition of macro 'dmsg'
+  167 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:194:22: error: 'SSL_CB_ALERT' undeclared (first use in this function)
+  194 |     else if (where & SSL_CB_ALERT)
+      |                      ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:196:62: error: 'SSL_CB_READ' undeclared (first use in this function)
+  196 |         dmsg(D_TLS_DEBUG_LOW, "%s %s SSL alert: %s", where & SSL_CB_READ ? "Received" : "Sent",
+      |                                                              ^~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:167:28: note: in definition of macro 'dmsg'
+  167 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:197:14: error: implicit declaration of function 'SSL_alert_type_string_long' [-Wimplicit-function-declaration]
+  197 |              SSL_alert_type_string_long(ret), SSL_alert_desc_string_long(ret));
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:167:28: note: in definition of macro 'dmsg'
+  167 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:197:47: error: implicit declaration of function 'SSL_alert_desc_string_long' [-Wimplicit-function-declaration]
+  197 |              SSL_alert_type_string_long(ret), SSL_alert_desc_string_long(ret));
+      |                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:167:28: note: in definition of macro 'dmsg'
+  167 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'openssl_tls_version':
+<openvpn>/src/openvpn/ssl_openssl.c:247:16: error: 'TLS1_VERSION' undeclared (first use in this function)
+  247 |         return TLS1_VERSION;
+      |                ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:251:16: error: 'TLS1_1_VERSION' undeclared (first use in this function)
+  251 |         return TLS1_1_VERSION;
+      |                ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:255:16: error: 'TLS1_2_VERSION' undeclared (first use in this function)
+  255 |         return TLS1_2_VERSION;
+      |                ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_set_tls_versions':
+<openvpn>/src/openvpn/ssl_openssl.c:290:38: error: implicit declaration of function 'SSL_CTX_get_min_proto_version' [-Wimplicit-function-declaration]
+  290 |         uint16_t cur_min = (uint16_t)SSL_CTX_get_min_proto_version(ctx->ctx);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:291:33: error: 'TLS1_VERSION' undeclared (first use in this function)
+  291 |         tls_ver_min = cur_min < TLS1_VERSION ? TLS1_VERSION : cur_min;
+      |                                 ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:294:10: error: implicit declaration of function 'SSL_CTX_set_min_proto_version' [-Wimplicit-function-declaration]
+  294 |     if (!SSL_CTX_set_min_proto_version(ctx->ctx, tls_ver_min))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:300:25: error: implicit declaration of function 'SSL_CTX_set_max_proto_version' [-Wimplicit-function-declaration]
+  300 |     if (tls_ver_max && !SSL_CTX_set_max_proto_version(ctx->ctx, tls_ver_max))
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:310:22: error: unknown type name 'X509_STORE_CTX'
+  310 | cert_verify_callback(X509_STORE_CTX *ctx, void *arg)
+      |                      ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_set_options':
+<openvpn>/src/openvpn/ssl_openssl.c:331:23: error: 'SSL_OP_SINGLE_DH_USE' undeclared (first use in this function)
+  331 |     uint64_t sslopt = SSL_OP_SINGLE_DH_USE | SSL_OP_NO_TICKET;
+      |                       ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:331:46: error: 'SSL_OP_NO_TICKET' undeclared (first use in this function)
+  331 |     uint64_t sslopt = SSL_OP_SINGLE_DH_USE | SSL_OP_NO_TICKET;
+      |                                              ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:335:15: error: 'SSL_OP_NO_COMPRESSION' undeclared (first use in this function)
+  335 |     sslopt |= SSL_OP_NO_COMPRESSION;
+      |               ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:343:5: error: implicit declaration of function 'SSL_CTX_set_options'; did you mean 'tls_ctx_set_options'? [-Wimplicit-function-declaration]
+  343 |     SSL_CTX_set_options(ctx->ctx, sslopt);
+      |     ^~~~~~~~~~~~~~~~~~~
+      |     tls_ctx_set_options
+<openvpn>/src/openvpn/ssl_openssl.c:353:5: error: implicit declaration of function 'SSL_CTX_set_session_cache_mode' [-Wimplicit-function-declaration]
+  353 |     SSL_CTX_set_session_cache_mode(ctx->ctx, SSL_SESS_CACHE_OFF);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:353:46: error: 'SSL_SESS_CACHE_OFF' undeclared (first use in this function)
+  353 |     SSL_CTX_set_session_cache_mode(ctx->ctx, SSL_SESS_CACHE_OFF);
+      |                                              ^~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:354:5: error: implicit declaration of function 'SSL_CTX_set_default_passwd_cb' [-Wimplicit-function-declaration]
+  354 |     SSL_CTX_set_default_passwd_cb(ctx->ctx, pem_password_callback);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:357:24: error: 'SSL_VERIFY_PEER' undeclared (first use in this function)
+  357 |     int verify_flags = SSL_VERIFY_PEER | SSL_VERIFY_FAIL_IF_NO_PEER_CERT;
+      |                        ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:357:42: error: 'SSL_VERIFY_FAIL_IF_NO_PEER_CERT' undeclared (first use in this function)
+  357 |     int verify_flags = SSL_VERIFY_PEER | SSL_VERIFY_FAIL_IF_NO_PEER_CERT;
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:366:5: error: implicit declaration of function 'SSL_CTX_set_verify' [-Wimplicit-function-declaration]
+  366 |     SSL_CTX_set_verify(ctx->ctx, verify_flags, verify_callback);
+      |     ^~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:366:48: error: 'verify_callback' undeclared (first use in this function); did you mean 'info_callback'?
+  366 |     SSL_CTX_set_verify(ctx->ctx, verify_flags, verify_callback);
+      |                                                ^~~~~~~~~~~~~~~
+      |                                                info_callback
+<openvpn>/src/openvpn/ssl_openssl.c:367:5: error: implicit declaration of function 'SSL_CTX_set_cert_verify_callback' [-Wimplicit-function-declaration]
+  367 |     SSL_CTX_set_cert_verify_callback(ctx->ctx, cert_verify_callback, NULL);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:367:48: error: 'cert_verify_callback' undeclared (first use in this function)
+  367 |     SSL_CTX_set_cert_verify_callback(ctx->ctx, cert_verify_callback, NULL);
+      |                                                ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:369:5: error: implicit declaration of function 'SSL_CTX_set_info_callback' [-Wimplicit-function-declaration]
+  369 |     SSL_CTX_set_info_callback(ctx->ctx, info_callback);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_restrict_ciphers':
+<openvpn>/src/openvpn/ssl_openssl.c:454:14: error: implicit declaration of function 'SSL_CTX_set_cipher_list' [-Wimplicit-function-declaration]
+  454 |         if (!SSL_CTX_set_cipher_list(
+      |              ^~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_set_tls_groups':
+<openvpn>/src/openvpn/ssl_openssl.c:611:19: error: implicit declaration of function 'OBJ_sn2nid' [-Wimplicit-function-declaration]
+  611 |         int nid = OBJ_sn2nid(token);
+      |                   ^~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:59:29: error: implicit declaration of function 'SSL_CTX_set1_curves'; did you mean 'SSL_CTX_set1_groups'? [-Wimplicit-function-declaration]
+   59 | #define SSL_CTX_set1_groups SSL_CTX_set1_curves
+      |                             ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:624:10: note: in expansion of macro 'SSL_CTX_set1_groups'
+  624 |     if (!SSL_CTX_set1_groups(ctx->ctx, glist, glistlen))
+      |          ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_check_cert_time':
+<openvpn>/src/openvpn/ssl_openssl.c:642:11: error: unknown type name 'X509'
+  642 |     const X509 *cert;
+      |           ^~~~
+<openvpn>/src/openvpn/ssl_openssl.c:646:12: error: implicit declaration of function 'SSL_CTX_get0_certificate' [-Wimplicit-function-declaration]
+  646 |     cert = SSL_CTX_get0_certificate(ctx->ctx);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:646:10: error: assignment to 'const int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  646 |     cert = SSL_CTX_get0_certificate(ctx->ctx);
+      |          ^
+<openvpn>/src/openvpn/ssl_openssl.c:653:11: error: implicit declaration of function 'X509_cmp_time' [-Wimplicit-function-declaration]
+  653 |     ret = X509_cmp_time(X509_get0_notBefore(cert), NULL);
+      |           ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:653:25: error: implicit declaration of function 'X509_get0_notBefore' [-Wimplicit-function-declaration]
+  653 |     ret = X509_cmp_time(X509_get0_notBefore(cert), NULL);
+      |                         ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:663:25: error: implicit declaration of function 'X509_get0_notAfter' [-Wimplicit-function-declaration]
+  663 |     ret = X509_cmp_time(X509_get0_notAfter(cert), NULL);
+      |                         ^~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_load_dh_params':
+<openvpn>/src/openvpn/ssl_openssl.c:731:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+  731 |     BIO *bio;
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.c:737:21: error: implicit declaration of function 'BIO_new_mem_buf' [-Wimplicit-function-declaration]
+  737 |         if (!(bio = BIO_new_mem_buf((char *)dh_file, -1)))
+      |                     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:737:19: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  737 |         if (!(bio = BIO_new_mem_buf((char *)dh_file, -1)))
+      |                   ^
+<openvpn>/src/openvpn/ssl_openssl.c:745:21: error: implicit declaration of function 'BIO_new_file' [-Wimplicit-function-declaration]
+  745 |         if (!(bio = BIO_new_file(dh_file, "r")))
+      |                     ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:745:19: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  745 |         if (!(bio = BIO_new_file(dh_file, "r")))
+      |                   ^
+<openvpn>/src/openvpn/ssl_openssl.c:767:5: error: unknown type name 'DH'
+  767 |     DH *dh = PEM_read_bio_DHparams(bio, NULL, NULL, NULL);
+      |     ^~
+<openvpn>/src/openvpn/ssl_openssl.c:767:14: error: implicit declaration of function 'PEM_read_bio_DHparams' [-Wimplicit-function-declaration]
+  767 |     DH *dh = PEM_read_bio_DHparams(bio, NULL, NULL, NULL);
+      |              ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:767:14: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/ssl_openssl.c:768:5: error: implicit declaration of function 'BIO_free' [-Wimplicit-function-declaration]
+  768 |     BIO_free(bio);
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:775:10: error: implicit declaration of function 'SSL_CTX_set_tmp_dh' [-Wimplicit-function-declaration]
+  775 |     if (!SSL_CTX_set_tmp_dh(ctx->ctx, dh))
+      |          ^~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:780:76: error: implicit declaration of function 'DH_size' [-Wimplicit-function-declaration]
+  780 |     msg(D_TLS_DEBUG_LOW, "Diffie-Hellman initialized with %d bit key", 8 * DH_size(dh));
+      |                                                                            ^~~~~~~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:782:5: error: implicit declaration of function 'DH_free'; did you mean 'gc_free'? [-Wimplicit-function-declaration]
+  782 |     DH_free(dh);
+      |     ^~~~~~~
+      |     gc_free
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_load_ecdh_params':
+<openvpn>/src/openvpn/ssl_openssl.c:797:15: error: 'NID_undef' undeclared (first use in this function)
+  797 |     int nid = NID_undef;
+      |               ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:798:5: error: unknown type name 'EC_KEY'
+  798 |     EC_KEY *ecdh = NULL;
+      |     ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:802:35: error: 'SSL_OP_SINGLE_ECDH_USE' undeclared (first use in this function)
+  802 |     SSL_CTX_set_options(ctx->ctx, SSL_OP_SINGLE_ECDH_USE);
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:816:13: error: implicit declaration of function 'OBJ_nid2sn' [-Wimplicit-function-declaration]
+  816 |     sname = OBJ_nid2sn(nid);
+      |             ^~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:816:11: error: assignment to 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  816 |     sname = OBJ_nid2sn(nid);
+      |           ^
+<openvpn>/src/openvpn/ssl_openssl.c:823:45: error: implicit declaration of function 'EC_KEY_new_by_curve_name' [-Wimplicit-function-declaration]
+  823 |     if (NID_undef == nid || NULL == (ecdh = EC_KEY_new_by_curve_name(nid)))
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:823:43: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  823 |     if (NID_undef == nid || NULL == (ecdh = EC_KEY_new_by_curve_name(nid)))
+      |                                           ^
+<openvpn>/src/openvpn/ssl_openssl.c:826:41: error: 'NID_secp384r1' undeclared (first use in this function)
+  826 |         ecdh = EC_KEY_new_by_curve_name(NID_secp384r1);
+      |                                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:833:10: error: implicit declaration of function 'SSL_CTX_set_tmp_ecdh' [-Wimplicit-function-declaration]
+  833 |     if (!SSL_CTX_set_tmp_ecdh(ctx->ctx, ecdh))
+      |          ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:840:5: error: implicit declaration of function 'EC_KEY_free' [-Wimplicit-function-declaration]
+  840 |     EC_KEY_free(ecdh);
+      |     ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:907:37: error: unknown type name 'SSL_CTX'
+  907 | load_pkey_from_uri(const char *uri, SSL_CTX *ssl_ctx)
+      |                                     ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_load_pkcs12':
+<openvpn>/src/openvpn/ssl_openssl.c:980:5: error: unknown type name 'EVP_PKEY'
+  980 |     EVP_PKEY *pkey;
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:981:5: error: unknown type name 'X509'
+  981 |     X509 *cert;
+      |     ^~~~
+<openvpn>/src/openvpn/ssl_openssl.c:982:5: error: implicit declaration of function 'STACK_OF' [-Wimplicit-function-declaration]
+  982 |     STACK_OF(X509) *ca = NULL;
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:982:14: error: 'X509' undeclared (first use in this function)
+  982 |     STACK_OF(X509) *ca = NULL;
+      |              ^~~~
+<openvpn>/src/openvpn/ssl_openssl.c:982:21: error: 'ca' undeclared (first use in this function)
+  982 |     STACK_OF(X509) *ca = NULL;
+      |                     ^~
+<openvpn>/src/openvpn/ssl_openssl.c:983:5: error: unknown type name 'PKCS12'
+  983 |     PKCS12 *p12;
+      |     ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:991:9: error: unknown type name 'BIO'; did you mean 'BIT'?
+  991 |         BIO *b64 = BIO_new(BIO_f_base64());
+      |         ^~~
+      |         BIT
+<openvpn>/src/openvpn/ssl_openssl.c:991:20: error: implicit declaration of function 'BIO_new' [-Wimplicit-function-declaration]
+  991 |         BIO *b64 = BIO_new(BIO_f_base64());
+      |                    ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:991:28: error: implicit declaration of function 'BIO_f_base64' [-Wimplicit-function-declaration]
+  991 |         BIO *b64 = BIO_new(BIO_f_base64());
+      |                            ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:991:20: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  991 |         BIO *b64 = BIO_new(BIO_f_base64());
+      |                    ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:992:9: error: unknown type name 'BIO'; did you mean 'BIT'?
+  992 |         BIO *bio = BIO_new_mem_buf((void *)pkcs12_file, (int)strlen(pkcs12_file));
+      |         ^~~
+      |         BIT
+<openvpn>/src/openvpn/ssl_openssl.c:992:20: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  992 |         BIO *bio = BIO_new_mem_buf((void *)pkcs12_file, (int)strlen(pkcs12_file));
+      |                    ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:994:9: error: implicit declaration of function 'BIO_push' [-Wimplicit-function-declaration]
+  994 |         BIO_push(b64, bio);
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:995:15: error: implicit declaration of function 'd2i_PKCS12_bio' [-Wimplicit-function-declaration]
+  995 |         p12 = d2i_PKCS12_bio(b64, NULL);
+      |               ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:995:13: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  995 |         p12 = d2i_PKCS12_bio(b64, NULL);
+      |             ^
+<openvpn>/src/openvpn/ssl_openssl.c:1010:15: error: implicit declaration of function 'd2i_PKCS12_fp' [-Wimplicit-function-declaration]
+ 1010 |         p12 = d2i_PKCS12_fp(fp, NULL);
+      |               ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1010:13: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1010 |         p12 = d2i_PKCS12_fp(fp, NULL);
+      |             ^
+<openvpn>/src/openvpn/ssl_openssl.c:1019:10: error: implicit declaration of function 'PKCS12_parse' [-Wimplicit-function-declaration]
+ 1019 |     if (!PKCS12_parse(p12, "", &pkey, &cert, &ca))
+      |          ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1029:32: error: implicit declaration of function 'ERR_GET_REASON' [-Wimplicit-function-declaration]
+ 1029 |             if (management && (ERR_GET_REASON(ERR_peek_error()) == PKCS12_R_MAC_VERIFY_FAILURE))
+      |                                ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1029:68: error: 'PKCS12_R_MAC_VERIFY_FAILURE' undeclared (first use in this function)
+ 1029 |             if (management && (ERR_GET_REASON(ERR_peek_error()) == PKCS12_R_MAC_VERIFY_FAILURE))
+      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1034:13: error: implicit declaration of function 'PKCS12_free' [-Wimplicit-function-declaration]
+ 1034 |             PKCS12_free(p12);
+      |             ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1041:10: error: implicit declaration of function 'SSL_CTX_use_certificate' [-Wimplicit-function-declaration]
+ 1041 |     if (!SSL_CTX_use_certificate(ctx->ctx, cert))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1048:10: error: implicit declaration of function 'SSL_CTX_use_PrivateKey' [-Wimplicit-function-declaration]
+ 1048 |     if (!SSL_CTX_use_PrivateKey(ctx->ctx, pkey))
+      |          ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1054:10: error: implicit declaration of function 'SSL_CTX_check_private_key' [-Wimplicit-function-declaration]
+ 1054 |     if (!SSL_CTX_check_private_key(ctx->ctx))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1066:19: error: implicit declaration of function 'sk_X509_num' [-Wimplicit-function-declaration]
+ 1066 |         if (ca && sk_X509_num(ca))
+      |                   ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1070:17: error: unknown type name 'X509_STORE'
+ 1070 |                 X509_STORE *cert_store = SSL_CTX_get_cert_store(ctx->ctx);
+      |                 ^~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1070:42: error: implicit declaration of function 'SSL_CTX_get_cert_store' [-Wimplicit-function-declaration]
+ 1070 |                 X509_STORE *cert_store = SSL_CTX_get_cert_store(ctx->ctx);
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1070:42: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/ssl_openssl.c:1071:22: error: implicit declaration of function 'X509_STORE_add_cert' [-Wimplicit-function-declaration]
+ 1071 |                 if (!X509_STORE_add_cert(cert_store, sk_X509_value(ca, i)))
+      |                      ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1071:54: error: implicit declaration of function 'sk_X509_value' [-Wimplicit-function-declaration]
+ 1071 |                 if (!X509_STORE_add_cert(cert_store, sk_X509_value(ca, i)))
+      |                                                      ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1076:22: error: implicit declaration of function 'SSL_CTX_add_client_CA' [-Wimplicit-function-declaration]
+ 1076 |                 if (!SSL_CTX_add_client_CA(ctx->ctx, sk_X509_value(ca, i)))
+      |                      ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1083:9: error: implicit declaration of function 'sk_X509_pop_free' [-Wimplicit-function-declaration]
+ 1083 |         sk_X509_pop_free(ca, X509_free);
+      |         ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1083:30: error: 'X509_free' undeclared (first use in this function)
+ 1083 |         sk_X509_pop_free(ca, X509_free);
+      |                              ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1096:22: error: implicit declaration of function 'SSL_CTX_add_extra_chain_cert' [-Wimplicit-function-declaration]
+ 1096 |                 if (!SSL_CTX_add_extra_chain_cert(ctx->ctx, sk_X509_value(ca, i)))
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1105:9: error: implicit declaration of function 'sk_X509_free' [-Wimplicit-function-declaration]
+ 1105 |         sk_X509_free(ca);
+      |         ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1107:5: error: implicit declaration of function 'X509_free' [-Wimplicit-function-declaration]
+ 1107 |     X509_free(cert);
+      |     ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1108:5: error: implicit declaration of function 'EVP_PKEY_free'; did you mean 'EVP_MD_free'? [-Wimplicit-function-declaration]
+ 1108 |     EVP_PKEY_free(pkey);
+      |     ^~~~~~~~~~~~~
+      |     EVP_MD_free
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:1128:51: error: unknown type name 'BIO'; did you mean 'BIT'?
+ 1128 | tls_ctx_add_extra_certs(struct tls_root_ctx *ctx, BIO *bio, bool optional)
+      |                                                   ^~~
+      |                                                   BIT
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_load_cert_pem_file':
+<openvpn>/src/openvpn/ssl_openssl.c:1275:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+ 1275 |     BIO *in = NULL;
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.c:1276:5: error: unknown type name 'X509'
+ 1276 |     X509 *x = NULL;
+      |     ^~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1283:12: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1283 |         in = BIO_new_mem_buf((char *)cert_file, -1);
+      |            ^
+<openvpn>/src/openvpn/ssl_openssl.c:1287:12: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1287 |         in = BIO_new_file((char *)cert_file, "r");
+      |            ^
+<openvpn>/src/openvpn/ssl_openssl.c:1292:9: error: implicit declaration of function 'SSLerr' [-Wimplicit-function-declaration]
+ 1292 |         SSLerr(SSL_F_SSL_CTX_USE_CERTIFICATE_FILE, ERR_R_SYS_LIB);
+      |         ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1292:16: error: 'SSL_F_SSL_CTX_USE_CERTIFICATE_FILE' undeclared (first use in this function)
+ 1292 |         SSLerr(SSL_F_SSL_CTX_USE_CERTIFICATE_FILE, ERR_R_SYS_LIB);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1292:52: error: 'ERR_R_SYS_LIB' undeclared (first use in this function)
+ 1292 |         SSLerr(SSL_F_SSL_CTX_USE_CERTIFICATE_FILE, ERR_R_SYS_LIB);
+      |                                                    ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1296:9: error: implicit declaration of function 'PEM_read_bio_X509' [-Wimplicit-function-declaration]
+ 1296 |     x = PEM_read_bio_X509(in, NULL, SSL_CTX_get_default_passwd_cb(ctx->ctx),
+      |         ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1296:37: error: implicit declaration of function 'SSL_CTX_get_default_passwd_cb' [-Wimplicit-function-declaration]
+ 1296 |     x = PEM_read_bio_X509(in, NULL, SSL_CTX_get_default_passwd_cb(ctx->ctx),
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1297:27: error: implicit declaration of function 'SSL_CTX_get_default_passwd_cb_userdata' [-Wimplicit-function-declaration]
+ 1297 |                           SSL_CTX_get_default_passwd_cb_userdata(ctx->ctx));
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1296:7: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1296 |     x = PEM_read_bio_X509(in, NULL, SSL_CTX_get_default_passwd_cb(ctx->ctx),
+      |       ^
+<openvpn>/src/openvpn/ssl_openssl.c:1300:52: error: 'ERR_R_PEM_LIB' undeclared (first use in this function)
+ 1300 |         SSLerr(SSL_F_SSL_CTX_USE_CERTIFICATE_FILE, ERR_R_PEM_LIB);
+      |                                                    ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1307:9: error: implicit declaration of function 'tls_ctx_add_extra_certs'; did you mean 'tls_ctx_load_extra_certs'? [-Wimplicit-function-declaration]
+ 1307 |         tls_ctx_add_extra_certs(ctx, in, true);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+      |         tls_ctx_load_extra_certs
+<openvpn>/src/openvpn/ssl_openssl.c:1329:5: error: implicit declaration of function 'X509_free' [-Wimplicit-function-declaration]
+ 1329 |     X509_free(x);
+      |     ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_load_priv_file':
+<openvpn>/src/openvpn/ssl_openssl.c:1349:5: error: unknown type name 'SSL_CTX'
+ 1349 |     SSL_CTX *ssl_ctx = NULL;
+      |     ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1350:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+ 1350 |     BIO *in = NULL;
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.c:1351:5: error: unknown type name 'EVP_PKEY'
+ 1351 |     EVP_PKEY *pkey = NULL;
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1360:12: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1360 |         in = BIO_new_mem_buf((char *)priv_key_file, -1);
+      |            ^
+<openvpn>/src/openvpn/ssl_openssl.c:1365:16: error: implicit declaration of function 'PEM_read_bio_PrivateKey' [-Wimplicit-function-declaration]
+ 1365 |         pkey = PEM_read_bio_PrivateKey(in, NULL, SSL_CTX_get_default_passwd_cb(ctx->ctx),
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1365:14: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1365 |         pkey = PEM_read_bio_PrivateKey(in, NULL, SSL_CTX_get_default_passwd_cb(ctx->ctx),
+      |              ^
+<openvpn>/src/openvpn/ssl_openssl.c:1370:16: error: implicit declaration of function 'load_pkey_from_uri' [-Wimplicit-function-declaration]
+ 1370 |         pkey = load_pkey_from_uri(priv_key_file, ssl_ctx);
+      |                ^~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1370:14: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1370 |         pkey = load_pkey_from_uri(priv_key_file, ssl_ctx);
+      |              ^
+<openvpn>/src/openvpn/ssl_openssl.c:1376:64: error: 'EVP_R_BAD_DECRYPT' undeclared (first use in this function)
+ 1376 |         if (management && (ERR_GET_REASON(ERR_peek_error()) == EVP_R_BAD_DECRYPT))
+      |                                                                ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'backend_tls_ctx_reload_crl':
+<openvpn>/src/openvpn/ssl_openssl.c:1402:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+ 1402 |     BIO *in = NULL;
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.c:1403:14: error: 'X509_CRL' undeclared (first use in this function)
+ 1403 |     STACK_OF(X509_CRL) *crls = NULL;
+      |              ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1403:25: error: 'crls' undeclared (first use in this function)
+ 1403 |     STACK_OF(X509_CRL) *crls = NULL;
+      |                         ^~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1405:5: error: unknown type name 'X509_STORE'
+ 1405 |     X509_STORE *store = SSL_CTX_get_cert_store(ssl_ctx->ctx);
+      |     ^~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1405:25: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1405 |     X509_STORE *store = SSL_CTX_get_cert_store(ssl_ctx->ctx);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1411:33: error: 'struct tls_root_ctx' has no member named 'crls'
+ 1411 |     sk_X509_CRL_pop_free(ssl_ctx->crls, X509_CRL_free);
+      |                                 ^~
+<openvpn>/src/openvpn/ssl_openssl.c:1411:41: error: 'X509_CRL_free' undeclared (first use in this function)
+ 1411 |     sk_X509_CRL_pop_free(ssl_ctx->crls, X509_CRL_free);
+      |                                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1412:12: error: 'struct tls_root_ctx' has no member named 'crls'
+ 1412 |     ssl_ctx->crls = NULL;
+      |            ^~
+<openvpn>/src/openvpn/ssl_openssl.c:1414:5: error: implicit declaration of function 'X509_STORE_set_flags' [-Wimplicit-function-declaration]
+ 1414 |     X509_STORE_set_flags(store, X509_V_FLAG_CRL_CHECK | X509_V_FLAG_CRL_CHECK_ALL);
+      |     ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1414:33: error: 'X509_V_FLAG_CRL_CHECK' undeclared (first use in this function)
+ 1414 |     X509_STORE_set_flags(store, X509_V_FLAG_CRL_CHECK | X509_V_FLAG_CRL_CHECK_ALL);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1414:57: error: 'X509_V_FLAG_CRL_CHECK_ALL' undeclared (first use in this function)
+ 1414 |     X509_STORE_set_flags(store, X509_V_FLAG_CRL_CHECK | X509_V_FLAG_CRL_CHECK_ALL);
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1418:12: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1418 |         in = BIO_new_mem_buf((char *)crl_file, -1);
+      |            ^
+<openvpn>/src/openvpn/ssl_openssl.c:1422:12: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1422 |         in = BIO_new_file(crl_file, "r");
+      |            ^
+<openvpn>/src/openvpn/ssl_openssl.c:1431:12: error: implicit declaration of function 'sk_X509_CRL_new_null' [-Wimplicit-function-declaration]
+ 1431 |     crls = sk_X509_CRL_new_null();
+      |            ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1453:19: error: 'crl' undeclared (first use in this function)
+ 1453 |         X509_CRL *crl = PEM_read_bio_X509_CRL(in, NULL, NULL, NULL);
+      |                   ^~~
+<openvpn>/src/openvpn/ssl_openssl.c:1453:25: error: implicit declaration of function 'PEM_read_bio_X509_CRL' [-Wimplicit-function-declaration]
+ 1453 |         X509_CRL *crl = PEM_read_bio_X509_CRL(in, NULL, NULL, NULL);
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1461:39: error: implicit declaration of function 'ERR_peek_last_error' [-Wimplicit-function-declaration]
+ 1461 |             bool eof = ERR_GET_REASON(ERR_peek_last_error()) == PEM_R_NO_START_LINE;
+      |                                       ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1461:65: error: 'PEM_R_NO_START_LINE' undeclared (first use in this function)
+ 1461 |             bool eof = ERR_GET_REASON(ERR_peek_last_error()) == PEM_R_NO_START_LINE;
+      |                                                                 ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1475:14: error: implicit declaration of function 'sk_X509_CRL_push' [-Wimplicit-function-declaration]
+ 1475 |         if (!sk_X509_CRL_push(crls, crl))
+      |              ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1483:12: error: 'struct tls_root_ctx' has no member named 'crls'
+ 1483 |     ssl_ctx->crls = crls;
+      |            ^~
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:1492:69: error: unknown type name 'RSA'; did you mean 'RSR'?
+ 1492 | rsa_pub_enc(int flen, const unsigned char *from, unsigned char *to, RSA *rsa, int padding)
+      |                                                                     ^~~
+      |                                                                     RSR
+<openvpn>/src/openvpn/ssl_openssl.c:1500:69: error: unknown type name 'RSA'; did you mean 'RSR'?
+ 1500 | rsa_pub_dec(int flen, const unsigned char *from, unsigned char *to, RSA *rsa, int padding)
+      |                                                                     ^~~
+      |                                                                     RSR
+<openvpn>/src/openvpn/ssl_openssl.c:1508:70: error: unknown type name 'RSA'; did you mean 'RSR'?
+ 1508 | rsa_priv_dec(int flen, const unsigned char *from, unsigned char *to, RSA *rsa, int padding)
+      |                                                                      ^~~
+      |                                                                      RSR
+<openvpn>/src/openvpn/ssl_openssl.c:1516:27: error: unknown type name 'RSA'; did you mean 'RSR'?
+ 1516 | openvpn_extkey_rsa_finish(RSA *rsa)
+      |                           ^~~
+      |                           RSR
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'get_rsa_padding_name':
+<openvpn>/src/openvpn/ssl_openssl.c:1535:14: error: 'RSA_PKCS1_PADDING' undeclared (first use in this function)
+ 1535 |         case RSA_PKCS1_PADDING:
+      |              ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1538:14: error: 'RSA_NO_PADDING' undeclared (first use in this function)
+ 1538 |         case RSA_NO_PADDING:
+      |              ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:1583:70: error: unknown type name 'RSA'; did you mean 'RSR'?
+ 1583 | rsa_priv_enc(int flen, const unsigned char *from, unsigned char *to, RSA *rsa, int padding)
+      |                                                                      ^~~
+      |                                                                      RSR
+<openvpn>/src/openvpn/ssl_openssl.c:1600:56: error: unknown type name 'EVP_PKEY'
+ 1600 | tls_ctx_use_external_rsa_key(struct tls_root_ctx *ctx, EVP_PKEY *pkey)
+      |                                                        ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1667:26: error: unknown type name 'EC_KEY'
+ 1667 | openvpn_extkey_ec_finish(EC_KEY *ec)
+      |                          ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1680:40: error: unknown type name 'BIGNUM'
+ 1680 |            unsigned int *siglen, const BIGNUM *kinv, const BIGNUM *r, EC_KEY *ec)
+      |                                        ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1680:60: error: unknown type name 'BIGNUM'
+ 1680 |            unsigned int *siglen, const BIGNUM *kinv, const BIGNUM *r, EC_KEY *ec)
+      |                                                            ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1680:71: error: unknown type name 'EC_KEY'
+ 1680 |            unsigned int *siglen, const BIGNUM *kinv, const BIGNUM *r, EC_KEY *ec)
+      |                                                                       ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1700:18: error: unknown type name 'EC_KEY'
+ 1700 | ecdsa_sign_setup(EC_KEY *ec, BN_CTX *ctx_in, BIGNUM **kinvp, BIGNUM **rp)
+      |                  ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1700:30: error: unknown type name 'BN_CTX'
+ 1700 | ecdsa_sign_setup(EC_KEY *ec, BN_CTX *ctx_in, BIGNUM **kinvp, BIGNUM **rp)
+      |                              ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1700:46: error: unknown type name 'BIGNUM'
+ 1700 | ecdsa_sign_setup(EC_KEY *ec, BN_CTX *ctx_in, BIGNUM **kinvp, BIGNUM **rp)
+      |                                              ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1700:62: error: unknown type name 'BIGNUM'
+ 1700 | ecdsa_sign_setup(EC_KEY *ec, BN_CTX *ctx_in, BIGNUM **kinvp, BIGNUM **rp)
+      |                                                              ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1709:8: error: unknown type name 'ECDSA_SIG'; did you mean 'IEC_RSA_SIGN'?
+ 1709 | static ECDSA_SIG *
+      |        ^~~~~~~~~
+      |        IEC_RSA_SIGN
+<openvpn>/src/openvpn/ssl_openssl.c:1710:62: error: unknown type name 'BIGNUM'
+ 1710 | ecdsa_sign_sig(const unsigned char *dgst, int dgstlen, const BIGNUM *in_kinv, const BIGNUM *in_r,
+      |                                                              ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1710:85: error: unknown type name 'BIGNUM'
+ 1710 | ecdsa_sign_sig(const unsigned char *dgst, int dgstlen, const BIGNUM *in_kinv, const BIGNUM *in_r,
+      |                                                                                     ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1711:16: error: unknown type name 'EC_KEY'
+ 1711 |                EC_KEY *ec)
+      |                ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1731:55: error: unknown type name 'EVP_PKEY'
+ 1731 | tls_ctx_use_external_ec_key(struct tls_root_ctx *ctx, EVP_PKEY *pkey)
+      |                                                       ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_use_management_external_key':
+<openvpn>/src/openvpn/ssl_openssl.c:1799:5: error: unknown type name 'X509'
+ 1799 |     X509 *cert = SSL_CTX_get0_certificate(ctx->ctx);
+      |     ^~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1799:18: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1799 |     X509 *cert = SSL_CTX_get0_certificate(ctx->ctx);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1804:5: error: unknown type name 'EVP_PKEY'
+ 1804 |     EVP_PKEY *pkey = X509_get0_pubkey(cert);
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1804:22: error: implicit declaration of function 'X509_get0_pubkey' [-Wimplicit-function-declaration]
+ 1804 |     EVP_PKEY *pkey = X509_get0_pubkey(cert);
+      |                      ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1804:22: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/ssl_openssl.c:1817:9: error: implicit declaration of function 'EVP_PKEY_id' [-Wimplicit-function-declaration]
+ 1817 |     if (EVP_PKEY_id(pkey) == EVP_PKEY_RSA)
+      |         ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1817:30: error: 'EVP_PKEY_RSA' undeclared (first use in this function)
+ 1817 |     if (EVP_PKEY_id(pkey) == EVP_PKEY_RSA)
+      |                              ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1822:14: error: implicit declaration of function 'tls_ctx_use_external_rsa_key' [-Wimplicit-function-declaration]
+ 1822 |         if (!tls_ctx_use_external_rsa_key(ctx, pkey))
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1829:35: error: 'EVP_PKEY_EC' undeclared (first use in this function)
+ 1829 |     else if (EVP_PKEY_id(pkey) == EVP_PKEY_EC)
+      |                                   ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1834:14: error: implicit declaration of function 'tls_ctx_use_external_ec_key' [-Wimplicit-function-declaration]
+ 1834 |         if (!tls_ctx_use_external_ec_key(ctx, pkey))
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:1866:24: error: unknown type name 'X509_NAME'
+ 1866 | sk_x509_name_cmp(const X509_NAME *const *a, const X509_NAME *const *b)
+      |                        ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1866:51: error: unknown type name 'X509_NAME'
+ 1866 | sk_x509_name_cmp(const X509_NAME *const *a, const X509_NAME *const *b)
+      |                                                   ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'sk_x509_name_cmp':
+<openvpn>/src/openvpn/ssl_openssl.c:1868:12: error: implicit declaration of function 'X509_NAME_cmp'; did you mean 'sk_x509_name_cmp'? [-Wimplicit-function-declaration]
+ 1868 |     return X509_NAME_cmp(*a, *b);
+      |            ^~~~~~~~~~~~~
+      |            sk_x509_name_cmp
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_load_ca':
+<openvpn>/src/openvpn/ssl_openssl.c:1875:14: error: 'X509_INFO' undeclared (first use in this function)
+ 1875 |     STACK_OF(X509_INFO) *info_stack = NULL;
+      |              ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1875:26: error: 'info_stack' undeclared (first use in this function); did you mean 'info_callback'?
+ 1875 |     STACK_OF(X509_INFO) *info_stack = NULL;
+      |                          ^~~~~~~~~~
+      |                          info_callback
+<openvpn>/src/openvpn/ssl_openssl.c:1876:14: error: 'X509_NAME' undeclared (first use in this function)
+ 1876 |     STACK_OF(X509_NAME) *cert_names = NULL;
+      |              ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1876:26: error: 'cert_names' undeclared (first use in this function)
+ 1876 |     STACK_OF(X509_NAME) *cert_names = NULL;
+      |                          ^~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1877:5: error: unknown type name 'X509_LOOKUP'
+ 1877 |     X509_LOOKUP *lookup = NULL;
+      |     ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1878:5: error: unknown type name 'X509_STORE'
+ 1878 |     X509_STORE *store = NULL;
+      |     ^~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1879:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+ 1879 |     BIO *in = NULL;
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.c:1884:11: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1884 |     store = SSL_CTX_get_cert_store(ctx->ctx);
+      |           ^
+<openvpn>/src/openvpn/ssl_openssl.c:1895:16: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1895 |             in = BIO_new_mem_buf((char *)ca_file, -1);
+      |                ^
+<openvpn>/src/openvpn/ssl_openssl.c:1899:16: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1899 |             in = BIO_new_file(ca_file, "r");
+      |                ^
+<openvpn>/src/openvpn/ssl_openssl.c:1904:26: error: implicit declaration of function 'PEM_X509_INFO_read_bio' [-Wimplicit-function-declaration]
+ 1904 |             info_stack = PEM_X509_INFO_read_bio(in, NULL, NULL, NULL);
+      |                          ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1909:29: error: implicit declaration of function 'sk_X509_INFO_num' [-Wimplicit-function-declaration]
+ 1909 |             for (i = 0; i < sk_X509_INFO_num(info_stack); i++)
+      |                             ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1911:28: error: 'info' undeclared (first use in this function); did you mean 'in'?
+ 1911 |                 X509_INFO *info = sk_X509_INFO_value(info_stack, i);
+      |                            ^~~~
+      |                            in
+<openvpn>/src/openvpn/ssl_openssl.c:1911:35: error: implicit declaration of function 'sk_X509_INFO_value' [-Wimplicit-function-declaration]
+ 1911 |                 X509_INFO *info = sk_X509_INFO_value(info_stack, i);
+      |                                   ^~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1914:21: error: implicit declaration of function 'X509_STORE_add_crl' [-Wimplicit-function-declaration]
+ 1914 |                     X509_STORE_add_crl(store, info->crl);
+      |                     ^~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1935:38: error: implicit declaration of function 'sk_X509_NAME_new' [-Wimplicit-function-declaration]
+ 1935 |                         cert_names = sk_X509_NAME_new(sk_x509_name_cmp);
+      |                                      ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1946:32: error: 'xn' undeclared (first use in this function); did you mean 'in'?
+ 1946 |                     X509_NAME *xn = (X509_NAME *)X509_get_subject_name(info->x509);
+      |                                ^~
+      |                                in
+<openvpn>/src/openvpn/ssl_openssl.c:1946:49: error: expected expression before ')' token
+ 1946 |                     X509_NAME *xn = (X509_NAME *)X509_get_subject_name(info->x509);
+      |                                                 ^
+<openvpn>/src/openvpn/ssl_openssl.c:1954:25: error: implicit declaration of function 'sk_X509_NAME_find' [-Wimplicit-function-declaration]
+ 1954 |                     if (sk_X509_NAME_find(cert_names, (X509_NAME *)xn) == -1)
+      |                         ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1954:67: error: expected expression before ')' token
+ 1954 |                     if (sk_X509_NAME_find(cert_names, (X509_NAME *)xn) == -1)
+      |                                                                   ^
+<openvpn>/src/openvpn/ssl_openssl.c:1956:36: error: 'xn_dup' undeclared (first use in this function)
+ 1956 |                         X509_NAME *xn_dup = X509_NAME_dup(xn);
+      |                                    ^~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1956:45: error: implicit declaration of function 'X509_NAME_dup' [-Wimplicit-function-declaration]
+ 1956 |                         X509_NAME *xn_dup = X509_NAME_dup(xn);
+      |                                             ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1961:25: error: implicit declaration of function 'sk_X509_NAME_push' [-Wimplicit-function-declaration]
+ 1961 |                         sk_X509_NAME_push(cert_names, xn_dup);
+      |                         ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1967:32: error: implicit declaration of function 'sk_X509_NAME_num' [-Wimplicit-function-declaration]
+ 1967 |                     int cnum = sk_X509_NAME_num(cert_names);
+      |                                ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1977:13: error: implicit declaration of function 'sk_X509_INFO_pop_free' [-Wimplicit-function-declaration]
+ 1977 |             sk_X509_INFO_pop_free(info_stack, X509_INFO_free);
+      |             ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1977:47: error: 'X509_INFO_free' undeclared (first use in this function)
+ 1977 |             sk_X509_INFO_pop_free(info_stack, X509_INFO_free);
+      |                                               ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:1983:13: error: implicit declaration of function 'SSL_CTX_set_client_CA_list' [-Wimplicit-function-declaration]
+ 1983 |             SSL_CTX_set_client_CA_list(ctx->ctx, cert_names);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2009:18: error: implicit declaration of function 'X509_STORE_add_lookup' [-Wimplicit-function-declaration]
+ 2009 |         lookup = X509_STORE_add_lookup(store, X509_LOOKUP_hash_dir());
+      |                  ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2009:47: error: implicit declaration of function 'X509_LOOKUP_hash_dir' [-Wimplicit-function-declaration]
+ 2009 |         lookup = X509_STORE_add_lookup(store, X509_LOOKUP_hash_dir());
+      |                                               ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2009:16: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2009 |         lookup = X509_STORE_add_lookup(store, X509_LOOKUP_hash_dir());
+      |                ^
+<openvpn>/src/openvpn/ssl_openssl.c:2010:23: error: implicit declaration of function 'X509_LOOKUP_add_dir' [-Wimplicit-function-declaration]
+ 2010 |         if (lookup && X509_LOOKUP_add_dir(lookup, ca_path, X509_FILETYPE_PEM))
+      |                       ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2010:60: error: 'X509_FILETYPE_PEM' undeclared (first use in this function)
+ 2010 |         if (lookup && X509_LOOKUP_add_dir(lookup, ca_path, X509_FILETYPE_PEM))
+      |                                                            ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2018:37: error: 'X509_V_FLAG_CRL_CHECK' undeclared (first use in this function)
+ 2018 |         X509_STORE_set_flags(store, X509_V_FLAG_CRL_CHECK | X509_V_FLAG_CRL_CHECK_ALL);
+      |                                     ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2018:61: error: 'X509_V_FLAG_CRL_CHECK_ALL' undeclared (first use in this function)
+ 2018 |         X509_STORE_set_flags(store, X509_V_FLAG_CRL_CHECK | X509_V_FLAG_CRL_CHECK_ALL);
+      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'tls_ctx_load_extra_certs':
+<openvpn>/src/openvpn/ssl_openssl.c:2026:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+ 2026 |     BIO *in;
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.c:2029:12: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2029 |         in = BIO_new_mem_buf((char *)extra_certs_file, -1);
+      |            ^
+<openvpn>/src/openvpn/ssl_openssl.c:2033:12: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2033 |         in = BIO_new_file(extra_certs_file, "r");
+      |            ^
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:2129:11: error: unknown type name 'BIO'; did you mean 'BIT'?
+ 2129 | bio_write(BIO *bio, const uint8_t *data, int size, const char *desc)
+      |           ^~~
+      |           BIT
+<openvpn>/src/openvpn/ssl_openssl.c:2190:10: error: unknown type name 'BIO'; did you mean 'BIT'?
+ 2190 | bio_read(BIO *bio, struct buffer *buf, const char *desc)
+      |          ^~~
+      |          BIT
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'key_state_ssl_init':
+<openvpn>/src/openvpn/ssl_openssl.c:2246:19: error: implicit declaration of function 'SSL_new' [-Wimplicit-function-declaration]
+ 2246 |     ks_ssl->ssl = SSL_new(ssl_ctx->ctx);
+      |                   ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2246:17: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2246 |     ks_ssl->ssl = SSL_new(ssl_ctx->ctx);
+      |                 ^
+<openvpn>/src/openvpn/ssl_openssl.c:2254:5: error: implicit declaration of function 'SSL_set_ex_data' [-Wimplicit-function-declaration]
+ 2254 |     SSL_set_ex_data(ks_ssl->ssl, mydata_index, session);
+      |     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2256:39: error: implicit declaration of function 'BIO_f_ssl' [-Wimplicit-function-declaration]
+ 2256 |     ASSERT((ks_ssl->ssl_bio = BIO_new(BIO_f_ssl())));
+      |                                       ^~~~~~~~~
+<openvpn>/src/openvpn/error.h:222:15: note: in definition of macro 'ASSERT'
+  222 |         if (!(x))                                  \
+      |               ^
+<openvpn>/src/openvpn/ssl_openssl.c:2256:29: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2256 |     ASSERT((ks_ssl->ssl_bio = BIO_new(BIO_f_ssl())));
+      |                             ^
+<openvpn>/src/openvpn/error.h:222:15: note: in definition of macro 'ASSERT'
+  222 |         if (!(x))                                  \
+      |               ^
+<openvpn>/src/openvpn/ssl_openssl.c:2257:37: error: implicit declaration of function 'BIO_s_mem' [-Wimplicit-function-declaration]
+ 2257 |     ASSERT((ks_ssl->ct_in = BIO_new(BIO_s_mem())));
+      |                                     ^~~~~~~~~
+<openvpn>/src/openvpn/error.h:222:15: note: in definition of macro 'ASSERT'
+  222 |         if (!(x))                                  \
+      |               ^
+<openvpn>/src/openvpn/ssl_openssl.c:2257:27: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2257 |     ASSERT((ks_ssl->ct_in = BIO_new(BIO_s_mem())));
+      |                           ^
+<openvpn>/src/openvpn/error.h:222:15: note: in definition of macro 'ASSERT'
+  222 |         if (!(x))                                  \
+      |               ^
+<openvpn>/src/openvpn/ssl_openssl.c:2258:28: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2258 |     ASSERT((ks_ssl->ct_out = BIO_new(BIO_s_mem())));
+      |                            ^
+<openvpn>/src/openvpn/error.h:222:15: note: in definition of macro 'ASSERT'
+  222 |         if (!(x))                                  \
+      |               ^
+<openvpn>/src/openvpn/ssl_openssl.c:2268:9: error: implicit declaration of function 'SSL_set_accept_state' [-Wimplicit-function-declaration]
+ 2268 |         SSL_set_accept_state(ks_ssl->ssl);
+      |         ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2272:9: error: implicit declaration of function 'SSL_set_connect_state' [-Wimplicit-function-declaration]
+ 2272 |         SSL_set_connect_state(ks_ssl->ssl);
+      |         ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2275:5: error: implicit declaration of function 'SSL_set_bio' [-Wimplicit-function-declaration]
+ 2275 |     SSL_set_bio(ks_ssl->ssl, ks_ssl->ct_in, ks_ssl->ct_out);
+      |     ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2276:5: error: implicit declaration of function 'BIO_set_ssl' [-Wimplicit-function-declaration]
+ 2276 |     BIO_set_ssl(ks_ssl->ssl_bio, ks_ssl->ssl, BIO_NOCLOSE);
+      |     ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2276:47: error: 'BIO_NOCLOSE' undeclared (first use in this function)
+ 2276 |     BIO_set_ssl(ks_ssl->ssl_bio, ks_ssl->ssl, BIO_NOCLOSE);
+      |                                               ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'key_state_ssl_shutdown':
+<openvpn>/src/openvpn/ssl_openssl.c:2282:5: error: implicit declaration of function 'SSL_set_shutdown' [-Wimplicit-function-declaration]
+ 2282 |     SSL_set_shutdown(ks_ssl->ssl, SSL_SENT_SHUTDOWN | SSL_RECEIVED_SHUTDOWN);
+      |     ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2282:35: error: 'SSL_SENT_SHUTDOWN' undeclared (first use in this function)
+ 2282 |     SSL_set_shutdown(ks_ssl->ssl, SSL_SENT_SHUTDOWN | SSL_RECEIVED_SHUTDOWN);
+      |                                   ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2282:55: error: 'SSL_RECEIVED_SHUTDOWN' undeclared (first use in this function)
+ 2282 |     SSL_set_shutdown(ks_ssl->ssl, SSL_SENT_SHUTDOWN | SSL_RECEIVED_SHUTDOWN);
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'key_state_ssl_free':
+<openvpn>/src/openvpn/ssl_openssl.c:2295:9: error: implicit declaration of function 'BIO_free_all' [-Wimplicit-function-declaration]
+ 2295 |         BIO_free_all(ks_ssl->ssl_bio);
+      |         ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2296:9: error: implicit declaration of function 'SSL_free' [-Wimplicit-function-declaration]
+ 2296 |         SSL_free(ks_ssl->ssl);
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'key_state_write_plaintext':
+<openvpn>/src/openvpn/ssl_openssl.c:2307:11: error: implicit declaration of function 'bio_write'; did you mean 'buf_write'? [-Wimplicit-function-declaration]
+ 2307 |     ret = bio_write(ks_ssl->ssl_bio, BPTR(buf), BLEN(buf), "tls_write_plaintext");
+      |           ^~~~~~~~~
+      |           buf_write
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'key_state_read_ciphertext':
+<openvpn>/src/openvpn/ssl_openssl.c:2332:11: error: implicit declaration of function 'bio_read'; did you mean 'buf_read'? [-Wimplicit-function-declaration]
+ 2332 |     ret = bio_read(ks_ssl->ct_out, buf, "tls_read_ciphertext");
+      |           ^~~~~~~~
+      |           buf_read
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:2363:20: error: unknown type name 'EVP_PKEY'
+ 2363 | print_pkey_details(EVP_PKEY *pkey, char *buf, size_t buflen)
+      |                    ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2439:20: error: unknown type name 'X509'
+ 2439 | print_cert_details(X509 *cert, char *buf, size_t buflen)
+      |                    ^~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2458:22: error: unknown type name 'SSL'
+ 2458 | print_server_tempkey(SSL *ssl, char *buf, size_t buflen)
+      |                      ^~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'get_sigtype':
+<openvpn>/src/openvpn/ssl_openssl.c:2488:14: error: 'EVP_PKEY_RSA' undeclared (first use in this function)
+ 2488 |         case EVP_PKEY_RSA:
+      |              ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2492:14: error: 'EVP_PKEY_DSA' undeclared (first use in this function)
+ 2492 |         case EVP_PKEY_DSA:
+      |              ^~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2496:14: error: 'EVP_PKEY_EC' undeclared (first use in this function)
+ 2496 |         case EVP_PKEY_EC:
+      |              ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2505:32: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2505 |             const char *type = OBJ_nid2sn(nid);
+      |                                ^~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: At top level:
+<openvpn>/src/openvpn/ssl_openssl.c:2524:22: error: unknown type name 'SSL'
+ 2524 | print_peer_signature(SSL *ssl, char *buf, size_t buflen)
+      |                      ^~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'print_details':
+<openvpn>/src/openvpn/ssl_openssl.c:2582:11: error: unknown type name 'SSL_CIPHER'
+ 2582 |     const SSL_CIPHER *ciph;
+      |           ^~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2590:12: error: implicit declaration of function 'SSL_get_current_cipher' [-Wimplicit-function-declaration]
+ 2590 |     ciph = SSL_get_current_cipher(ks_ssl->ssl);
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2590:10: error: assignment to 'const int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2590 |     ciph = SSL_get_current_cipher(ks_ssl->ssl);
+      |          ^
+<openvpn>/src/openvpn/ssl_openssl.c:2591:61: error: implicit declaration of function 'SSL_get_version' [-Wimplicit-function-declaration]
+ 2591 |     snprintf(s1, sizeof(s1), "%s %s, cipher %s %s", prefix, SSL_get_version(ks_ssl->ssl),
+      |                                                             ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2592:14: error: implicit declaration of function 'SSL_CIPHER_get_version' [-Wimplicit-function-declaration]
+ 2592 |              SSL_CIPHER_get_version(ciph), SSL_CIPHER_get_name(ciph));
+      |              ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2592:44: error: implicit declaration of function 'SSL_CIPHER_get_name'; did you mean 'EVP_CIPHER_get0_name'? [-Wimplicit-function-declaration]
+ 2592 |              SSL_CIPHER_get_version(ciph), SSL_CIPHER_get_name(ciph));
+      |                                            ^~~~~~~~~~~~~~~~~~~
+      |                                            EVP_CIPHER_get0_name
+<openvpn>/src/openvpn/ssl_openssl.c:2593:5: error: unknown type name 'X509'
+ 2593 |     X509 *cert = SSL_get_peer_certificate(ks_ssl->ssl);
+      |     ^~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2593:18: error: implicit declaration of function 'SSL_get_peer_certificate' [-Wimplicit-function-declaration]
+ 2593 |     X509 *cert = SSL_get_peer_certificate(ks_ssl->ssl);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2593:18: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/ssl_openssl.c:2597:9: error: implicit declaration of function 'print_cert_details'; did you mean 'print_details'? [-Wimplicit-function-declaration]
+ 2597 |         print_cert_details(cert, s2, sizeof(s2));
+      |         ^~~~~~~~~~~~~~~~~~
+      |         print_details
+<openvpn>/src/openvpn/ssl_openssl.c:2600:5: error: implicit declaration of function 'print_server_tempkey' [-Wimplicit-function-declaration]
+ 2600 |     print_server_tempkey(ks_ssl->ssl, s3, sizeof(s3));
+      |     ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2601:5: error: implicit declaration of function 'print_peer_signature' [-Wimplicit-function-declaration]
+ 2601 |     print_peer_signature(ks_ssl->ssl, s4, sizeof(s4));
+      |     ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'show_available_tls_ciphers_list':
+<openvpn>/src/openvpn/ssl_openssl.c:2614:31: error: implicit declaration of function 'SSLv23_method' [-Wimplicit-function-declaration]
+ 2614 |     tls_ctx.ctx = SSL_CTX_new(SSLv23_method());
+      |                               ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2614:17: error: assignment to 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2614 |     tls_ctx.ctx = SSL_CTX_new(SSLv23_method());
+      |                 ^
+<openvpn>/src/openvpn/ssl_openssl.c:2629:52: error: 'TLS1_2_VERSION' undeclared (first use in this function)
+ 2629 |         SSL_CTX_set_max_proto_version(tls_ctx.ctx, TLS1_2_VERSION);
+      |                                                    ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2635:5: error: unknown type name 'SSL'
+ 2635 |     SSL *ssl = SSL_new(tls_ctx.ctx);
+      |     ^~~
+<openvpn>/src/openvpn/ssl_openssl.c:2635:16: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2635 |     SSL *ssl = SSL_new(tls_ctx.ctx);
+      |                ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2642:14: error: 'SSL_CIPHER' undeclared (first use in this function)
+ 2642 |     STACK_OF(SSL_CIPHER) *sk = SSL_get_ciphers(ssl);
+      |              ^~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2642:27: error: 'sk' undeclared (first use in this function)
+ 2642 |     STACK_OF(SSL_CIPHER) *sk = SSL_get_ciphers(ssl);
+      |                           ^~
+<openvpn>/src/openvpn/ssl_openssl.c:2642:32: error: implicit declaration of function 'SSL_get_ciphers' [-Wimplicit-function-declaration]
+ 2642 |     STACK_OF(SSL_CIPHER) *sk = SSL_get_ciphers(ssl);
+      |                                ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2646:25: error: implicit declaration of function 'sk_SSL_CIPHER_num' [-Wimplicit-function-declaration]
+ 2646 |     for (int i = 0; i < sk_SSL_CIPHER_num(sk); i++)
+      |                         ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2648:26: error: expected '=', ',', ';', 'asm' or '__attribute__' before '*' token
+ 2648 |         const SSL_CIPHER *c = sk_SSL_CIPHER_value(sk, i);
+      |                          ^
+<openvpn>/src/openvpn/ssl_openssl.c:2648:27: error: 'c' undeclared (first use in this function)
+ 2648 |         const SSL_CIPHER *c = sk_SSL_CIPHER_value(sk, i);
+      |                           ^
+<openvpn>/src/openvpn/ssl_openssl.c:2648:31: error: implicit declaration of function 'sk_SSL_CIPHER_value' [-Wimplicit-function-declaration]
+ 2648 |         const SSL_CIPHER *c = sk_SSL_CIPHER_value(sk, i);
+      |                               ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'show_available_curves':
+<openvpn>/src/openvpn/ssl_openssl.c:2688:5: error: unknown type name 'EC_builtin_curve'
+ 2688 |     EC_builtin_curve *curves = NULL;
+      |     ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2692:15: error: implicit declaration of function 'EC_get_builtin_curves' [-Wimplicit-function-declaration]
+ 2692 |     crv_len = EC_get_builtin_curves(NULL, 0);
+      |               ^~~~~~~~~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/ssl_openssl.c:38:
+<openvpn>/src/openvpn/ssl_openssl.c:2693:25: error: 'EC_builtin_curve' undeclared (first use in this function)
+ 2693 |     ALLOC_ARRAY(curves, EC_builtin_curve, crv_len);
+      |                         ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/buffer.h:1113:39: note: in definition of macro 'ALLOC_ARRAY'
+ 1113 |         check_malloc_return((dptr) = (type *)malloc(array_mult_safe(sizeof(type), (n), 0))); \
+      |                                       ^~~~
+<openvpn>/src/openvpn/buffer.h:1113:45: error: expected expression before ')' token
+ 1113 |         check_malloc_return((dptr) = (type *)malloc(array_mult_safe(sizeof(type), (n), 0))); \
+      |                                             ^
+<openvpn>/src/openvpn/ssl_openssl.c:2693:5: note: in expansion of macro 'ALLOC_ARRAY'
+ 2693 |     ALLOC_ARRAY(curves, EC_builtin_curve, crv_len);
+      |     ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.c:2700:41: error: request for member 'nid' in something not a structure or union
+ 2700 |             sname = OBJ_nid2sn(curves[n].nid);
+      |                                         ^
+<openvpn>/src/openvpn/ssl_openssl.c: In function 'get_ssl_library_version':
+<openvpn>/src/openvpn/ssl_openssl.c:2723:12: error: implicit declaration of function 'OpenSSL_version'; did you mean 'openssl_tls_version'? [-Wimplicit-function-declaration]
+ 2723 |     return OpenSSL_version(OPENSSL_VERSION);
+      |            ^~~~~~~~~~~~~~~
+      |            openssl_tls_version
+<openvpn>/src/openvpn/ssl_openssl.c:2723:28: error: 'OPENSSL_VERSION' undeclared (first use in this function)
+ 2723 |     return OpenSSL_version(OPENSSL_VERSION);
+      |                            ^~~~~~~~~~~~~~~

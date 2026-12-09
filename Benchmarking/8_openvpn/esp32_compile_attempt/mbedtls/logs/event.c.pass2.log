@@ -1,0 +1,127 @@
+In file included from <openvpn>/src/openvpn/event.c:27:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/event.c: In function 'ep_del':
+<openvpn>/src/openvpn/event.c:559:24: error: storage size of 'ev' isn't known
+  559 |     struct epoll_event ev;
+      |                        ^~
+<openvpn>/src/openvpn/event.c:566:9: error: implicit declaration of function 'epoll_ctl' [-Wimplicit-function-declaration]
+  566 |     if (epoll_ctl(eps->epfd, EPOLL_CTL_DEL, event, &ev) < 0)
+      |         ^~~~~~~~~
+<openvpn>/src/openvpn/event.c:566:30: error: 'EPOLL_CTL_DEL' undeclared (first use in this function)
+  566 |     if (epoll_ctl(eps->epfd, EPOLL_CTL_DEL, event, &ev) < 0)
+      |                              ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/event.c:566:30: note: each undeclared identifier is reported only once for each function it appears in
+<openvpn>/src/openvpn/event.c: In function 'ep_ctl':
+<openvpn>/src/openvpn/event.c:576:24: error: storage size of 'ev' isn't known
+  576 |     struct epoll_event ev;
+      |                        ^~
+<openvpn>/src/openvpn/event.c:583:22: error: 'EPOLLIN' undeclared (first use in this function); did you mean 'POLLIN'?
+  583 |         ev.events |= EPOLLIN;
+      |                      ^~~~~~~
+      |                      POLLIN
+<openvpn>/src/openvpn/event.c:587:22: error: 'EPOLLOUT' undeclared (first use in this function); did you mean 'POLLOUT'?
+  587 |         ev.events |= EPOLLOUT;
+      |                      ^~~~~~~~
+      |                      POLLOUT
+<openvpn>/src/openvpn/event.c:593:30: error: 'EPOLL_CTL_MOD' undeclared (first use in this function)
+  593 |     if (epoll_ctl(eps->epfd, EPOLL_CTL_MOD, event, &ev) < 0)
+      |                              ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/event.c:597:38: error: 'EPOLL_CTL_ADD' undeclared (first use in this function)
+  597 |             if (epoll_ctl(eps->epfd, EPOLL_CTL_ADD, event, &ev) < 0)
+      |                                      ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/event.c: In function 'ep_wait':
+<openvpn>/src/openvpn/event.c:620:12: error: implicit declaration of function 'epoll_wait'; did you mean 'ep_wait'? [-Wimplicit-function-declaration]
+  620 |     stat = epoll_wait(eps->epfd, eps->events, outlen, tv_to_ms_timeout(tv));
+      |            ^~~~~~~~~~
+      |            ep_wait
+<openvpn>/src/openvpn/event.c:631:19: error: invalid use of undefined type 'const struct epoll_event'
+  631 |             if (ev->events & (EPOLLIN | EPOLLPRI | EPOLLERR | EPOLLHUP))
+      |                   ^~
+<openvpn>/src/openvpn/event.c:631:31: error: 'EPOLLIN' undeclared (first use in this function); did you mean 'POLLIN'?
+  631 |             if (ev->events & (EPOLLIN | EPOLLPRI | EPOLLERR | EPOLLHUP))
+      |                               ^~~~~~~
+      |                               POLLIN
+<openvpn>/src/openvpn/event.c:631:41: error: 'EPOLLPRI' undeclared (first use in this function); did you mean 'POLLPRI'?
+  631 |             if (ev->events & (EPOLLIN | EPOLLPRI | EPOLLERR | EPOLLHUP))
+      |                                         ^~~~~~~~
+      |                                         POLLPRI
+<openvpn>/src/openvpn/event.c:631:52: error: 'EPOLLERR' undeclared (first use in this function); did you mean 'POLLERR'?
+  631 |             if (ev->events & (EPOLLIN | EPOLLPRI | EPOLLERR | EPOLLHUP))
+      |                                                    ^~~~~~~~
+      |                                                    POLLERR
+<openvpn>/src/openvpn/event.c:631:63: error: 'EPOLLHUP' undeclared (first use in this function); did you mean 'POLLHUP'?
+  631 |             if (ev->events & (EPOLLIN | EPOLLPRI | EPOLLERR | EPOLLHUP))
+      |                                                               ^~~~~~~~
+      |                                                               POLLHUP
+<openvpn>/src/openvpn/event.c:635:19: error: invalid use of undefined type 'const struct epoll_event'
+  635 |             if (ev->events & EPOLLOUT)
+      |                   ^~
+<openvpn>/src/openvpn/event.c:635:30: error: 'EPOLLOUT' undeclared (first use in this function); did you mean 'POLLOUT'?
+  635 |             if (ev->events & EPOLLOUT)
+      |                              ^~~~~~~~
+      |                              POLLOUT
+<openvpn>/src/openvpn/event.c:639:26: error: invalid use of undefined type 'const struct epoll_event'
+  639 |             esr->arg = ev->data.ptr;
+      |                          ^~
+In file included from <openvpn>/src/openvpn/buffer.h:27,
+                 from <openvpn>/src/openvpn/event.c:29:
+<openvpn>/src/openvpn/event.c:641:34: error: invalid use of undefined type 'const struct epoll_event'
+  641 |                  esr->rwflags, ev->events, (ptr_type)ev->data.ptr);
+      |                                  ^~
+<openvpn>/src/openvpn/error.h:167:28: note: in definition of macro 'dmsg'
+  167 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/event.c:641:56: error: invalid use of undefined type 'const struct epoll_event'
+  641 |                  esr->rwflags, ev->events, (ptr_type)ev->data.ptr);
+      |                                                        ^~
+<openvpn>/src/openvpn/error.h:167:28: note: in definition of macro 'dmsg'
+  167 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/event.c:642:13: error: increment of pointer to an incomplete type 'const struct epoll_event'
+  642 |             ++ev;
+      |             ^~
+<openvpn>/src/openvpn/event.c: In function 'ep_init':
+<openvpn>/src/openvpn/event.c:658:10: error: implicit declaration of function 'epoll_create' [-Wimplicit-function-declaration]
+  658 |     fd = epoll_create(*maxevents);
+      |          ^~~~~~~~~~~~
+<openvpn>/src/openvpn/event.c:684:36: error: invalid application of 'sizeof' to incomplete type 'struct epoll_event'
+  684 |     ALLOC_ARRAY_CLEAR(eps->events, struct epoll_event, eps->maxevents);
+      |                                    ^~~~~~
+<openvpn>/src/openvpn/buffer.h:1113:76: note: in definition of macro 'ALLOC_ARRAY'
+ 1113 |         check_malloc_return((dptr) = (type *)malloc(array_mult_safe(sizeof(type), (n), 0))); \
+      |                                                                            ^~~~
+<openvpn>/src/openvpn/event.c:684:5: note: in expansion of macro 'ALLOC_ARRAY_CLEAR'
+  684 |     ALLOC_ARRAY_CLEAR(eps->events, struct epoll_event, eps->maxevents);
+      |     ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/event.c:684:36: error: invalid application of 'sizeof' to incomplete type 'struct epoll_event'
+  684 |     ALLOC_ARRAY_CLEAR(eps->events, struct epoll_event, eps->maxevents);
+      |                                    ^~~~~~
+<openvpn>/src/openvpn/buffer.h:1124:51: note: in definition of macro 'ALLOC_ARRAY_CLEAR'
+ 1124 |         memset((dptr), 0, (array_mult_safe(sizeof(type), (n), 0))); \
+      |                                                   ^~~~

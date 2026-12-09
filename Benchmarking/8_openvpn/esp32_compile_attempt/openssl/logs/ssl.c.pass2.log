@@ -1,0 +1,117 @@
+In file included from <openvpn>/src/openvpn/ssl.c:41:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+In file included from <openvpn>/src/openvpn/socket.h:37,
+                 from <openvpn>/src/openvpn/ssl.c:46:
+<openvpn>/src/openvpn/socket_util.h:62:28: error: field 'in6' has incomplete type
+   62 |         struct in6_pktinfo in6;
+      |                            ^~~
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_defined_ipi':
+<openvpn>/src/openvpn/socket_util.h:286:31: error: 'const struct in_pktinfo' has no member named 'ipi_spec_dst'
+  286 |             return lsa->pi.in4.ipi_spec_dst.s_addr != 0;
+      |                               ^
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_match':
+<openvpn>/src/openvpn/socket_util.h:342:20: error: implicit declaration of function 'IN6_ARE_ADDR_EQUAL'; did you mean 'OPENVPN_IN6_ARE_ADDR_EQUAL'? [-Wimplicit-function-declaration]
+  342 |             return IN6_ARE_ADDR_EQUAL(&a1->addr.in6.sin6_addr, &a2->addr.in6.sin6_addr);
+      |                    ^~~~~~~~~~~~~~~~~~
+      |                    OPENVPN_IN6_ARE_ADDR_EQUAL
+In file included from <openvpn>/src/openvpn/crypto_backend.h:33,
+                 from <openvpn>/src/openvpn/crypto.h:125,
+                 from <openvpn>/src/openvpn/tls_crypt.h:84,
+                 from <openvpn>/src/openvpn/ssl.c:54:
+<openvpn>/src/openvpn/crypto_openssl.h: At top level:
+<openvpn>/src/openvpn/crypto_openssl.h:41:9: error: unknown type name 'EVP_CIPHER_CTX'
+   41 | typedef EVP_CIPHER_CTX cipher_ctx_t;
+      |         ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:44:9: error: unknown type name 'EVP_MD_CTX'
+   44 | typedef EVP_MD_CTX md_ctx_t;
+      |         ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:48:9: error: unknown type name 'HMAC_CTX'
+   48 | typedef HMAC_CTX hmac_ctx_t;
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:67:15: error: unknown type name 'EVP_CIPHER'
+   67 | typedef const EVP_CIPHER evp_cipher_type;
+      |               ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:68:15: error: unknown type name 'EVP_MD'
+   68 | typedef const EVP_MD evp_md_type;
+      |               ^~~~~~
+<openvpn>/src/openvpn/crypto.h:134:20: error: 'SHA256_DIGEST_LENGTH' undeclared here (not in a function); did you mean 'MD4_DIGEST_LENGTH'?
+  134 |     uint8_t digest[SHA256_DIGEST_LENGTH];
+      |                    ^~~~~~~~~~~~~~~~~~~~
+      |                    MD4_DIGEST_LENGTH
+<openvpn>/src/openvpn/crypto_openssl.h:75:31: error: 'EVP_MAX_IV_LENGTH' undeclared here (not in a function); did you mean 'OPENVPN_MAX_IV_LENGTH'?
+   75 | #define OPENVPN_MAX_IV_LENGTH EVP_MAX_IV_LENGTH
+      |                               ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto.h:216:25: note: in expansion of macro 'OPENVPN_MAX_IV_LENGTH'
+  216 |     uint8_t implicit_iv[OPENVPN_MAX_IV_LENGTH];
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/plugin.h:31,
+                 from <openvpn>/src/openvpn/options.h:37,
+                 from <openvpn>/src/openvpn/ssl_common.h:36,
+                 from <openvpn>/src/openvpn/tls_crypt.h:86:
+<openvpn>/src/openvpn/ssl_verify_openssl.h:37:9: error: unknown type name 'X509'
+   37 | typedef X509 openvpn_x509_cert_t;
+      |         ^~~~
+<openvpn>/src/openvpn/ssl_verify_openssl.h:71:39: error: unknown type name 'X509_STORE_CTX'
+   71 | int verify_callback(int preverify_ok, X509_STORE_CTX *ctx);
+      |                                       ^~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/ssl_backend.h:36,
+                 from <openvpn>/src/openvpn/ssl_common.h:38:
+<openvpn>/src/openvpn/ssl_openssl.h:41:5: error: unknown type name 'SSL_CTX'
+   41 |     SSL_CTX *ctx;
+      |     ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.h:44:5: error: expected specifier-qualifier-list before 'STACK_OF'
+   44 |     STACK_OF(X509_CRL) *crls;
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.h:49:5: error: unknown type name 'SSL'
+   49 |     SSL *ssl;     /* SSL object -- new obj created for each new key */
+      |     ^~~
+<openvpn>/src/openvpn/ssl_openssl.h:50:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   50 |     BIO *ssl_bio; /* read/write plaintext from here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h:51:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   51 |     BIO *ct_in;   /* write ciphertext to here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h:52:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   52 |     BIO *ct_out;  /* read ciphertext from here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h: In function 'tls_clear_error':
+<openvpn>/src/openvpn/ssl_openssl.h:64:5: error: implicit declaration of function 'ERR_clear_error'; did you mean 'tls_clear_error'? [-Wimplicit-function-declaration]
+   64 |     ERR_clear_error();
+      |     ^~~~~~~~~~~~~~~
+      |     tls_clear_error
+<openvpn>/src/openvpn/ssl.c: In function 'push_peer_info':
+<openvpn>/src/openvpn/ssl.c:2055:28: error: storage size of 'u' isn't known
+ 2055 |             struct utsname u;
+      |                            ^
+<openvpn>/src/openvpn/ssl.c:2056:13: error: implicit declaration of function 'uname' [-Wimplicit-function-declaration]
+ 2056 |             uname(&u);
+      |             ^~~~~

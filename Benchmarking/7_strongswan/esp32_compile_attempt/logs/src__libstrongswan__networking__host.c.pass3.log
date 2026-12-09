@@ -1,0 +1,6 @@
+In file included from <strongswan>/src/libstrongswan/networking/host.h:28,
+                 from <strongswan>/src/libstrongswan/networking/host.c:22:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition

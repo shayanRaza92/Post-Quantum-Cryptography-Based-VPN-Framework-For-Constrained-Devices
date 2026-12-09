@@ -1,0 +1,4 @@
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:41:10: fatal error: sys/utsname.h: No such file or directory
+   41 | #include <sys/utsname.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.

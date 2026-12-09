@@ -1,0 +1,14 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+P_classical,handshake_on_wire_time,100,12.4213,11.1760,18.6619,3.7818,6.5150,24.0800,ms
+P_classical,tls_until_first_reply_time,100,2.3851,2.1614,3.3859,1.5274,1.2109,16.3999,ms
+P_classical,handshake_messages,100,14.0600,14.0000,14.0500,0.2778,14.0000,16.0000,count
+P_classical,handshake_ip_bytes,100,4196.2700,4191.0000,4195.6500,23.7503,4191.0000,4346.0000,B
+P_classical,control_packets_client,100,4.0500,4.0000,4.0500,0.2190,4.0000,5.0000,count
+P_classical,control_packets_server,100,6.0000,6.0000,6.0000,0.0000,6.0000,6.0000,count
+P_classical,ack_packets,100,4.0100,4.0000,4.0000,0.1000,4.0000,5.0000,count
+P_classical,client_ip_bytes,100,2023.6500,2019.0000,2023.6500,20.3710,2019.0000,2112.0000,B
+P_classical,server_ip_bytes,100,2172.6200,2172.0000,2172.0000,6.2000,2172.0000,2234.0000,B
+P_classical,largest_message_ip_bytes,100,1250.0000,1250.0000,1250.0000,0.0000,1250.0000,1250.0000,B
+P_classical,complete_handshakes,1,100.0000,100.0000,100.0000,0,100.0000,100.0000,count
+P_classical,ip_fragments,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+P_classical,data_packet_ip_bytes,1,140.0000,140.0000,140.0000,0,140.0000,140.0000,B

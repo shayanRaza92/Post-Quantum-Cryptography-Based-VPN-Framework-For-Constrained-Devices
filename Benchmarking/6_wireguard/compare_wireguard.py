@@ -119,7 +119,7 @@ def main():
         d = T.kpi("throughput", f"{label}, no VPN", wg, pid, metric_d, unit=unit)
         w = T.kpi("throughput", f"{label}, WireGuard", wg, pid, metric_w, unit=unit)
         # Paired difference: worked out inside each run (both paths measured side by side), then averaged,
-        # so a run on a faster or slower hotspot does not hide the WireGuard effect.
+        # so a run on a faster or slower Wi-Fi moment does not hide the WireGuard effect.
         dv, wv = values(wg, pid, metric_d), values(wg, pid, metric_w)
         pairs = list(zip(dv, wv))
         if unit != "%":
@@ -134,7 +134,7 @@ def main():
                        "runs": len(pairs), "unit": "%" if unit != "%" else "points"})
         md.append(f"| {label} | {fmt(d[0], d[1], unit)} | {fmt(w[0], w[1], unit)} | {diff} |")
     md += ["", "Difference column: worked out within each run (WireGuard and no VPN measured side by side), then "
-           "averaged over the runs. The absolute speeds vary a lot between runs because the Wi-Fi hotspot's speed "
+           "averaged over the runs. The absolute speeds vary a lot between runs because the shared Wi-Fi's speed "
            "changed; the paired difference is the fair measure of WireGuard's effect."]
     md += ["", f"Per-packet size cost of WireGuard (protocol arithmetic): the whole inner IP packet is padded to a "
            f"multiple of 16 B, gets {WG_DATA_OVERHEAD} B (16 B header + 16 B tag), and goes inside a new IPv4 + UDP "
@@ -176,6 +176,13 @@ def main():
                f"2 DH to read the reply): about {4 * x:,.0f} to {5 * x:,.0f} ms with the library's X25519. "
                "If tunnel-up times are much longer than the on-wire handshake and spread over a few hundred ms, "
                "that is the library's periodic timer starting the handshake, not the crypto."]
+    fixed = summarize(values(wg, "T5", "tunnel_up_after_clock_fixed", "mean"))[0]
+    if fixed is not None and fixed < 1:
+        md += ["", "T5 with the clock fixed: in the capture the laptop does answer the ESP32's new initiation, but "
+               "WireGuard for Windows starts its own handshake towards the ESP32 at the same moment (it still has "
+               "packets queued from the 1970 attempt). The two crossing handshakes leave WireGuard-ESP32 without "
+               "working keys until the next attempt, which T3 makes about 10 s later and which succeeds. "
+               "So the 1970 clock is what fails; a 0 after the fix means \"not within the timeout\"."]
     md.append("")
 
     # ------------------------------------------------------------------ 3
@@ -247,14 +254,17 @@ def main():
                "is the TCP one, like the other two. Heap peak is the whole program's, and in this test it is set by "
                "the UDP throughput test's send buffers (the build without WireGuard reaches the same peak). "
                "**The WireGuard firmware is built on Arduino core 2.0.17, the others on 3.3.12**, so firmware size "
-               "and heap are only roughly comparable; the like-for-like WireGuard cost is in section 3.", ""]
+               "and heap are only roughly comparable; the like-for-like WireGuard cost is in section 3. "
+               "**The server side differs**: all three ran on a 2.4 GHz phone hotspot, but WireGuard's server was a "
+               "Windows PC and the runs were on a different day from tests 4 and 5 (Linux laptop). "
+               "Bytes, failures, heap and flash do not depend on the network; times and added delays are "
+               "comparable in size, not to the millisecond.", ""]
 
     # ------------------------------------------------------------------ 5
     heap_total = summarize(values(wg, "T7", "heap_total", "mean"))[0]
     heap_free = summarize(values(wg, "T7", "heap_free_before_wireguard", "mean"))[0]
     block = summarize(values(wg, "T7", "heap_largest_free_block", "mean"))[0]
-    tls_peak = summarize(values(tls, "T7", "heap_peak_used", "mean"))[0]
-    md += ["## 5. Why the existing VPNs do not fit a post-quantum constrained device", "",
+    md += ["## 5. Why WireGuard does not fit a post-quantum constrained device", "",
            "Measured ESP32 limits (this run) against what each option would need (published sizes).", "",
            "| Requirement | Needs | ESP32 / protocol limit | Fits? |", "|---|---:|---:|---|"]
 
@@ -271,10 +281,6 @@ def main():
         ("Same key against the ESP32's whole heap", MCELIECE460896_PK, heap_total, "B", "heap total"),
         ("Same key against the largest single free block", MCELIECE460896_PK, block, "B", "largest block"),
     ]
-    if tls_peak:
-        # Whole-program peak (Wi-Fi included) against the whole heap: same basis on both sides
-        feas.append(("TLS-based VPN control channel (e.g. OpenVPN): whole-program heap peak of mutual TLS 1.3 "
-                     "measured in test 5, before any VPN data channel", tls_peak, heap_total, "B", "heap total"))
     for label, need, limit, unit, what in feas:
         lim = "not measured" if limit is None else f"{limit:,.0f} {unit} ({what})"
         md.append(f"| {label} | {need:,.0f} {unit} | {lim} | {fits(need, limit)} |")
@@ -286,10 +292,7 @@ def main():
            "* **No device authentication beyond a static key**, and every peer must be configured by hand on the "
            "server (AllowedIPs); there is no signature or certificate to revoke.",
            "* **Library maintenance.** The common ESP32 WireGuard library does not build on the current Arduino "
-           "core (3.x); the test had to use core 2.0.17.",
-           "* **OpenVPN and IPsec/IKEv2** were not run on the ESP32: neither ships in ESP-IDF or the Arduino core. "
-           "The TLS row above is a lower bound for OpenVPN's control channel only: it shows memory is not what stops "
-           "a TLS-based VPN on this board (test 5 ran TLS on it); the missing implementation is.", ""]
+           "core (3.x); the test had to use core 2.0.17.", ""]
 
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "comparison.md").write_text("\n".join(md) + "\n", encoding="utf-8")

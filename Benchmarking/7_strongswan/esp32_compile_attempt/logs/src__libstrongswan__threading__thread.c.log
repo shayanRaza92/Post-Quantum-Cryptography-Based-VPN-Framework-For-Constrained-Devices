@@ -1,0 +1,10 @@
+<strongswan>/src/libstrongswan/threading/thread.c:17:9: warning: "_GNU_SOURCE" redefined
+   17 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from <strongswan>/src/libstrongswan/library.h:102,
+                 from <strongswan>/src/libstrongswan/threading/thread.c:34:
+<strongswan>/src/libstrongswan/utils/utils.h:47:11: fatal error: poll.h: No such file or directory
+   47 | # include <poll.h>
+      |           ^~~~~~~~
+compilation terminated.

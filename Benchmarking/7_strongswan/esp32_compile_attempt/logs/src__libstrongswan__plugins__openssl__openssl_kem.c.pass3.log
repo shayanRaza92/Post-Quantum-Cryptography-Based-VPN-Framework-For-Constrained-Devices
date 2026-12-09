@@ -1,0 +1,8 @@
+In file included from <strongswan>/src/libstrongswan/library.h:102,
+                 from <strongswan>/src/libstrongswan/crypto/key_exchange.h:32,
+                 from <strongswan>/src/libstrongswan/plugins/openssl/openssl_kem.h:25,
+                 from <strongswan>/src/libstrongswan/plugins/openssl/openssl_kem.c:19:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition

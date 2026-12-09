@@ -1,0 +1,221 @@
+In file included from <openvpn>/src/openvpn/socket.c:27:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+In file included from <openvpn>/src/openvpn/socket.h:37,
+                 from <openvpn>/src/openvpn/socket.c:29:
+<openvpn>/src/openvpn/socket_util.h:62:28: error: field 'in6' has incomplete type
+   62 |         struct in6_pktinfo in6;
+      |                            ^~~
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_defined_ipi':
+<openvpn>/src/openvpn/socket_util.h:286:31: error: 'const struct in_pktinfo' has no member named 'ipi_spec_dst'
+  286 |             return lsa->pi.in4.ipi_spec_dst.s_addr != 0;
+      |                               ^
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_match':
+<openvpn>/src/openvpn/socket_util.h:342:20: error: implicit declaration of function 'IN6_ARE_ADDR_EQUAL'; did you mean 'OPENVPN_IN6_ARE_ADDR_EQUAL'? [-Wimplicit-function-declaration]
+  342 |             return IN6_ARE_ADDR_EQUAL(&a1->addr.in6.sin6_addr, &a2->addr.in6.sin6_addr);
+      |                    ^~~~~~~~~~~~~~~~~~
+      |                    OPENVPN_IN6_ARE_ADDR_EQUAL
+In file included from <openvpn>/src/openvpn/plugin.h:31,
+                 from <openvpn>/src/openvpn/socket.c:33:
+<openvpn>/src/openvpn/ssl_verify_openssl.h: At top level:
+<openvpn>/src/openvpn/ssl_verify_openssl.h:37:9: error: unknown type name 'X509'
+   37 | typedef X509 openvpn_x509_cert_t;
+      |         ^~~~
+<openvpn>/src/openvpn/ssl_verify_openssl.h:71:39: error: unknown type name 'X509_STORE_CTX'
+   71 | int verify_callback(int preverify_ok, X509_STORE_CTX *ctx);
+      |                                       ^~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/crypto_backend.h:33,
+                 from <openvpn>/src/openvpn/options.h:43,
+                 from <openvpn>/src/openvpn/openvpn.h:27,
+                 from <openvpn>/src/openvpn/socket.c:39:
+<openvpn>/src/openvpn/crypto_openssl.h:41:9: error: unknown type name 'EVP_CIPHER_CTX'
+   41 | typedef EVP_CIPHER_CTX cipher_ctx_t;
+      |         ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:44:9: error: unknown type name 'EVP_MD_CTX'
+   44 | typedef EVP_MD_CTX md_ctx_t;
+      |         ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:48:9: error: unknown type name 'HMAC_CTX'
+   48 | typedef HMAC_CTX hmac_ctx_t;
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:67:15: error: unknown type name 'EVP_CIPHER'
+   67 | typedef const EVP_CIPHER evp_cipher_type;
+      |               ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:68:15: error: unknown type name 'EVP_MD'
+   68 | typedef const EVP_MD evp_md_type;
+      |               ^~~~~~
+<openvpn>/src/openvpn/options.h:251:18: error: 'SHA256_DIGEST_LENGTH' undeclared here (not in a function); did you mean 'MD4_DIGEST_LENGTH'?
+  251 |     uint8_t hash[SHA256_DIGEST_LENGTH];
+      |                  ^~~~~~~~~~~~~~~~~~~~
+      |                  MD4_DIGEST_LENGTH
+<openvpn>/src/openvpn/crypto_openssl.h:75:31: error: 'EVP_MAX_IV_LENGTH' undeclared here (not in a function); did you mean 'OPENVPN_MAX_IV_LENGTH'?
+   75 | #define OPENVPN_MAX_IV_LENGTH EVP_MAX_IV_LENGTH
+      |                               ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto.h:216:25: note: in expansion of macro 'OPENVPN_MAX_IV_LENGTH'
+  216 |     uint8_t implicit_iv[OPENVPN_MAX_IV_LENGTH];
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/ssl_backend.h:36,
+                 from <openvpn>/src/openvpn/ssl_common.h:38,
+                 from <openvpn>/src/openvpn/ssl.h:43,
+                 from <openvpn>/src/openvpn/openvpn.h:30:
+<openvpn>/src/openvpn/ssl_openssl.h:41:5: error: unknown type name 'SSL_CTX'
+   41 |     SSL_CTX *ctx;
+      |     ^~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.h:44:5: error: expected specifier-qualifier-list before 'STACK_OF'
+   44 |     STACK_OF(X509_CRL) *crls;
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/ssl_openssl.h:49:5: error: unknown type name 'SSL'
+   49 |     SSL *ssl;     /* SSL object -- new obj created for each new key */
+      |     ^~~
+<openvpn>/src/openvpn/ssl_openssl.h:50:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   50 |     BIO *ssl_bio; /* read/write plaintext from here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h:51:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   51 |     BIO *ct_in;   /* write ciphertext to here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h:52:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+   52 |     BIO *ct_out;  /* read ciphertext from here */
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/ssl_openssl.h: In function 'tls_clear_error':
+<openvpn>/src/openvpn/ssl_openssl.h:64:5: error: implicit declaration of function 'ERR_clear_error'; did you mean 'tls_clear_error'? [-Wimplicit-function-declaration]
+   64 |     ERR_clear_error();
+      |     ^~~~~~~~~~~~~~~
+      |     tls_clear_error
+<openvpn>/src/openvpn/socket.c: In function 'socket_set_mark':
+<openvpn>/src/openvpn/socket.c:513:44: error: 'SO_MARK' undeclared (first use in this function); did you mean 'FMARK'?
+  513 |     if (mark && setsockopt(sd, SOL_SOCKET, SO_MARK, (void *)&mark, sizeof(mark)) != 0)
+      |                                            ^~~~~~~
+      |                                            FMARK
+<openvpn>/src/openvpn/socket.c:513:44: note: each undeclared identifier is reported only once for each function it appears in
+<openvpn>/src/openvpn/socket.c: In function 'create_socket_udp':
+<openvpn>/src/openvpn/socket.c:604:46: error: 'IPV6_PKTINFO' undeclared (first use in this function); did you mean 'IP_PKTINFO'?
+  604 |             if (setsockopt(sd, IPPROTO_IPV6, IPV6_PKTINFO, (void *)&pad, sizeof(pad)) < 0)
+      |                                              ^~~~~~~~~~~~
+      |                                              IP_PKTINFO
+In file included from <openvpn>/src/openvpn/buffer.h:27,
+                 from <openvpn>/src/openvpn/socket.h:26:
+<openvpn>/src/openvpn/socket.c: In function 'resolve_bind_local':
+<openvpn>/src/openvpn/socket.c:1169:35: error: implicit declaration of function 'gai_strerror'; did you mean 'strerror'? [-Wimplicit-function-declaration]
+ 1169 |                 sock->local_port, gai_strerror(status));
+      |                                   ^~~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/socket.c: In function 'link_socket_read_udp_posix_recvmsg':
+<openvpn>/src/openvpn/socket.c:2312:31: error: invalid application of 'sizeof' to incomplete type 'struct in6_pktinfo'
+ 2312 |     max_int(CMSG_SPACE(sizeof(struct in6_pktinfo)), CMSG_SPACE(sizeof(struct in_pktinfo)))
+      |                               ^~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:164:26: note: in definition of macro 'ALIGN_H'
+  164 | #define ALIGN_H(size) (((size) + sizeof(long) - 1U) & ~(sizeof(long)-1U))
+      |                          ^~~~
+<openvpn>/src/openvpn/socket.c:2312:13: note: in expansion of macro 'CMSG_SPACE'
+ 2312 |     max_int(CMSG_SPACE(sizeof(struct in6_pktinfo)), CMSG_SPACE(sizeof(struct in_pktinfo)))
+      |             ^~~~~~~~~~
+<openvpn>/src/openvpn/socket.c:2323:25: note: in expansion of macro 'PKTINFO_BUF_SIZE'
+ 2323 |     uint8_t pktinfo_buf[PKTINFO_BUF_SIZE];
+      |                         ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/socket.c:2358:25: error: 'struct in_pktinfo' has no member named 'ipi_spec_dst'
+ 2358 |             from->pi.in4.ipi_spec_dst = pkti->ipi_spec_dst;
+      |                         ^
+<openvpn>/src/openvpn/socket.c:2358:45: error: 'struct in_pktinfo' has no member named 'ipi_spec_dst'
+ 2358 |             from->pi.in4.ipi_spec_dst = pkti->ipi_spec_dst;
+      |                                             ^~
+<openvpn>/src/openvpn/socket.c:2366:76: error: 'IPV6_PKTINFO' undeclared (first use in this function); did you mean 'IP_PKTINFO'?
+ 2366 |                  && cmsg->cmsg_level == IPPROTO_IPV6 && cmsg->cmsg_type == IPV6_PKTINFO
+      |                                                                            ^~~~~~~~~~~~
+      |                                                                            IP_PKTINFO
+<openvpn>/src/openvpn/socket.c:2367:55: error: invalid application of 'sizeof' to incomplete type 'struct in6_pktinfo'
+ 2367 |                  && cmsg->cmsg_len >= CMSG_LEN(sizeof(struct in6_pktinfo)))
+      |                                                       ^~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:188:28: note: in definition of macro 'CMSG_LEN'
+  188 |                            length)
+      |                            ^~~~~~
+<openvpn>/src/openvpn/socket.c:2371:64: error: invalid use of undefined type 'struct in6_pktinfo'
+ 2371 |                 (sock->sockflags & SF_PKTINFO_COPY_IIF) ? pkti6->ipi6_ifindex : 0;
+      |                                                                ^~
+<openvpn>/src/openvpn/socket.c:2372:43: error: invalid use of undefined type 'struct in6_pktinfo'
+ 2372 |             from->pi.in6.ipi6_addr = pkti6->ipi6_addr;
+      |                                           ^~
+<openvpn>/src/openvpn/socket.c: In function 'link_socket_write_udp_posix_sendmsg':
+<openvpn>/src/openvpn/socket.c:2312:31: error: invalid application of 'sizeof' to incomplete type 'struct in6_pktinfo'
+ 2312 |     max_int(CMSG_SPACE(sizeof(struct in6_pktinfo)), CMSG_SPACE(sizeof(struct in_pktinfo)))
+      |                               ^~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:164:26: note: in definition of macro 'ALIGN_H'
+  164 | #define ALIGN_H(size) (((size) + sizeof(long) - 1U) & ~(sizeof(long)-1U))
+      |                          ^~~~
+<openvpn>/src/openvpn/socket.c:2312:13: note: in expansion of macro 'CMSG_SPACE'
+ 2312 |     max_int(CMSG_SPACE(sizeof(struct in6_pktinfo)), CMSG_SPACE(sizeof(struct in_pktinfo)))
+      |             ^~~~~~~~~~
+<openvpn>/src/openvpn/socket.c:2450:25: note: in expansion of macro 'PKTINFO_BUF_SIZE'
+ 2450 |     uint8_t pktinfo_buf[PKTINFO_BUF_SIZE];
+      |                         ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/socket.c:2474:21: error: 'struct in_pktinfo' has no member named 'ipi_spec_dst'
+ 2474 |                 pkti->ipi_spec_dst = to->pi.in4.ipi_spec_dst;
+      |                     ^~
+<openvpn>/src/openvpn/socket.c:2474:48: error: 'struct in_pktinfo' has no member named 'ipi_spec_dst'
+ 2474 |                 pkti->ipi_spec_dst = to->pi.in4.ipi_spec_dst;
+      |                                                ^
+<openvpn>/src/openvpn/socket.c:2497:38: error: invalid application of 'sizeof' to incomplete type 'struct in6_pktinfo'
+ 2497 |             ASSERT(CMSG_SPACE(sizeof(struct in6_pktinfo)) <= sizeof(pktinfo_buf));
+      |                                      ^~~~~~
+<openvpn>/src/openvpn/error.h:222:15: note: in definition of macro 'ASSERT'
+  222 |         if (!(x))                                  \
+      |               ^
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:185:29: note: in expansion of macro 'ALIGN_H'
+  185 |                             ALIGN_H(length))
+      |                             ^~~~~~~
+<openvpn>/src/openvpn/socket.c:2497:20: note: in expansion of macro 'CMSG_SPACE'
+ 2497 |             ASSERT(CMSG_SPACE(sizeof(struct in6_pktinfo)) <= sizeof(pktinfo_buf));
+      |                    ^~~~~~~~~~
+<openvpn>/src/openvpn/socket.c:2499:53: error: invalid application of 'sizeof' to incomplete type 'struct in6_pktinfo'
+ 2499 |             mesg.msg_controllen = CMSG_SPACE(sizeof(struct in6_pktinfo));
+      |                                                     ^~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:164:26: note: in definition of macro 'ALIGN_H'
+  164 | #define ALIGN_H(size) (((size) + sizeof(long) - 1U) & ~(sizeof(long)-1U))
+      |                          ^~~~
+<openvpn>/src/openvpn/socket.c:2499:35: note: in expansion of macro 'CMSG_SPACE'
+ 2499 |             mesg.msg_controllen = CMSG_SPACE(sizeof(struct in6_pktinfo));
+      |                                   ^~~~~~~~~~
+<openvpn>/src/openvpn/socket.c:2502:46: error: invalid application of 'sizeof' to incomplete type 'struct in6_pktinfo'
+ 2502 |             cmsg->cmsg_len = CMSG_LEN(sizeof(struct in6_pktinfo));
+      |                                              ^~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:188:28: note: in definition of macro 'CMSG_LEN'
+  188 |                            length)
+      |                            ^~~~~~
+<openvpn>/src/openvpn/socket.c:2504:31: error: 'IPV6_PKTINFO' undeclared (first use in this function); did you mean 'IP_PKTINFO'?
+ 2504 |             cmsg->cmsg_type = IPV6_PKTINFO;
+      |                               ^~~~~~~~~~~~
+      |                               IP_PKTINFO
+<openvpn>/src/openvpn/socket.c:2507:18: error: invalid use of undefined type 'struct in6_pktinfo'
+ 2507 |             pkti6->ipi6_ifindex = to->pi.in6.ipi6_ifindex;
+      |                  ^~
+<openvpn>/src/openvpn/socket.c:2508:18: error: invalid use of undefined type 'struct in6_pktinfo'
+ 2508 |             pkti6->ipi6_addr = to->pi.in6.ipi6_addr;
+      |                  ^~

@@ -19,6 +19,7 @@ import argparse
 import csv
 import math
 import statistics
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -30,6 +31,21 @@ WG_C, VPN_C, TLS_C, BASE_C = "#00b894", "#257de0", "#f47230", "#9c9c9c"
 TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
 T95 = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776, 6: 2.571, 7: 2.447, 8: 2.365, 9: 2.306, 10: 2.262}
 WG_MTU, MLKEM512_PK, MLKEM512_CT, MLDSA44_SIG, MCELIECE460896_PK = 1420, 800, 768, 2420, 524160
+OUR_PQC_MESSAGES = (850, 3220, 2452, 40)   # PQC_VPN/README.md (ML-KEM-512 + ML-DSA-44), checked on the wire in tools/
+
+
+def grouped(ax, groups, series, fmt):
+    """series = [(label, colour, [(value, ci) per group])]; a missing value (None) leaves a gap."""
+    k = len(series)
+    w = 0.8 / k
+    for j, (label, colour, vals) in enumerate(series):
+        xs = [i - 0.4 + w / 2 + j * w for i in range(len(groups))]
+        keep = [(x, v) for x, v in zip(xs, vals) if v and v[0] is not None]
+        bars(ax, [x for x, _ in keep], [v[0] for _, v in keep], [v[1] for _, v in keep], colour, w, label, fmt)
+    ax.set_xticks(range(len(groups)), groups)
+    top = max(v[0] + v[1] for _, _, vals in series for v in vals if v and v[0] is not None)
+    ax.set_ylim(0, top * 1.25)
+    ax.legend(frameon=False, loc="upper left", labelcolor=TEXT, ncols=len(series))
 
 
 def load(path):
@@ -60,9 +76,13 @@ def style(ax, ylabel=None, xlabel=None, grid_axis="y"):
 
 def finish(fig, ax, title, subtitle, out):
     # Title and subtitle are anchored to the figure, not the axes, so long axis labels cannot push them off the edge
+    # The subtitle is wrapped to the figure width (about 14 characters per inch at 9 pt) so it never runs off the edge
+    w_in, h_in = fig.get_size_inches()
+    lines = textwrap.wrap(subtitle, width=int(w_in * 14))
+    line_h = 9 * 1.35 / 72 / h_in
     fig.text(0.015, 0.975, title, color=TEXT, fontsize=12, fontweight="bold", va="top", ha="left")
-    fig.text(0.015, 0.915, subtitle, color=TEXT_2, fontsize=9, va="top", ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.87))
+    fig.text(0.015, 0.915, "\n".join(lines), color=TEXT_2, fontsize=9, va="top", ha="left", linespacing=1.35)
+    fig.tight_layout(rect=(0, 0, 1, 0.87 - line_h * (len(lines) - 1)))
     fig.savefig(out, dpi=200)
     plt.close(fig)
     print("  ", out)
@@ -131,8 +151,25 @@ def main():
                f"Same ESP32 and Wi-Fi, measured alternately, 200 round trips per bar per run ({n})",
                a.out / "fig1_rtt_with_without_wireguard.png")
 
+    # 1b. Delay added by each tunnel. Each value is (tunnel - no tunnel) measured side by side in one run,
+    #     so it compares the tunnels even though test 4/5 ran on another network than these runs.
+    series = [("WireGuard", WG_C, [agg(wg, "T3", f"added_latency_tcp_median_{s}", "mean") for s in ("64B", "1023B")])]
+    if vpn:
+        series.append(("Our VPN", VPN_C, [agg(vpn, "B3", f"added_latency_median_{s}", "mean") for s in ("64B", "1023B")]))
+    if tls:
+        series.append(("Mutual TLS 1.3", TLS_C, [agg(tls, "T3", f"added_latency_median_{s}", "mean") for s in ("64B", "1023B")]))
+    if len(series) > 1 and series[0][2][0][0] is not None:
+        fig, ax = plt.subplots(figsize=(7.2, 4.4))
+        grouped(ax, ["TCP message, 64 B", "TCP message, 1023 B"], series, lambda v: f"{v:.2f}")
+        ax.axhline(0, color="#bbbbbb", linewidth=0.8)
+        style(ax, "Added round-trip time, median (ms)")
+        finish(fig, ax, "Delay each tunnel adds: WireGuard vs our VPN vs TLS (classical)",
+               "Tunnel minus no tunnel, measured side by side in each run, then averaged. Same ESP32; "
+               "WireGuard: these runs, ours: test 4, TLS: test 5",
+               a.out / "fig1b_added_delay_wireguard_vs_our_vpn.png")
+
     # 2. Throughput, one panel per test, one group per run. Runs are shown separately (not averaged)
-    #    because the hotspot's speed changed between runs; within a run both paths were measured side by side.
+    #    because the Wi-Fi's speed changed between runs; within a run both paths were measured side by side.
     panels = [(label, md, mw) for label, md, mw in
               (("TCP upload", "tcp_goodput_direct", "tcp_goodput_wireguard"),
                ("UDP delivered", "udp_delivered_direct", "udp_delivered_wireguard"))
@@ -150,8 +187,25 @@ def main():
             if ax is not axes[0]:
                 ax.get_legend().remove()
         finish(fig, axes[0], "Throughput with and without WireGuard, run by run",
-               "Each pair measured side by side in one run. The hotspot's speed changed between runs",
+               "Each pair measured side by side in one run. The Wi-Fi's speed changed between runs",
                a.out / "fig2_throughput_with_without_wireguard.png")
+
+    # 2b. Upload speed through the tunnel: WireGuard vs our VPN (TLS was not measured for throughput)
+    w = agg(wg, "T4", "tcp_goodput_wireguard")
+    d = agg(wg, "T4", "tcp_goodput_direct")
+    o = agg(vpn, "B4a", "max_goodput_application_data") if vpn else (None, 0)
+    if w[0] is not None and o[0] is not None:
+        items = [("No VPN\n(WireGuard runs)", d, BASE_C), ("WireGuard", w, WG_C), ("Our VPN", o, VPN_C)]
+        items = [i for i in items if i[1][0] is not None]
+        fig, ax = plt.subplots(figsize=(6.6, 4.3))
+        bars(ax, [i[0] for i in items], [i[1][0] for i in items], [i[1][1] for i in items], [i[2] for i in items],
+             0.5, None, lambda v: f"{v:,.0f}")
+        style(ax, "kbit/s of application data (mean of runs)")
+        ax.set_ylim(0, max(i[1][0] + i[1][1] for i in items) * 1.22)
+        finish(fig, ax, "Upload speed through the tunnel on the ESP32",
+               "WireGuard: 256 KB over TCP, median of 5 per run. Our VPN: 1023 B messages as fast as the gateway "
+               "acks them (test 4). Different methods: rough",
+               a.out / "fig2b_tunnel_throughput_wireguard_vs_our_vpn.png")
 
     # 3. Handshake bytes: WireGuard vs our VPN vs TLS
     items = []
@@ -160,42 +214,53 @@ def main():
     note = "WireGuard: from the capture" if wgb[0] is not None else "WireGuard: protocol size (148 + 92 B), no capture given"
     v = agg(vpn, "B2", "handshake_bytes_on_wire", "mean")[0]
     if v is not None:
-        items.append(("Our VPN", v, VPN_C))
+        items.append(("Our VPN\nclassical", v, VPN_C))
     t = agg(tls, "T2", "handshake_bytes_on_wire", "mean")[0]
     if t is not None:
-        items.append(("Mutual TLS 1.3", t, TLS_C))
+        items.append(("Mutual TLS 1.3\nclassical", t, TLS_C))
+    if v is not None:
+        items.append(("Our VPN\npost-quantum", sum(OUR_PQC_MESSAGES), VPN_C))
     if len(items) > 1:
         fig, ax = plt.subplots(figsize=(6.4, 4.3))
         bars(ax, [i[0] for i in items], [i[1] for i in items], [0] * len(items), [i[2] for i in items], 0.5, None,
              lambda v: f"{v:,.0f} B")
         style(ax, "Bytes per handshake (protocol payload)")
         ax.set_ylim(0, max(i[1] for i in items) * 1.18)
-        finish(fig, ax, "Handshake size: WireGuard vs our VPN vs TLS (classical)",
-               note + ". VPN and TLS also need a TCP connection first", a.out / "fig3_handshake_bytes.png")
+        finish(fig, ax, "Handshake size: WireGuard vs our VPN vs TLS",
+               note + ". Ours and TLS also need a TCP connection. WireGuard has no post-quantum mode",
+               a.out / "fig3_handshake_bytes.png")
 
     # 4. What it takes to get a tunnel up on the ESP32 (one measure per bar)
     items = []
-    for label, runs, pid, metric, col in (("Get the time (NTP)", wg, "T0", "ntp_clock_sync_time", "mean"),
-                                          ("Tunnel up (wg.begin to\nfirst packet back)", wg, "T2", "tunnel_up_time", "median"),
-                                          ("Handshake on the wire\n(laptop capture)", pc, "P1", "handshake_on_wire_time", "median"),
-                                          ("One X25519 on the ESP32", wg, "T1", "x25519_shared_secret", "median")):
+    for label, runs, pid, metric, col, colour in (
+            ("WireGuard: get the time (NTP)", wg, "T0", "ntp_clock_sync_time", "mean", WG_C),
+            ("WireGuard: tunnel up\n(wg.begin to first packet back)", wg, "T2", "tunnel_up_time", "median", WG_C),
+            ("WireGuard: handshake on the wire\n(laptop capture)", pc, "P1", "handshake_on_wire_time", "median", WG_C),
+            ("Our VPN: get the time", None, None, None, None, VPN_C),
+            ("Our VPN: TCP connect + handshake", vpn, "B2", "connect_plus_handshake_total", "median", VPN_C),
+            ("Our VPN: handshake\n(message 1 to message 4)", vpn, "B2", "handshake_msg1_to_msg4", "median", VPN_C)):
+        if runs is None:
+            if vpn:
+                items.append((label, 0.0, 0, colour, "not needed (no timestamps)"))
+            continue
         m, ci = agg(runs, pid, metric, col)
         if m is not None:
-            items.append((label, m, ci))
+            items.append((label, m, ci, colour, None))
     if items:
-        fig, ax = plt.subplots(figsize=(7.2, 4.0))
+        fig, ax = plt.subplots(figsize=(7.8, 4.8))
         y = list(range(len(items)))[::-1]
-        b = ax.barh(y, [i[1] for i in items], 0.55, color=WG_C, edgecolor="white", linewidth=2)
-        for rect, (_, m, ci) in zip(b, items):
+        for yy, (_, m, ci, colour, text) in zip(y, items):
+            ax.barh(yy, m, 0.55, color=colour, edgecolor="white", linewidth=2)
             if ci:
-                ax.plot([m - ci, m + ci], [rect.get_y() + rect.get_height() / 2] * 2, color=TEXT, linewidth=1)
-            ax.annotate(f"{m:,.1f} ms", (m + ci, rect.get_y() + rect.get_height() / 2), xytext=(4, 0),
+                ax.plot([m - ci, m + ci], [yy, yy], color=TEXT, linewidth=1)
+            ax.annotate(text or f"{m:,.1f} ms", (m + ci, yy), xytext=(4, 0),
                         textcoords="offset points", va="center", color=TEXT, fontsize=9)
         ax.set_yticks(y, [i[0] for i in items])
-        ax.set_xlim(0, max(i[1] + i[2] for i in items) * 1.25)
-        style(ax, xlabel="Time (ms)", grid_axis="x")
-        finish(fig, ax, "What it takes to bring a WireGuard tunnel up",
-               f"Medians ({n}); the clock must be set before the first handshake", a.out / "fig4_tunnel_setup.png")
+        ax.set_xlim(0, max(i[1] + i[2] for i in items) * 1.3)
+        style(ax, xlabel="Time on the ESP32 (ms)", grid_axis="x")
+        finish(fig, ax, "Bringing a tunnel up on the ESP32: WireGuard vs our VPN (classical)",
+               f"Medians. WireGuard ({n}) must get the clock first; our VPN (test 4) uses nonces, not timestamps",
+               a.out / "fig4_tunnel_setup.png")
 
     # 5. Heap after every reconnect (does wg.end() give the memory back?)
     rows = heap_lines(a.wg[0].with_suffix(".log"))
@@ -241,17 +306,21 @@ def main():
                a.out / "fig6_memory_feasibility.png")
 
     # 7. Post-quantum handshake pieces vs one WireGuard packet
-    items = [("WireGuard\nmessage 1", 148), ("ML-KEM-512\npublic key + ciphertext", MLKEM512_PK + MLKEM512_CT),
-             ("ML-DSA-44\nsignature", MLDSA44_SIG)]
-    fig, ax = plt.subplots(figsize=(6.6, 4.3))
-    bars(ax, [i[0] for i in items], [i[1] for i in items], [0] * 3, BASE_C, 0.5, None, lambda v: f"{v:,.0f} B")
+    items = [("WireGuard\nmessage 1", 148, WG_C), ("ML-KEM-512\npk + ciphertext", MLKEM512_PK + MLKEM512_CT, BASE_C),
+             ("ML-DSA-44\nsignature", MLDSA44_SIG, BASE_C), ("Our VPN PQ\nmessage 1", OUR_PQC_MESSAGES[0], VPN_C),
+             ("Our VPN PQ\nmessage 2", OUR_PQC_MESSAGES[1], VPN_C), ("Our VPN PQ\nmessage 3", OUR_PQC_MESSAGES[2], VPN_C)]
+    fig, ax = plt.subplots(figsize=(8.6, 4.4))
+    bars(ax, [i[0] for i in items], [i[1] for i in items], [0] * len(items), [i[2] for i in items], 0.55, None,
+         lambda v: f"{v:,.0f} B")
+    ax.tick_params(axis="x", labelsize=8)
     ax.axhline(WG_MTU, color=TEXT, linewidth=1.5, linestyle="--", zorder=3)
     ax.text(0.02, WG_MTU + 40, f"Packet limit\n{WG_MTU:,} B (MTU)", transform=ax.get_yaxis_transform(),
             color=TEXT, fontsize=9, va="bottom", zorder=4)
     style(ax, "Bytes")
-    ax.set_ylim(0, MLDSA44_SIG * 1.2)
-    finish(fig, ax, "Post-quantum keys and signatures do not fit one WireGuard packet",
-           "Published sizes (FIPS 203, FIPS 204). WireGuard sends each handshake message in one UDP packet",
+    ax.set_ylim(0, max(i[1] for i in items) * 1.2)
+    finish(fig, ax, "Post-quantum pieces do not fit one WireGuard packet; our VPN uses TCP",
+           "FIPS 203/204 sizes. WireGuard needs each message in one UDP packet; our VPN's messages go over TCP, "
+           "which splits them",
            a.out / "fig7_pq_sizes_vs_wireguard_packet.png")
 
 

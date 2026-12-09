@@ -1,0 +1,32 @@
+In file included from <openvpn>/src/openvpn/packet_id.c:36:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/syshead.h:150:10: fatal error: err.h: No such file or directory
+  150 | #include <err.h>
+      |          ^~~~~~~
+compilation terminated.

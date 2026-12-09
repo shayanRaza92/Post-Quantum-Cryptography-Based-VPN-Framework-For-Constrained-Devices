@@ -1,0 +1,14 @@
+<strongswan>/src/libstrongswan/threading/thread.c:17:9: warning: "_GNU_SOURCE" redefined
+   17 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from <strongswan>/src/libstrongswan/plugins/plugin_loader.h:29,
+                 from <strongswan>/src/libstrongswan/library.h:122,
+                 from <strongswan>/src/libstrongswan/threading/thread.c:34:
+<strongswan>/src/libstrongswan/threading/thread.c: In function 'thread_main':
+<strongswan>/src/libstrongswan/threading/thread.c:327:28: error: implicit declaration of function 'gettid'; did you mean 'getuid'? [-Wimplicit-function-declaration]
+  327 |                  this->id, gettid());
+      |                            ^~~~~~
+<strongswan>/src/libstrongswan/utils/debug.h:120:53: note: in definition of macro 'DBG2'
+  120 | # define DBG2(group, fmt, ...) dbg(group, 2, fmt, ##__VA_ARGS__)
+      |                                                     ^~~~~~~~~~~

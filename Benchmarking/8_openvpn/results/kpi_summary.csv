@@ -1,0 +1,126 @@
+group,kpi,mode,mean,ci95,runs,unit
+handshake,"Handshake on the wire (pcap), median",classical,11.4160,0.8058,3,ms
+handshake,"first client packet -> first server TLS packet, median",classical,2.1765,0.0333,3,ms
+handshake,"openvpn start -> 'Initialization Sequence Completed', median",classical,29.0667,5.0227,3,ms
+handshake,"openvpn start -> tunnel up, p95",classical,41.1807,6.2647,3,ms
+handshake,Failed connections (of 100),classical,0.0000,0.0000,3,count
+bytes,Handshake packets (control + ACK),classical,14.0637,0.0885,3,count
+bytes,control packets from client,classical,4.0503,0.0755,3,count
+bytes,control packets from server,classical,6.0000,0.0000,3,count
+bytes,ACK-only packets,classical,4.0134,0.0146,3,count
+bytes,Handshake bytes on the link (IP packets),classical,4196.5059,7.8269,3,B
+bytes,sent by the client,classical,2023.6751,7.0249,3,B
+bytes,sent by the server,classical,2172.8308,0.9072,3,B
+bytes,Largest single handshake packet,classical,1250.0000,0.0000,3,B
+bytes,IP fragments in the whole capture,classical,0.0000,0.0000,3,count
+bytes,Data packet on the link for an 84 B ping,classical,140.0000,0.0000,3,B
+rtt,"Ping round trip, no tunnel, median",classical,0.1313,0.0324,3,ms
+rtt,"Ping round trip, through the tunnel, median",classical,0.7800,0.0489,3,ms
+memory,"openvpn client, resident memory (RSS), tunnel up, median",classical,7077888.0000,325627.1776,3,bytes
+memory,"openvpn client, private memory (RssAnon), tunnel up, median",classical,1572864.0000,0.0000,3,bytes
+rtt,"Added delay through the tunnel (paired), median",classical,0.6487,0.0374,3,ms
+bytes,Data-channel overhead per packet,classical,56.0000,0.0000,3,B
+memory,"openvpn server, resident memory (RSS), idle, server started",classical,6553600.0000,0.0000,3,bytes
+memory,"openvpn server, private memory (RssAnon), idle, server started",classical,1572864.0000,0.0000,3,bytes
+memory,"openvpn server, resident memory (RSS), after 100 connections",classical,7626752.0000,363065.4048,3,bytes
+memory,"openvpn server, private memory (RssAnon), after 100 connections",classical,2209109.3333,296033.8612,3,bytes
+handshake,"Handshake on the wire (pcap), median",hybrid_mlkem768,12.5686,2.1993,3,ms
+handshake,"first client packet -> first server TLS packet, median",hybrid_mlkem768,2.7611,0.2609,3,ms
+handshake,"openvpn start -> 'Initialization Sequence Completed', median",hybrid_mlkem768,30.9300,4.5783,3,ms
+handshake,"openvpn start -> tunnel up, p95",hybrid_mlkem768,41.5097,6.3769,3,ms
+handshake,Failed connections (of 100),hybrid_mlkem768,0.0000,0.0000,3,count
+bytes,Handshake packets (control + ACK),hybrid_mlkem768,16.0167,0.0517,3,count
+bytes,control packets from client,hybrid_mlkem768,5.0167,0.0517,3,count
+bytes,control packets from server,hybrid_mlkem768,6.0000,0.0000,3,count
+bytes,ACK-only packets,hybrid_mlkem768,5.0000,0.0000,3,count
+bytes,Handshake bytes on the link (IP packets),hybrid_mlkem768,6580.5500,4.8096,3,B
+bytes,sent by the client,hybrid_mlkem768,3250.5500,4.8096,3,B
+bytes,sent by the server,hybrid_mlkem768,3330.0000,0.0000,3,B
+bytes,Largest single handshake packet,hybrid_mlkem768,1250.0000,0.0000,3,B
+bytes,IP fragments in the whole capture,hybrid_mlkem768,0.0000,0.0000,3,count
+bytes,Data packet on the link for an 84 B ping,hybrid_mlkem768,140.0000,0.0000,3,B
+rtt,"Ping round trip, no tunnel, median",hybrid_mlkem768,0.1333,0.0315,3,ms
+rtt,"Ping round trip, through the tunnel, median",hybrid_mlkem768,0.7800,0.0526,3,ms
+memory,"openvpn client, resident memory (RSS), tunnel up, median",hybrid_mlkem768,7121578.6667,188000.9387,3,bytes
+memory,"openvpn client, private memory (RssAnon), tunnel up, median",hybrid_mlkem768,1572864.0000,0.0000,3,bytes
+rtt,"Added delay through the tunnel (paired), median",hybrid_mlkem768,0.6467,0.0837,3,ms
+bytes,Data-channel overhead per packet,hybrid_mlkem768,56.0000,0.0000,3,B
+memory,"openvpn server, resident memory (RSS), idle, server started",hybrid_mlkem768,6597290.6667,188000.9387,3,bytes
+memory,"openvpn server, private memory (RssAnon), idle, server started",hybrid_mlkem768,1572864.0000,0.0000,3,bytes
+memory,"openvpn server, resident memory (RSS), after 100 connections",hybrid_mlkem768,7584426.6667,310377.3048,3,bytes
+memory,"openvpn server, private memory (RssAnon), after 100 connections",hybrid_mlkem768,2035712.0000,176544.3871,3,bytes
+handshake,"Handshake on the wire (pcap), median",pq_mlkem768,12.6564,1.6949,3,ms
+handshake,"first client packet -> first server TLS packet, median",pq_mlkem768,2.6916,0.7523,3,ms
+handshake,"openvpn start -> 'Initialization Sequence Completed', median",pq_mlkem768,31.6853,3.7396,3,ms
+handshake,"openvpn start -> tunnel up, p95",pq_mlkem768,41.3753,4.0900,3,ms
+handshake,Failed connections (of 100),pq_mlkem768,0.0000,0.0000,3,count
+bytes,Handshake packets (control + ACK),pq_mlkem768,16.0067,0.0144,3,count
+bytes,control packets from client,pq_mlkem768,5.0235,0.0385,3,count
+bytes,control packets from server,pq_mlkem768,6.0000,0.0000,3,count
+bytes,ACK-only packets,pq_mlkem768,4.9832,0.0383,3,count
+bytes,Handshake bytes on the link (IP packets),pq_mlkem768,6516.2504,1.8952,3,B
+bytes,sent by the client,pq_mlkem768,3218.2504,1.8952,3,B
+bytes,sent by the server,pq_mlkem768,3298.0000,0.0000,3,B
+bytes,Largest single handshake packet,pq_mlkem768,1250.0000,0.0000,3,B
+bytes,IP fragments in the whole capture,pq_mlkem768,0.0000,0.0000,3,count
+bytes,Data packet on the link for an 84 B ping,pq_mlkem768,140.0000,0.0000,3,B
+rtt,"Ping round trip, no tunnel, median",pq_mlkem768,0.1303,0.0201,3,ms
+rtt,"Ping round trip, through the tunnel, median",pq_mlkem768,0.7943,0.1391,3,ms
+memory,"openvpn client, resident memory (RSS), tunnel up, median",pq_mlkem768,7121578.6667,188000.9387,3,bytes
+memory,"openvpn client, private memory (RssAnon), tunnel up, median",pq_mlkem768,1572864.0000,0.0000,3,bytes
+rtt,"Added delay through the tunnel (paired), median",pq_mlkem768,0.6640,0.1554,3,ms
+bytes,Data-channel overhead per packet,pq_mlkem768,56.0000,0.0000,3,B
+memory,"openvpn server, resident memory (RSS), idle, server started",pq_mlkem768,6684672.0000,325627.1776,3,bytes
+memory,"openvpn server, private memory (RssAnon), idle, server started",pq_mlkem768,1572864.0000,0.0000,3,bytes
+memory,"openvpn server, resident memory (RSS), after 100 connections",pq_mlkem768,7639040.0000,203262.4306,3,bytes
+memory,"openvpn server, private memory (RssAnon), after 100 connections",pq_mlkem768,2090325.3333,346028.7543,3,bytes
+handshake,"Handshake on the wire (pcap), median",pq_mlkem512,12.2567,1.2976,3,ms
+handshake,"first client packet -> first server TLS packet, median",pq_mlkem512,2.4444,0.4094,3,ms
+handshake,"openvpn start -> 'Initialization Sequence Completed', median",pq_mlkem512,31.7463,2.1318,3,ms
+handshake,"openvpn start -> tunnel up, p95",pq_mlkem512,43.0777,2.9022,3,ms
+handshake,Failed connections (of 100),pq_mlkem512,0.0000,0.0000,3,count
+bytes,Handshake packets (control + ACK),pq_mlkem512,14.0402,0.0660,3,count
+bytes,control packets from client,pq_mlkem512,4.0402,0.0663,3,count
+bytes,control packets from server,pq_mlkem512,6.0000,0.0000,3,count
+bytes,ACK-only packets,pq_mlkem512,4.0000,0.0250,3,count
+bytes,Handshake bytes on the link (IP packets),pq_mlkem512,5690.8306,6.2465,3,B
+bytes,sent by the client,pq_mlkem512,2782.4018,5.3231,3,B
+bytes,sent by the server,pq_mlkem512,2908.4288,0.9234,3,B
+bytes,Largest single handshake packet,pq_mlkem512,1250.0000,0.0000,3,B
+bytes,IP fragments in the whole capture,pq_mlkem512,0.0000,0.0000,3,count
+bytes,Data packet on the link for an 84 B ping,pq_mlkem512,140.0000,0.0000,3,B
+rtt,"Ping round trip, no tunnel, median",pq_mlkem512,0.1220,0.0489,3,ms
+rtt,"Ping round trip, through the tunnel, median",pq_mlkem512,0.7660,0.0149,3,ms
+memory,"openvpn client, resident memory (RSS), tunnel up, median",pq_mlkem512,6990506.6667,188000.9387,3,bytes
+memory,"openvpn client, private memory (RssAnon), tunnel up, median",pq_mlkem512,1572864.0000,0.0000,3,bytes
+rtt,"Added delay through the tunnel (paired), median",pq_mlkem512,0.6440,0.0563,3,ms
+bytes,Data-channel overhead per packet,pq_mlkem512,56.0000,0.0000,3,B
+memory,"openvpn server, resident memory (RSS), idle, server started",pq_mlkem512,6553600.0000,0.0000,3,bytes
+memory,"openvpn server, private memory (RssAnon), idle, server started",pq_mlkem512,1572864.0000,0.0000,3,bytes
+memory,"openvpn server, resident memory (RSS), after 100 connections",pq_mlkem512,7542101.3333,182693.5759,3,bytes
+memory,"openvpn server, private memory (RssAnon), after 100 connections",pq_mlkem512,2124458.6667,153089.3315,3,bytes
+handshake,"Handshake on the wire (pcap), median",full_pq,16.4786,1.9128,3,ms
+handshake,"first client packet -> first server TLS packet, median",full_pq,3.5998,1.1938,3,ms
+handshake,"openvpn start -> 'Initialization Sequence Completed', median",full_pq,34.7600,8.6179,3,ms
+handshake,"openvpn start -> tunnel up, p95",full_pq,48.7937,6.6320,3,ms
+handshake,Failed connections (of 100),full_pq,0.0000,0.0000,3,count
+bytes,Handshake packets (control + ACK),full_pq,46.0101,0.0253,3,count
+bytes,control packets from client,full_pq,12.0067,0.0145,3,count
+bytes,control packets from server,full_pq,14.0000,0.0000,3,count
+bytes,ACK-only packets,full_pq,20.0034,0.0146,3,count
+bytes,Handshake bytes on the link (IP packets),full_pq,27055.8916,2.1690,3,B
+bytes,sent by the client,full_pq,13483.6263,1.3478,3,B
+bytes,sent by the server,full_pq,13572.2653,1.1416,3,B
+bytes,Largest single handshake packet,full_pq,1250.0000,0.0000,3,B
+bytes,IP fragments in the whole capture,full_pq,0.0000,0.0000,3,count
+bytes,Data packet on the link for an 84 B ping,full_pq,140.0000,0.0000,3,B
+rtt,"Ping round trip, no tunnel, median",full_pq,0.1167,0.0150,3,ms
+rtt,"Ping round trip, through the tunnel, median",full_pq,0.7647,0.0809,3,ms
+memory,"openvpn client, resident memory (RSS), tunnel up, median",full_pq,7165269.3333,188000.9387,3,bytes
+memory,"openvpn client, private memory (RssAnon), tunnel up, median",full_pq,1703936.0000,0.0000,3,bytes
+rtt,"Added delay through the tunnel (paired), median",full_pq,0.6480,0.0750,3,ms
+bytes,Data-channel overhead per packet,full_pq,56.0000,0.0000,3,B
+memory,"openvpn server, resident memory (RSS), idle, server started",full_pq,6509909.3333,376001.8773,3,bytes
+memory,"openvpn server, private memory (RssAnon), idle, server started",full_pq,1529173.3333,188000.9387,3,bytes
+memory,"openvpn server, resident memory (RSS), after 100 connections",full_pq,7884800.0000,190644.4756,3,bytes
+memory,"openvpn server, private memory (RssAnon), after 100 connections",full_pq,2467157.3333,148279.0365,3,bytes

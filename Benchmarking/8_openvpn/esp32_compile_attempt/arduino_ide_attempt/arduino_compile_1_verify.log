@@ -1,0 +1,9 @@
+
+Used platform Version Path
+esp32:esp32   3.3.12  <home>\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12
+In file included from <sketch>\src\openvpn\argv.c:33:
+<sketch>\src\openvpn\syshead.h:26:10: fatal error: compat.h: No such file or directory
+   26 | #include "compat.h"
+      |          ^~~~~~~~~~
+compilation terminated.
+Error during build: exit status 1

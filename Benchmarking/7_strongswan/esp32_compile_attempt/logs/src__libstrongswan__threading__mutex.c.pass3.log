@@ -1,0 +1,4 @@
+<strongswan>/src/libstrongswan/threading/mutex.c:18:9: warning: "_GNU_SOURCE" redefined
+   18 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition

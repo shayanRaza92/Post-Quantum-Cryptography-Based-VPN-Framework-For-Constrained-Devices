@@ -1,0 +1,130 @@
+In file included from <openvpn>/src/openvpn/ssl_mbedtls.c:34:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+In file included from <openvpn>/src/openvpn/ssl_backend.h:41,
+                 from <openvpn>/src/openvpn/ssl_mbedtls.c:39:
+<openvpn>/src/openvpn/ssl_mbedtls.h:120:5: error: unknown type name 'mbedtls_dhm_context'; did you mean 'mbedtls_ccm_context'?
+  120 |     mbedtls_dhm_context *dhm_ctx;          /**< Diffie-Helmann-Merkle context */
+      |     ^~~~~~~~~~~~~~~~~~~
+      |     mbedtls_ccm_context
+In file included from <openvpn>/src/openvpn/manage.h:50,
+                 from <openvpn>/src/openvpn/ssl_mbedtls.c:43:
+<openvpn>/src/openvpn/socket_util.h:62:28: error: field 'in6' has incomplete type
+   62 |         struct in6_pktinfo in6;
+      |                            ^~~
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_defined_ipi':
+<openvpn>/src/openvpn/socket_util.h:286:31: error: 'const struct in_pktinfo' has no member named 'ipi_spec_dst'
+  286 |             return lsa->pi.in4.ipi_spec_dst.s_addr != 0;
+      |                               ^
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_match':
+<openvpn>/src/openvpn/socket_util.h:342:20: error: implicit declaration of function 'IN6_ARE_ADDR_EQUAL' [-Wimplicit-function-declaration]
+  342 |             return IN6_ARE_ADDR_EQUAL(&a1->addr.in6.sin6_addr, &a2->addr.in6.sin6_addr);
+      |                    ^~~~~~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/ssl_backend.h:33:
+<openvpn>/src/openvpn/ssl_mbedtls.c: In function 'tls_ctx_server_new':
+<openvpn>/src/openvpn/ssl_mbedtls.c:97:35: error: 'mbedtls_dhm_context' undeclared (first use in this function); did you mean 'mbedtls_pem_context'?
+   97 |     ALLOC_OBJ_CLEAR(ctx->dhm_ctx, mbedtls_dhm_context);
+      |                                   ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/buffer.h:1102:39: note: in definition of macro 'ALLOC_OBJ'
+ 1102 |         check_malloc_return((dptr) = (type *)malloc(sizeof(type))); \
+      |                                       ^~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c:97:5: note: in expansion of macro 'ALLOC_OBJ_CLEAR'
+   97 |     ALLOC_OBJ_CLEAR(ctx->dhm_ctx, mbedtls_dhm_context);
+      |     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c:97:35: note: each undeclared identifier is reported only once for each function it appears in
+   97 |     ALLOC_OBJ_CLEAR(ctx->dhm_ctx, mbedtls_dhm_context);
+      |                                   ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/buffer.h:1102:39: note: in definition of macro 'ALLOC_OBJ'
+ 1102 |         check_malloc_return((dptr) = (type *)malloc(sizeof(type))); \
+      |                                       ^~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c:97:5: note: in expansion of macro 'ALLOC_OBJ_CLEAR'
+   97 |     ALLOC_OBJ_CLEAR(ctx->dhm_ctx, mbedtls_dhm_context);
+      |     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/buffer.h:1102:45: error: expected expression before ')' token
+ 1102 |         check_malloc_return((dptr) = (type *)malloc(sizeof(type))); \
+      |                                             ^
+<openvpn>/src/openvpn/buffer.h:1107:9: note: in expansion of macro 'ALLOC_OBJ'
+ 1107 |         ALLOC_OBJ(dptr, type);           \
+      |         ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c:97:5: note: in expansion of macro 'ALLOC_OBJ_CLEAR'
+   97 |     ALLOC_OBJ_CLEAR(ctx->dhm_ctx, mbedtls_dhm_context);
+      |     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c: In function 'tls_ctx_client_new':
+<openvpn>/src/openvpn/ssl_mbedtls.c:113:35: error: 'mbedtls_dhm_context' undeclared (first use in this function); did you mean 'mbedtls_pem_context'?
+  113 |     ALLOC_OBJ_CLEAR(ctx->dhm_ctx, mbedtls_dhm_context);
+      |                                   ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/buffer.h:1102:39: note: in definition of macro 'ALLOC_OBJ'
+ 1102 |         check_malloc_return((dptr) = (type *)malloc(sizeof(type))); \
+      |                                       ^~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c:113:5: note: in expansion of macro 'ALLOC_OBJ_CLEAR'
+  113 |     ALLOC_OBJ_CLEAR(ctx->dhm_ctx, mbedtls_dhm_context);
+      |     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/buffer.h:1102:45: error: expected expression before ')' token
+ 1102 |         check_malloc_return((dptr) = (type *)malloc(sizeof(type))); \
+      |                                             ^
+<openvpn>/src/openvpn/buffer.h:1107:9: note: in expansion of macro 'ALLOC_OBJ'
+ 1107 |         ALLOC_OBJ(dptr, type);           \
+      |         ^~~~~~~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c:113:5: note: in expansion of macro 'ALLOC_OBJ_CLEAR'
+  113 |     ALLOC_OBJ_CLEAR(ctx->dhm_ctx, mbedtls_dhm_context);
+      |     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c: In function 'tls_ctx_free':
+<openvpn>/src/openvpn/ssl_mbedtls.c:136:9: error: implicit declaration of function 'mbedtls_dhm_free'; did you mean 'mbedtls_pem_free'? [-Wimplicit-function-declaration]
+  136 |         mbedtls_dhm_free(ctx->dhm_ctx);
+      |         ^~~~~~~~~~~~~~~~
+      |         mbedtls_pem_free
+In file included from <openvpn>/src/openvpn/mbedtls_compat.h:42,
+                 from <openvpn>/src/openvpn/ssl_mbedtls.c:44:
+<openvpn>/src/openvpn/ssl_mbedtls.c: In function 'tls_ctx_load_dh_params':
+<openvpn>/src/openvpn/ssl_mbedtls.c:494:22: error: implicit declaration of function 'mbedtls_dhm_parse_dhm'; did you mean 'mbedtls_pk_parse_key'? [-Wimplicit-function-declaration]
+  494 |         if (!mbed_ok(mbedtls_dhm_parse_dhm(ctx->dhm_ctx, (const unsigned char *)dh_file,
+      |                      ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_mbedtls_legacy.h:146:65: note: in definition of macro 'mbed_ok'
+  146 | #define mbed_ok(errval) mbed_log_func_line_lite(D_CRYPT_ERRORS, errval, __func__, __LINE__)
+      |                                                                 ^~~~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c:502:22: error: implicit declaration of function 'mbedtls_dhm_parse_dhmfile'; did you mean 'mbedtls_pk_parse_keyfile'? [-Wimplicit-function-declaration]
+  502 |         if (!mbed_ok(mbedtls_dhm_parse_dhmfile(ctx->dhm_ctx, dh_file)))
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_mbedtls_legacy.h:146:65: note: in definition of macro 'mbed_ok'
+  146 | #define mbed_ok(errval) mbed_log_func_line_lite(D_CRYPT_ERRORS, errval, __func__, __LINE__)
+      |                                                                 ^~~~~~
+In file included from <openvpn>/src/openvpn/errlevel.h:26,
+                 from <openvpn>/src/openvpn/ssl_mbedtls.c:38:
+<openvpn>/src/openvpn/ssl_mbedtls.c:509:23: error: implicit declaration of function 'mbedtls_dhm_get_bitlen'; did you mean 'mbedtls_pk_get_bitlen'? [-Wimplicit-function-declaration]
+  509 |         (counter_type)mbedtls_dhm_get_bitlen(ctx->dhm_ctx));
+      |                       ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/ssl_mbedtls.c: In function 'key_state_ssl_init':
+<openvpn>/src/openvpn/ssl_mbedtls.c:1201:17: error: implicit declaration of function 'mbedtls_ssl_conf_dh_param_ctx'; did you mean 'mbedtls_ssl_conf_max_frag_len'? [-Wimplicit-function-declaration]
+ 1201 |         mbed_ok(mbedtls_ssl_conf_dh_param_ctx(ks_ssl->ssl_config, ssl_ctx->dhm_ctx));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_mbedtls_legacy.h:146:65: note: in definition of macro 'mbed_ok'
+  146 | #define mbed_ok(errval) mbed_log_func_line_lite(D_CRYPT_ERRORS, errval, __func__, __LINE__)
+      |                                                                 ^~~~~~

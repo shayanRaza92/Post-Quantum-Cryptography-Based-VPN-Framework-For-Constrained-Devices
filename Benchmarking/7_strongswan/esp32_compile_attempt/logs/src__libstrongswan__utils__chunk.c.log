@@ -1,0 +1,4 @@
+<strongswan>/src/libstrongswan/utils/chunk.c:24:11: fatal error: sys/mman.h: No such file or directory
+   24 | # include <sys/mman.h>
+      |           ^~~~~~~~~~~~
+compilation terminated.

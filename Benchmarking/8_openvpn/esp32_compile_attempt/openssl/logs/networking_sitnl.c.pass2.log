@@ -1,0 +1,618 @@
+In file included from <openvpn>/src/openvpn/networking_sitnl.c:26:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:79:31: warning: 'struct nlmsghdr' declared inside parameter list will not be visible outside of this definition or declaration
+   79 | sitnl_nlmsg_tail(const struct nlmsghdr *nlh)
+      |                               ^~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_nlmsg_tail':
+<openvpn>/src/openvpn/networking_sitnl.c:81:35: error: implicit declaration of function 'NLMSG_ALIGN' [-Wimplicit-function-declaration]
+   81 |     return (unsigned char *)nlh + NLMSG_ALIGN(nlh->nlmsg_len);
+      |                                   ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:81:50: error: invalid use of undefined type 'const struct nlmsghdr'
+   81 |     return (unsigned char *)nlh + NLMSG_ALIGN(nlh->nlmsg_len);
+      |                                                  ^~
+<openvpn>/src/openvpn/networking_sitnl.c: At top level:
+<openvpn>/src/openvpn/networking_sitnl.c:99:21: error: field 'n' has incomplete type
+   99 |     struct nlmsghdr n;
+      |                     ^
+<openvpn>/src/openvpn/networking_sitnl.c:100:22: error: field 'i' has incomplete type
+  100 |     struct ifinfomsg i;
+      |                      ^
+<openvpn>/src/openvpn/networking_sitnl.c:109:21: error: field 'n' has incomplete type
+  109 |     struct nlmsghdr n;
+      |                     ^
+<openvpn>/src/openvpn/networking_sitnl.c:110:22: error: field 'i' has incomplete type
+  110 |     struct ifaddrmsg i;
+      |                      ^
+<openvpn>/src/openvpn/networking_sitnl.c:119:21: error: field 'n' has incomplete type
+  119 |     struct nlmsghdr n;
+      |                     ^
+<openvpn>/src/openvpn/networking_sitnl.c:120:18: error: field 'r' has incomplete type
+  120 |     struct rtmsg r;
+      |                  ^
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_addattr':
+<openvpn>/src/openvpn/networking_sitnl.c:141:18: error: implicit declaration of function 'RTA_LENGTH' [-Wimplicit-function-declaration]
+  141 |     size_t len = RTA_LENGTH(alen);
+      |                  ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:143:23: error: invalid use of undefined type 'struct nlmsghdr'
+  143 |     if ((NLMSG_ALIGN(n->nlmsg_len) + RTA_ALIGN(len)) > maxlen)
+      |                       ^~
+<openvpn>/src/openvpn/networking_sitnl.c:143:38: error: implicit declaration of function 'RTA_ALIGN' [-Wimplicit-function-declaration]
+  143 |     if ((NLMSG_ALIGN(n->nlmsg_len) + RTA_ALIGN(len)) > maxlen)
+      |                                      ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:149:43: error: passing argument 1 of 'sitnl_nlmsg_tail' from incompatible pointer type [-Wincompatible-pointer-types]
+  149 |     struct rtattr *rta = sitnl_nlmsg_tail(n);
+      |                                           ^
+      |                                           |
+      |                                           struct nlmsghdr *
+<openvpn>/src/openvpn/networking_sitnl.c:79:41: note: expected 'const struct nlmsghdr *' but argument is of type 'struct nlmsghdr *'
+   79 | sitnl_nlmsg_tail(const struct nlmsghdr *nlh)
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~^~~
+<openvpn>/src/openvpn/networking_sitnl.c:150:8: error: invalid use of undefined type 'struct rtattr'
+  150 |     rta->rta_type = type;
+      |        ^~
+<openvpn>/src/openvpn/networking_sitnl.c:152:8: error: invalid use of undefined type 'struct rtattr'
+  152 |     rta->rta_len = (unsigned short)len;
+      |        ^~
+<openvpn>/src/openvpn/networking_sitnl.c:156:16: error: implicit declaration of function 'RTA_DATA' [-Wimplicit-function-declaration]
+  156 |         memset(RTA_DATA(rta), 0, alen);
+      |                ^~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:156:16: error: passing argument 1 of 'memset' makes pointer from integer without a cast [-Wint-conversion]
+  156 |         memset(RTA_DATA(rta), 0, alen);
+      |                ^~~~~~~~~~~~~
+      |                |
+      |                int
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:12:
+<esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/string.h:33:18: note: expected 'void *' but argument is of type 'int'
+   33 | void *   memset (void *, int, size_t);
+      |                  ^~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:160:16: error: passing argument 1 of 'memcpy' makes pointer from integer without a cast [-Wint-conversion]
+  160 |         memcpy(RTA_DATA(rta), data, alen);
+      |                ^~~~~~~~~~~~~
+      |                |
+      |                int
+<esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/string.h:31:18: note: expected 'void * restrict' but argument is of type 'int'
+   31 | void *   memcpy (void *__restrict, const void *__restrict, size_t);
+      |                  ^
+<openvpn>/src/openvpn/networking_sitnl.c:163:6: error: invalid use of undefined type 'struct nlmsghdr'
+  163 |     n->nlmsg_len = NLMSG_ALIGN(n->nlmsg_len) + RTA_ALIGN(len);
+      |      ^~
+<openvpn>/src/openvpn/networking_sitnl.c:163:33: error: invalid use of undefined type 'struct nlmsghdr'
+  163 |     n->nlmsg_len = NLMSG_ALIGN(n->nlmsg_len) + RTA_ALIGN(len);
+      |                                 ^~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_socket':
+<openvpn>/src/openvpn/networking_sitnl.c:178:17: error: 'AF_NETLINK' undeclared (first use in this function); did you mean 'F_SETLK'?
+  178 |     fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_ROUTE);
+      |                 ^~~~~~~~~~
+      |                 F_SETLK
+<openvpn>/src/openvpn/networking_sitnl.c:178:17: note: each undeclared identifier is reported only once for each function it appears in
+<openvpn>/src/openvpn/networking_sitnl.c:178:39: error: 'NETLINK_ROUTE' undeclared (first use in this function)
+  178 |     fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_ROUTE);
+      |                                       ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_bind':
+<openvpn>/src/openvpn/networking_sitnl.c:212:24: error: storage size of 'local' isn't known
+  212 |     struct sockaddr_nl local;
+      |                        ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:216:23: error: 'AF_NETLINK' undeclared (first use in this function); did you mean 'F_SETLK'?
+  216 |     local.nl_family = AF_NETLINK;
+      |                       ^~~~~~~~~~
+      |                       F_SETLK
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_send':
+<openvpn>/src/openvpn/networking_sitnl.c:264:24: error: storage size of 'nladdr' isn't known
+  264 |     struct sockaddr_nl nladdr;
+      |                        ^~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:270:27: error: invalid use of undefined type 'struct nlmsghdr'
+  270 |         .iov_len = payload->nlmsg_len,
+      |                           ^~
+<openvpn>/src/openvpn/networking_sitnl.c:281:24: error: 'AF_NETLINK' undeclared (first use in this function); did you mean 'F_SETLK'?
+  281 |     nladdr.nl_family = AF_NETLINK;
+      |                        ^~~~~~~~~~
+      |                        F_SETLK
+<openvpn>/src/openvpn/networking_sitnl.c:295:12: error: invalid use of undefined type 'struct nlmsghdr'
+  295 |     payload->nlmsg_seq = ++sitnl_seq;
+      |            ^~
+<openvpn>/src/openvpn/networking_sitnl.c:300:16: error: invalid use of undefined type 'struct nlmsghdr'
+  300 |         payload->nlmsg_flags |= NLM_F_ACK;
+      |                ^~
+<openvpn>/src/openvpn/networking_sitnl.c:300:33: error: 'NLM_F_ACK' undeclared (first use in this function)
+  300 |         payload->nlmsg_flags |= NLM_F_ACK;
+      |                                 ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:366:38: error: invalid application of 'sizeof' to incomplete type 'struct nlmsghdr'
+  366 |         while (rcv_len >= (int)sizeof(*h))
+      |                                      ^
+<openvpn>/src/openvpn/networking_sitnl.c:368:29: error: invalid use of undefined type 'struct nlmsghdr'
+  368 |             uint32_t len = h->nlmsg_len;
+      |                             ^~
+<openvpn>/src/openvpn/networking_sitnl.c:369:43: error: invalid application of 'sizeof' to incomplete type 'struct nlmsghdr'
+  369 |             ssize_t rem_len = len - sizeof(*h);
+      |                                           ^
+<openvpn>/src/openvpn/networking_sitnl.c:390:43: error: invalid use of undefined type 'struct nlmsghdr'
+  390 |             if ((nladdr.nl_pid != 0) || (h->nlmsg_pid != local_pid)
+      |                                           ^~
+<openvpn>/src/openvpn/networking_sitnl.c:391:22: error: invalid use of undefined type 'struct nlmsghdr'
+  391 |                 || (h->nlmsg_seq != payload->nlmsg_seq))
+      |                      ^~
+<openvpn>/src/openvpn/networking_sitnl.c:391:44: error: invalid use of undefined type 'struct nlmsghdr'
+  391 |                 || (h->nlmsg_seq != payload->nlmsg_seq))
+      |                                            ^~
+In file included from <openvpn>/src/openvpn/buffer.h:27,
+                 from <openvpn>/src/openvpn/dco.h:28,
+                 from <openvpn>/src/openvpn/networking_sitnl.c:28:
+<openvpn>/src/openvpn/networking_sitnl.c:395:47: error: invalid use of undefined type 'struct nlmsghdr'
+  395 |                     __func__, nladdr.nl_pid, h->nlmsg_pid, local_pid, h->nlmsg_seq,
+      |                                               ^~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:395:72: error: invalid use of undefined type 'struct nlmsghdr'
+  395 |                     __func__, nladdr.nl_pid, h->nlmsg_pid, local_pid, h->nlmsg_seq,
+      |                                                                        ^~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:396:28: error: invalid use of undefined type 'struct nlmsghdr'
+  396 |                     payload->nlmsg_seq);
+      |                            ^~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:402:18: error: invalid use of undefined type 'struct nlmsghdr'
+  402 |             if (h->nlmsg_type == NLMSG_DONE)
+      |                  ^~
+<openvpn>/src/openvpn/networking_sitnl.c:402:34: error: 'NLMSG_DONE' undeclared (first use in this function); did you mean 'MSG_MORE'?
+  402 |             if (h->nlmsg_type == NLMSG_DONE)
+      |                                  ^~~~~~~~~~
+      |                                  MSG_MORE
+<openvpn>/src/openvpn/networking_sitnl.c:408:18: error: invalid use of undefined type 'struct nlmsghdr'
+  408 |             if (h->nlmsg_type == NLMSG_ERROR)
+      |                  ^~
+<openvpn>/src/openvpn/networking_sitnl.c:408:34: error: 'NLMSG_ERROR' undeclared (first use in this function)
+  408 |             if (h->nlmsg_type == NLMSG_ERROR)
+      |                                  ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:410:42: error: implicit declaration of function 'NLMSG_DATA'; did you mean 'CMSG_DATA'? [-Wimplicit-function-declaration]
+  410 |                 err = (struct nlmsgerr *)NLMSG_DATA(h);
+      |                                          ^~~~~~~~~~
+      |                                          CMSG_DATA
+<openvpn>/src/openvpn/networking_sitnl.c:411:38: error: invalid application of 'sizeof' to incomplete type 'struct nlmsgerr'
+  411 |                 if (rem_len < sizeof(struct nlmsgerr))
+      |                                      ^~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:418:29: error: invalid use of undefined type 'struct nlmsgerr'
+  418 |                     if (!err->error)
+      |                             ^~
+<openvpn>/src/openvpn/networking_sitnl.c:432:86: error: invalid use of undefined type 'struct nlmsgerr'
+  432 |                         msg(M_WARN, "%s: rtnl: generic error (%d): %s", __func__, err->error,
+      |                                                                                      ^~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:433:42: error: invalid use of undefined type 'struct nlmsgerr'
+  433 |                             strerror(-err->error));
+      |                                          ^~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:434:34: error: invalid use of undefined type 'struct nlmsgerr'
+  434 |                         ret = err->error;
+      |                                  ^~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_route_save':
+<openvpn>/src/openvpn/networking_sitnl.c:490:23: error: initialization of 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  490 |     struct rtmsg *r = NLMSG_DATA(n);
+      |                       ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:491:26: error: implicit declaration of function 'RTM_RTA' [-Wimplicit-function-declaration]
+  491 |     struct rtattr *rta = RTM_RTA(r);
+      |                          ^~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:491:26: error: initialization of 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/networking_sitnl.c:492:19: error: invalid use of undefined type 'struct nlmsghdr'
+  492 |     size_t len = n->nlmsg_len - NLMSG_LENGTH(sizeof(*r));
+      |                   ^~
+<openvpn>/src/openvpn/networking_sitnl.c:492:33: error: implicit declaration of function 'NLMSG_LENGTH' [-Wimplicit-function-declaration]
+  492 |     size_t len = n->nlmsg_len - NLMSG_LENGTH(sizeof(*r));
+      |                                 ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:492:52: error: invalid application of 'sizeof' to incomplete type 'struct rtmsg'
+  492 |     size_t len = n->nlmsg_len - NLMSG_LENGTH(sizeof(*r));
+      |                                                    ^
+<openvpn>/src/openvpn/networking_sitnl.c:497:31: error: invalid use of undefined type 'struct rtmsg'
+  497 |     if (res->default_only && r->rtm_dst_len != 0)
+      |                               ^~
+<openvpn>/src/openvpn/networking_sitnl.c:503:14: error: invalid use of undefined type 'struct rtmsg'
+  503 |     table = r->rtm_table;
+      |              ^~
+<openvpn>/src/openvpn/networking_sitnl.c:505:12: error: implicit declaration of function 'RTA_OK'; did you mean 'R_OK'? [-Wimplicit-function-declaration]
+  505 |     while (RTA_OK(rta, len))
+      |            ^~~~~~
+      |            R_OK
+<openvpn>/src/openvpn/networking_sitnl.c:507:20: error: invalid use of undefined type 'struct rtattr'
+  507 |         switch (rta->rta_type)
+      |                    ^~
+<openvpn>/src/openvpn/networking_sitnl.c:510:18: error: 'RTA_OIF' undeclared (first use in this function)
+  510 |             case RTA_OIF:
+      |                  ^~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:515:18: error: 'RTA_DST' undeclared (first use in this function)
+  515 |             case RTA_DST:
+      |                  ^~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:519:18: error: 'RTA_GATEWAY' undeclared (first use in this function)
+  519 |             case RTA_GATEWAY:
+      |                  ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:520:20: error: assignment to 'void *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  520 |                 gw = RTA_DATA(rta);
+      |                    ^
+<openvpn>/src/openvpn/networking_sitnl.c:524:18: error: 'RTA_TABLE' undeclared (first use in this function)
+  524 |             case RTA_TABLE:
+      |                  ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:529:15: error: implicit declaration of function 'RTA_NEXT' [-Wimplicit-function-declaration]
+  529 |         rta = RTA_NEXT(rta, len);
+      |               ^~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:529:13: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  529 |         rta = RTA_NEXT(rta, len);
+      |             ^
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_route_best_gw':
+<openvpn>/src/openvpn/networking_sitnl.c:567:24: error: 'RTM_GETROUTE' undeclared (first use in this function)
+  567 |     req.n.nlmsg_type = RTM_GETROUTE;
+      |                        ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:568:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+  568 |     req.n.nlmsg_flags = NLM_F_REQUEST;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:583:38: error: 'NLM_F_DUMP' undeclared (first use in this function)
+  583 |                 req.n.nlmsg_flags |= NLM_F_DUMP;
+      |                                      ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:585:29: error: 'RT_TABLE_MAIN' undeclared (first use in this function)
+  585 |                 res.table = RT_TABLE_MAIN;
+      |                             ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:604:40: error: 'RTA_DST' undeclared (first use in this function)
+  604 |     SITNL_ADDATTR(&req.n, sizeof(req), RTA_DST, dst, res.addr_size);
+      |                                        ^~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'net_iface_up':
+<openvpn>/src/openvpn/networking_sitnl.c:706:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+  706 |     req.n.nlmsg_flags = NLM_F_REQUEST;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:707:24: error: 'RTM_SETLINK' undeclared (first use in this function)
+  707 |     req.n.nlmsg_type = RTM_SETLINK;
+      |                        ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:709:24: error: 'AF_PACKET' undeclared (first use in this function)
+  709 |     req.i.ifi_family = AF_PACKET;
+      |                        ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:711:25: error: 'IFF_UP' undeclared (first use in this function)
+  711 |     req.i.ifi_change |= IFF_UP;
+      |                         ^~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'net_iface_mtu_set':
+<openvpn>/src/openvpn/networking_sitnl.c:742:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+  742 |     req.n.nlmsg_flags = NLM_F_REQUEST;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:743:24: error: 'RTM_SETLINK' undeclared (first use in this function)
+  743 |     req.n.nlmsg_type = RTM_SETLINK;
+      |                        ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:745:24: error: 'AF_PACKET' undeclared (first use in this function)
+  745 |     req.i.ifi_family = AF_PACKET;
+      |                        ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:748:40: error: 'IFLA_MTU' undeclared (first use in this function)
+  748 |     SITNL_ADDATTR(&req.n, sizeof(req), IFLA_MTU, &mtu, 4);
+      |                                        ^~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'net_addr_ll_set':
+<openvpn>/src/openvpn/networking_sitnl.c:773:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+  773 |     req.n.nlmsg_flags = NLM_F_REQUEST;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:774:24: error: 'RTM_SETLINK' undeclared (first use in this function)
+  774 |     req.n.nlmsg_type = RTM_SETLINK;
+      |                        ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:776:24: error: 'AF_PACKET' undeclared (first use in this function)
+  776 |     req.i.ifi_family = AF_PACKET;
+      |                        ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:779:40: error: 'IFLA_ADDRESS' undeclared (first use in this function)
+  779 |     SITNL_ADDATTR(&req.n, sizeof(req), IFLA_ADDRESS, addr, OPENVPN_ETH_ALEN);
+      |                                        ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_addr_set':
+<openvpn>/src/openvpn/networking_sitnl.c:800:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+  800 |     req.n.nlmsg_flags = NLM_F_REQUEST | flags;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:831:44: error: 'IFA_ADDRESS' undeclared (first use in this function)
+  831 |         SITNL_ADDATTR(&req.n, sizeof(req), IFA_ADDRESS, remote, size);
+      |                                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:836:44: error: 'IFA_LOCAL' undeclared (first use in this function); did you mean 'TLA_LOCAL'?
+  836 |         SITNL_ADDATTR(&req.n, sizeof(req), IFA_LOCAL, local, size);
+      |                                            ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:843:44: error: 'IFA_BROADCAST' undeclared (first use in this function); did you mean 'SO_BROADCAST'?
+  843 |         SITNL_ADDATTR(&req.n, sizeof(req), IFA_BROADCAST, &broadcast, size);
+      |                                            ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_addr_ptp_add':
+<openvpn>/src/openvpn/networking_sitnl.c:884:27: error: 'RTM_NEWADDR' undeclared (first use in this function)
+  884 |     return sitnl_addr_set(RTM_NEWADDR, NLM_F_CREATE | NLM_F_REPLACE, ifindex, af_family, local,
+      |                           ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:884:40: error: 'NLM_F_CREATE' undeclared (first use in this function)
+  884 |     return sitnl_addr_set(RTM_NEWADDR, NLM_F_CREATE | NLM_F_REPLACE, ifindex, af_family, local,
+      |                                        ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:884:55: error: 'NLM_F_REPLACE' undeclared (first use in this function)
+  884 |     return sitnl_addr_set(RTM_NEWADDR, NLM_F_CREATE | NLM_F_REPLACE, ifindex, af_family, local,
+      |                                                       ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_addr_ptp_del':
+<openvpn>/src/openvpn/networking_sitnl.c:916:27: error: 'RTM_DELADDR' undeclared (first use in this function)
+  916 |     return sitnl_addr_set(RTM_DELADDR, 0, ifindex, af_family, local, NULL, 0);
+      |                           ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: At top level:
+<openvpn>/src/openvpn/networking_sitnl.c:922:22: warning: 'enum rt_scope_t' declared inside parameter list will not be visible outside of this definition or declaration
+  922 |                 enum rt_scope_t scope, unsigned char protocol, unsigned char type)
+      |                      ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:921:53: warning: 'enum rt_class_t' declared inside parameter list will not be visible outside of this definition or declaration
+  921 |                 int prefixlen, const void *gw, enum rt_class_t table, int metric,
+      |                                                     ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:921:64: error: parameter 8 ('table') has incomplete type
+  921 |                 int prefixlen, const void *gw, enum rt_class_t table, int metric,
+      |                                                ~~~~~~~~~~~~~~~~^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:922:33: error: parameter 10 ('scope') has incomplete type
+  922 |                 enum rt_scope_t scope, unsigned char protocol, unsigned char type)
+      |                 ~~~~~~~~~~~~~~~~^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_route_set':
+<openvpn>/src/openvpn/networking_sitnl.c:945:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+  945 |     req.n.nlmsg_flags = NLM_F_REQUEST | flags;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:961:27: error: 'RT_TABLE_UNSPEC' undeclared (first use in this function)
+  961 |         req.r.rtm_table = RT_TABLE_UNSPEC;
+      |                           ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:962:44: error: 'RTA_TABLE' undeclared (first use in this function)
+  962 |         SITNL_ADDATTR(&req.n, sizeof(req), RTA_TABLE, &table, 4);
+      |                                            ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:967:44: error: 'RTA_DST' undeclared (first use in this function)
+  967 |         SITNL_ADDATTR(&req.n, sizeof(req), RTA_DST, dst, size);
+      |                                            ^~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:972:44: error: 'RTA_GATEWAY' undeclared (first use in this function)
+  972 |         SITNL_ADDATTR(&req.n, sizeof(req), RTA_GATEWAY, gw, size);
+      |                                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:977:44: error: 'RTA_OIF' undeclared (first use in this function)
+  977 |         SITNL_ADDATTR(&req.n, sizeof(req), RTA_OIF, &ifindex, 4);
+      |                                            ^~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:982:44: error: 'RTA_PRIORITY' undeclared (first use in this function)
+  982 |         SITNL_ADDATTR(&req.n, sizeof(req), RTA_PRIORITY, &metric, 4);
+      |                                            ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_addr_add':
+<openvpn>/src/openvpn/networking_sitnl.c:1018:27: error: 'RTM_NEWADDR' undeclared (first use in this function)
+ 1018 |     return sitnl_addr_set(RTM_NEWADDR, NLM_F_CREATE | NLM_F_REPLACE, ifindex, af_family, addr, NULL,
+      |                           ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1018:40: error: 'NLM_F_CREATE' undeclared (first use in this function)
+ 1018 |     return sitnl_addr_set(RTM_NEWADDR, NLM_F_CREATE | NLM_F_REPLACE, ifindex, af_family, addr, NULL,
+      |                                        ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1018:55: error: 'NLM_F_REPLACE' undeclared (first use in this function)
+ 1018 |     return sitnl_addr_set(RTM_NEWADDR, NLM_F_CREATE | NLM_F_REPLACE, ifindex, af_family, addr, NULL,
+      |                                                       ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_addr_del':
+<openvpn>/src/openvpn/networking_sitnl.c:1050:27: error: 'RTM_DELADDR' undeclared (first use in this function)
+ 1050 |     return sitnl_addr_set(RTM_DELADDR, 0, ifindex, af_family, addr, NULL, prefixlen);
+      |                           ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_route_add':
+<openvpn>/src/openvpn/networking_sitnl.c:1196:10: error: variable 'scope' has initializer but incomplete type
+ 1196 |     enum rt_scope_t scope = RT_SCOPE_UNIVERSE;
+      |          ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1196:29: error: 'RT_SCOPE_UNIVERSE' undeclared (first use in this function)
+ 1196 |     enum rt_scope_t scope = RT_SCOPE_UNIVERSE;
+      |                             ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1196:21: error: storage size of 'scope' isn't known
+ 1196 |     enum rt_scope_t scope = RT_SCOPE_UNIVERSE;
+      |                     ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1211:17: error: 'RT_TABLE_MAIN' undeclared (first use in this function)
+ 1211 |         table = RT_TABLE_MAIN;
+      |                 ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1216:17: error: 'RT_SCOPE_LINK' undeclared (first use in this function)
+ 1216 |         scope = RT_SCOPE_LINK;
+      |                 ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1219:28: error: 'RTM_NEWROUTE' undeclared (first use in this function)
+ 1219 |     return sitnl_route_set(RTM_NEWROUTE, NLM_F_CREATE, ifindex, af_family, dst, prefixlen, gw,
+      |                            ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1219:42: error: 'NLM_F_CREATE' undeclared (first use in this function)
+ 1219 |     return sitnl_route_set(RTM_NEWROUTE, NLM_F_CREATE, ifindex, af_family, dst, prefixlen, gw,
+      |                                          ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1220:50: error: 'RTPROT_BOOT' undeclared (first use in this function)
+ 1220 |                            table, metric, scope, RTPROT_BOOT, RTN_UNICAST);
+      |                                                  ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1220:63: error: 'RTN_UNICAST' undeclared (first use in this function); did you mean 'IP6_UNICAST'?
+ 1220 |                            table, metric, scope, RTPROT_BOOT, RTN_UNICAST);
+      |                                                               ^~~~~~~~~~~
+      |                                                               IP6_UNICAST
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_route_del':
+<openvpn>/src/openvpn/networking_sitnl.c:1298:17: error: 'RT_TABLE_MAIN' undeclared (first use in this function)
+ 1298 |         table = RT_TABLE_MAIN;
+      |                 ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1301:28: error: 'RTM_DELROUTE' undeclared (first use in this function)
+ 1301 |     return sitnl_route_set(RTM_DELROUTE, 0, ifindex, af_family, dst, prefixlen, gw, table, metric,
+      |                            ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1302:28: error: 'RT_SCOPE_NOWHERE' undeclared (first use in this function)
+ 1302 |                            RT_SCOPE_NOWHERE, 0, 0);
+      |                            ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'net_iface_new':
+<openvpn>/src/openvpn/networking_sitnl.c:1373:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+ 1373 |     req.n.nlmsg_flags = NLM_F_REQUEST | NLM_F_CREATE | NLM_F_EXCL;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1373:41: error: 'NLM_F_CREATE' undeclared (first use in this function)
+ 1373 |     req.n.nlmsg_flags = NLM_F_REQUEST | NLM_F_CREATE | NLM_F_EXCL;
+      |                                         ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1373:56: error: 'NLM_F_EXCL' undeclared (first use in this function)
+ 1373 |     req.n.nlmsg_flags = NLM_F_REQUEST | NLM_F_CREATE | NLM_F_EXCL;
+      |                                                        ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1374:24: error: 'RTM_NEWLINK' undeclared (first use in this function)
+ 1374 |     req.n.nlmsg_type = RTM_NEWLINK;
+      |                        ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1376:40: error: 'IFLA_IFNAME' undeclared (first use in this function)
+ 1376 |     SITNL_ADDATTR(&req.n, sizeof(req), IFLA_IFNAME, iface, strlen(iface) + 1);
+      |                                        ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1378:63: error: 'IFLA_LINKINFO' undeclared (first use in this function)
+ 1378 |     struct rtattr *linkinfo = SITNL_NEST(&req.n, sizeof(req), IFLA_LINKINFO);
+      |                                                               ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1378:31: note: in expansion of macro 'SITNL_NEST'
+ 1378 |     struct rtattr *linkinfo = SITNL_NEST(&req.n, sizeof(req), IFLA_LINKINFO);
+      |                               ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1379:40: error: 'IFLA_INFO_KIND' undeclared (first use in this function)
+ 1379 |     SITNL_ADDATTR(&req.n, sizeof(req), IFLA_INFO_KIND, type, strlen(type) + 1);
+      |                                        ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:50:44: note: in definition of macro 'SITNL_ADDATTR'
+   50 |         if (sitnl_addattr(_msg, _max_size, _attr, _data, _size) < 0) \
+      |                                            ^~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:65:14: error: invalid use of undefined type 'struct rtattr'
+   65 |         _nest->rta_len = (unsigned short)((void *)sitnl_nlmsg_tail(_msg) - (void *)_nest); \
+      |              ^~
+<openvpn>/src/openvpn/networking_sitnl.c:1397:5: note: in expansion of macro 'SITNL_NEST_END'
+ 1397 |     SITNL_NEST_END(&req.n, linkinfo);
+      |     ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1399:24: error: 'AF_PACKET' undeclared (first use in this function)
+ 1399 |     req.i.ifi_family = AF_PACKET;
+      |                        ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: At top level:
+<openvpn>/src/openvpn/networking_sitnl.c:1409:33: warning: 'struct rtattr' declared inside parameter list will not be visible outside of this definition or declaration
+ 1409 | sitnl_parse_rtattr_flags(struct rtattr *tb[], size_t max, struct rtattr *rta, size_t len,
+      |                                 ^~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_parse_rtattr_flags':
+<openvpn>/src/openvpn/networking_sitnl.c:1418:19: error: invalid use of undefined type 'struct rtattr'
+ 1418 |         type = rta->rta_type & ~flags;
+      |                   ^~
+<openvpn>/src/openvpn/networking_sitnl.c:1425:13: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1425 |         rta = RTA_NEXT(rta, len);
+      |             ^
+<openvpn>/src/openvpn/networking_sitnl.c:1430:82: error: invalid use of undefined type 'struct rtattr'
+ 1430 |         msg(D_ROUTE, "%s: %zu bytes not parsed! (rta_len=%u)", __func__, len, rta->rta_len);
+      |                                                                                  ^~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: At top level:
+<openvpn>/src/openvpn/networking_sitnl.c:1437:27: warning: 'struct rtattr' declared inside parameter list will not be visible outside of this definition or declaration
+ 1437 | sitnl_parse_rtattr(struct rtattr *tb[], size_t max, struct rtattr *rta, size_t len)
+      |                           ^~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_parse_rtattr':
+<openvpn>/src/openvpn/networking_sitnl.c:1439:37: error: passing argument 1 of 'sitnl_parse_rtattr_flags' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1439 |     return sitnl_parse_rtattr_flags(tb, max, rta, len, 0);
+      |                                     ^~
+      |                                     |
+      |                                     struct rtattr **
+<openvpn>/src/openvpn/networking_sitnl.c:1409:41: note: expected 'struct rtattr **' but argument is of type 'struct rtattr **'
+ 1409 | sitnl_parse_rtattr_flags(struct rtattr *tb[], size_t max, struct rtattr *rta, size_t len,
+      |                          ~~~~~~~~~~~~~~~^~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1439:46: error: passing argument 3 of 'sitnl_parse_rtattr_flags' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1439 |     return sitnl_parse_rtattr_flags(tb, max, rta, len, 0);
+      |                                              ^~~
+      |                                              |
+      |                                              struct rtattr *
+<openvpn>/src/openvpn/networking_sitnl.c:1409:74: note: expected 'struct rtattr *' but argument is of type 'struct rtattr *'
+ 1409 | sitnl_parse_rtattr_flags(struct rtattr *tb[], size_t max, struct rtattr *rta, size_t len,
+      |                                                           ~~~~~~~~~~~~~~~^~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'sitnl_type_save':
+<openvpn>/src/openvpn/networking_sitnl.c:1449:29: error: initialization of 'struct ifinfomsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1449 |     struct ifinfomsg *ifi = NLMSG_DATA(n);
+      |                             ^~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1450:23: error: 'IFLA_MAX' undeclared (first use in this function)
+ 1450 |     struct rtattr *tb[IFLA_MAX + 1];
+      |                       ^~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1453:44: error: implicit declaration of function 'IFLA_RTA' [-Wimplicit-function-declaration]
+ 1453 |     ret = sitnl_parse_rtattr(tb, IFLA_MAX, IFLA_RTA(ifi), IFLA_PAYLOAD(n));
+      |                                            ^~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1453:59: error: implicit declaration of function 'IFLA_PAYLOAD' [-Wimplicit-function-declaration]
+ 1453 |     ret = sitnl_parse_rtattr(tb, IFLA_MAX, IFLA_RTA(ifi), IFLA_PAYLOAD(n));
+      |                                                           ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1453:44: error: passing argument 3 of 'sitnl_parse_rtattr' makes pointer from integer without a cast [-Wint-conversion]
+ 1453 |     ret = sitnl_parse_rtattr(tb, IFLA_MAX, IFLA_RTA(ifi), IFLA_PAYLOAD(n));
+      |                                            ^~~~~~~~~~~~~
+      |                                            |
+      |                                            int
+<openvpn>/src/openvpn/networking_sitnl.c:1437:68: note: expected 'struct rtattr *' but argument is of type 'int'
+ 1437 | sitnl_parse_rtattr(struct rtattr *tb[], size_t max, struct rtattr *rta, size_t len)
+      |                                                     ~~~~~~~~~~~~~~~^~~
+<openvpn>/src/openvpn/networking_sitnl.c:1459:12: error: 'IFLA_LINKINFO' undeclared (first use in this function)
+ 1459 |     if (tb[IFLA_LINKINFO])
+      |            ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1461:32: error: 'IFLA_INFO_MAX' undeclared (first use in this function)
+ 1461 |         struct rtattr *tb_link[IFLA_INFO_MAX + 1];
+      |                                ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1443:55: error: implicit declaration of function 'RTA_PAYLOAD' [-Wimplicit-function-declaration]
+ 1443 |     (sitnl_parse_rtattr_flags(tb, max, RTA_DATA(rta), RTA_PAYLOAD(rta), NLA_F_NESTED))
+      |                                                       ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1463:15: note: in expansion of macro 'sitnl_parse_rtattr_nested'
+ 1463 |         ret = sitnl_parse_rtattr_nested(tb_link, IFLA_INFO_MAX, tb[IFLA_LINKINFO]);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1443:73: error: 'NLA_F_NESTED' undeclared (first use in this function)
+ 1443 |     (sitnl_parse_rtattr_flags(tb, max, RTA_DATA(rta), RTA_PAYLOAD(rta), NLA_F_NESTED))
+      |                                                                         ^~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1463:15: note: in expansion of macro 'sitnl_parse_rtattr_nested'
+ 1463 |         ret = sitnl_parse_rtattr_nested(tb_link, IFLA_INFO_MAX, tb[IFLA_LINKINFO]);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1469:22: error: 'IFLA_INFO_KIND' undeclared (first use in this function)
+ 1469 |         if (!tb_link[IFLA_INFO_KIND])
+      |                      ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'net_iface_type':
+<openvpn>/src/openvpn/networking_sitnl.c:1492:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+ 1492 |     req.n.nlmsg_flags = NLM_F_REQUEST;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1493:24: error: 'RTM_GETLINK' undeclared (first use in this function)
+ 1493 |     req.n.nlmsg_type = RTM_GETLINK;
+      |                        ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1495:24: error: 'AF_PACKET' undeclared (first use in this function)
+ 1495 |     req.i.ifi_family = AF_PACKET;
+      |                        ^~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c: In function 'net_iface_del':
+<openvpn>/src/openvpn/networking_sitnl.c:1524:25: error: 'NLM_F_REQUEST' undeclared (first use in this function)
+ 1524 |     req.n.nlmsg_flags = NLM_F_REQUEST;
+      |                         ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1525:24: error: 'RTM_DELLINK' undeclared (first use in this function)
+ 1525 |     req.n.nlmsg_type = RTM_DELLINK;
+      |                        ^~~~~~~~~~~
+<openvpn>/src/openvpn/networking_sitnl.c:1527:24: error: 'AF_PACKET' undeclared (first use in this function)
+ 1527 |     req.i.ifi_family = AF_PACKET;
+      |                        ^~~~~~~~~

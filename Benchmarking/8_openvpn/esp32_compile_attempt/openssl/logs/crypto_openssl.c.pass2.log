@@ -1,0 +1,600 @@
+In file included from <openvpn>/src/openvpn/crypto_openssl.c:33:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+In file included from <openvpn>/src/openvpn/crypto_backend.h:33,
+                 from <openvpn>/src/openvpn/crypto.h:125,
+                 from <openvpn>/src/openvpn/crypto_openssl.c:40:
+<openvpn>/src/openvpn/crypto_openssl.h:41:9: error: unknown type name 'EVP_CIPHER_CTX'
+   41 | typedef EVP_CIPHER_CTX cipher_ctx_t;
+      |         ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:44:9: error: unknown type name 'EVP_MD_CTX'
+   44 | typedef EVP_MD_CTX md_ctx_t;
+      |         ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:48:9: error: unknown type name 'HMAC_CTX'
+   48 | typedef HMAC_CTX hmac_ctx_t;
+      |         ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:67:15: error: unknown type name 'EVP_CIPHER'
+   67 | typedef const EVP_CIPHER evp_cipher_type;
+      |               ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:68:15: error: unknown type name 'EVP_MD'
+   68 | typedef const EVP_MD evp_md_type;
+      |               ^~~~~~
+<openvpn>/src/openvpn/crypto.h:134:20: error: 'SHA256_DIGEST_LENGTH' undeclared here (not in a function); did you mean 'MD4_DIGEST_LENGTH'?
+  134 |     uint8_t digest[SHA256_DIGEST_LENGTH];
+      |                    ^~~~~~~~~~~~~~~~~~~~
+      |                    MD4_DIGEST_LENGTH
+<openvpn>/src/openvpn/crypto_openssl.h:75:31: error: 'EVP_MAX_IV_LENGTH' undeclared here (not in a function); did you mean 'OPENVPN_MAX_IV_LENGTH'?
+   75 | #define OPENVPN_MAX_IV_LENGTH EVP_MAX_IV_LENGTH
+      |                               ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto.h:216:25: note: in expansion of macro 'OPENVPN_MAX_IV_LENGTH'
+  216 |     uint8_t implicit_iv[OPENVPN_MAX_IV_LENGTH];
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/crypto_openssl.c:42:
+<openvpn>/src/openvpn/openssl_compat.h:84:25: error: unknown type name 'EVP_PKEY'
+   84 | EVP_PKEY_get_group_name(EVP_PKEY *pkey, char *gname, size_t gname_sz, size_t *gname_len)
+      |                         ^~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:126:21: error: unknown type name 'EVP_CIPHER'
+  126 | static inline const EVP_CIPHER *
+      |                     ^~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: In function 'EVP_CIPHER_fetch':
+<openvpn>/src/openvpn/openssl_compat.h:131:12: error: implicit declaration of function 'EVP_get_cipherbyname' [-Wimplicit-function-declaration]
+  131 |     return EVP_get_cipherbyname(algorithm);
+      |            ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:131:12: error: returning 'int' from a function with return type 'const int *' makes pointer from integer without a cast [-Wint-conversion]
+  131 |     return EVP_get_cipherbyname(algorithm);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: At top level:
+<openvpn>/src/openvpn/openssl_compat.h:134:21: error: unknown type name 'EVP_MD'
+  134 | static inline const EVP_MD *
+      |                     ^~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: In function 'EVP_MD_fetch':
+<openvpn>/src/openvpn/openssl_compat.h:139:12: error: implicit declaration of function 'EVP_get_digestbyname' [-Wimplicit-function-declaration]
+  139 |     return EVP_get_digestbyname(algorithm);
+      |            ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:139:12: error: returning 'int' from a function with return type 'const int *' makes pointer from integer without a cast [-Wint-conversion]
+  139 |     return EVP_get_digestbyname(algorithm);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: At top level:
+<openvpn>/src/openvpn/openssl_compat.h:143:23: error: unknown type name 'EVP_CIPHER'
+  143 | EVP_CIPHER_free(const EVP_CIPHER *cipher)
+      |                       ^~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:149:19: error: unknown type name 'EVP_MD'
+  149 | EVP_MD_free(const EVP_MD *md)
+      |                   ^~~~~~
+<openvpn>/src/openvpn/openssl_compat.h: In function 'ERR_get_error_all':
+<openvpn>/src/openvpn/openssl_compat.h:159:25: error: implicit declaration of function 'ERR_get_error_line_data'; did you mean 'ERR_get_error_all'? [-Wimplicit-function-declaration]
+  159 |     openssl_err_t err = ERR_get_error_line_data(file, line, data, flags);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                         ERR_get_error_all
+<openvpn>/src/openvpn/openssl_compat.h: At top level:
+<openvpn>/src/openvpn/openssl_compat.h:168:30: error: unknown type name 'SSL'
+  168 | SSL_get0_peer_signature_name(SSL *ssl, const char **sigalg)
+      |                              ^~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'crypto_init_lib':
+<openvpn>/src/openvpn/crypto_openssl.c:191:5: error: implicit declaration of function 'OPENSSL_init_crypto' [-Wimplicit-function-declaration]
+  191 |     OPENSSL_init_crypto(OPENSSL_INIT_LOAD_CONFIG, NULL);
+      |     ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:191:25: error: 'OPENSSL_INIT_LOAD_CONFIG' undeclared (first use in this function)
+  191 |     OPENSSL_init_crypto(OPENSSL_INIT_LOAD_CONFIG, NULL);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:191:25: note: each undeclared identifier is reported only once for each function it appears in
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'crypto_clear_error':
+<openvpn>/src/openvpn/crypto_openssl.c:226:5: error: implicit declaration of function 'ERR_clear_error'; did you mean 'crypto_clear_error'? [-Wimplicit-function-declaration]
+  226 |     ERR_clear_error();
+      |     ^~~~~~~~~~~~~~~
+      |     crypto_clear_error
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'crypto_print_openssl_errors':
+<openvpn>/src/openvpn/crypto_openssl.c:238:26: error: 'ERR_TXT_STRING' undeclared (first use in this function)
+  238 |         if (!(errflags & ERR_TXT_STRING))
+      |                          ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:244:13: error: implicit declaration of function 'ERR_GET_REASON' [-Wimplicit-function-declaration]
+  244 |         if (ERR_GET_REASON(err) == SSL_R_NO_SHARED_CIPHER)
+      |             ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:244:36: error: 'SSL_R_NO_SHARED_CIPHER' undeclared (first use in this function)
+  244 |         if (ERR_GET_REASON(err) == SSL_R_NO_SHARED_CIPHER)
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:250:41: error: 'SSL_R_UNSUPPORTED_PROTOCOL' undeclared (first use in this function)
+  250 |         else if (ERR_GET_REASON(err) == SSL_R_UNSUPPORTED_PROTOCOL)
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from <openvpn>/src/openvpn/buffer.h:27,
+                 from <openvpn>/src/openvpn/crypto_openssl.c:38:
+<openvpn>/src/openvpn/crypto_openssl.c:265:42: error: implicit declaration of function 'ERR_error_string' [-Wimplicit-function-declaration]
+  265 |             msg(flags, "OpenSSL: %s:%s", ERR_error_string(err, NULL), data);
+      |                                          ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/error.h:157:28: note: in definition of macro 'msg'
+  157 |             x_msg((flags), __VA_ARGS__); \
+      |                            ^~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_name_cmp':
+<openvpn>/src/openvpn/crypto_openssl.c:323:11: error: unknown type name 'EVP_CIPHER'
+  323 |     const EVP_CIPHER *const *cipher_a = a;
+      |           ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:324:11: error: unknown type name 'EVP_CIPHER'
+  324 |     const EVP_CIPHER *const *cipher_b = b;
+      |           ^~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:114:33: error: implicit declaration of function 'EVP_CIPHER_name'; did you mean 'EVP_CIPHER_free'? [-Wimplicit-function-declaration]
+  114 | #define EVP_CIPHER_get0_name    EVP_CIPHER_name
+      |                                 ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:326:19: note: in expansion of macro 'EVP_CIPHER_get0_name'
+  326 |     return strcmp(EVP_CIPHER_get0_name(*cipher_a), EVP_CIPHER_get0_name(*cipher_b));
+      |                   ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:114:33: error: passing argument 1 of 'strcmp' makes pointer from integer without a cast [-Wint-conversion]
+  114 | #define EVP_CIPHER_get0_name    EVP_CIPHER_name
+<openvpn>/src/openvpn/crypto_openssl.c:326:19: note: in expansion of macro 'EVP_CIPHER_get0_name'
+  326 |     return strcmp(EVP_CIPHER_get0_name(*cipher_a), EVP_CIPHER_get0_name(*cipher_b));
+      |                   ^~~~~~~~~~~~~~~~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:12:
+<esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/string.h:36:18: note: expected 'const char *' but argument is of type 'int'
+   36 | int      strcmp (const char *, const char *);
+      |                  ^~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:114:33: error: passing argument 2 of 'strcmp' makes pointer from integer without a cast [-Wint-conversion]
+  114 | #define EVP_CIPHER_get0_name    EVP_CIPHER_name
+<openvpn>/src/openvpn/crypto_openssl.c:326:52: note: in expansion of macro 'EVP_CIPHER_get0_name'
+  326 |     return strcmp(EVP_CIPHER_get0_name(*cipher_a), EVP_CIPHER_get0_name(*cipher_b));
+      |                                                    ^~~~~~~~~~~~~~~~~~~~
+<esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/string.h:36:32: note: expected 'const char *' but argument is of type 'int'
+   36 | int      strcmp (const char *, const char *);
+      |                                ^~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:332:11: error: unknown type name 'EVP_CIPHER'
+  332 |     const EVP_CIPHER *list[1000];
+      |           ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:337:17: error: unknown type name 'EVP_CIPHER'
+  337 | collect_ciphers(EVP_CIPHER *cipher, void *list)
+      |                 ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'show_available_ciphers':
+<openvpn>/src/openvpn/crypto_openssl.c:392:15: error: unknown type name 'EVP_CIPHER'
+  392 |         const EVP_CIPHER *cipher = EVP_get_cipherbynid(nid);
+      |               ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:392:36: error: implicit declaration of function 'EVP_get_cipherbynid' [-Wimplicit-function-declaration]
+  392 |         const EVP_CIPHER *cipher = EVP_get_cipherbynid(nid);
+      |                                    ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:392:36: error: initialization of 'const int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/crypto_openssl.c:396:9: error: implicit declaration of function 'collect_ciphers' [-Wimplicit-function-declaration]
+  396 |         collect_ciphers((EVP_CIPHER *)cipher, &cipher_list);
+      |         ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:396:26: error: 'EVP_CIPHER' undeclared (first use in this function); did you mean 'EVP_CIPHER_free'?
+  396 |         collect_ciphers((EVP_CIPHER *)cipher, &cipher_list);
+      |                          ^~~~~~~~~~
+      |                          EVP_CIPHER_free
+<openvpn>/src/openvpn/crypto_openssl.c:396:38: error: expected expression before ')' token
+  396 |         collect_ciphers((EVP_CIPHER *)cipher, &cipher_list);
+      |                                      ^
+<openvpn>/src/openvpn/crypto_openssl.c:401:24: error: expected expression before ')' token
+  401 |     qsort((EVP_CIPHER *)cipher_list.list, cipher_list.num, sizeof(*cipher_list.list),
+      |                        ^
+<openvpn>/src/openvpn/crypto_openssl.c:401:5: error: too few arguments to function 'qsort'
+  401 |     qsort((EVP_CIPHER *)cipher_list.list, cipher_list.num, sizeof(*cipher_list.list),
+      |     ^~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/newlib/platform_include/assert.h:12,
+                 from <esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/sys/reent.h:458,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/newlib/platform_include/sys/reent.h:15,
+                 from <esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/time.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/newlib/platform_include/time.h:11,
+                 from <esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/sys/time.h:414,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/newlib/platform_include/sys/time.h:25,
+                 from <openvpn>/src/compat/compat.h:32:
+<esp32-package>/tools/esp-x32/2601/xtensa-esp-elf/include/stdlib.h:143:9: note: declared here
+  143 | void    qsort (void *__base, size_t __nmemb, size_t __size, __compar_fn_t _compar);
+      |         ^~~~~
+<openvpn>/src/openvpn/openssl_compat.h:114:33: error: passing argument 1 of 'cipher_kt_insecure' makes pointer from integer without a cast [-Wint-conversion]
+  114 | #define EVP_CIPHER_get0_name    EVP_CIPHER_name
+<openvpn>/src/openvpn/crypto_openssl.c:406:33: note: in expansion of macro 'EVP_CIPHER_get0_name'
+  406 |         if (!cipher_kt_insecure(EVP_CIPHER_get0_name(cipher_list.list[i])))
+      |                                 ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_backend.h:289:37: note: expected 'const char *' but argument is of type 'int'
+  289 | bool cipher_kt_insecure(const char *ciphername);
+      |                         ~~~~~~~~~~~~^~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:114:33: error: passing argument 1 of 'print_cipher' makes pointer from integer without a cast [-Wint-conversion]
+  114 | #define EVP_CIPHER_get0_name    EVP_CIPHER_name
+<openvpn>/src/openvpn/crypto_openssl.c:408:26: note: in expansion of macro 'EVP_CIPHER_get0_name'
+  408 |             print_cipher(EVP_CIPHER_get0_name(cipher_list.list[i]));
+      |                          ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto.h:615:31: note: expected 'const char *' but argument is of type 'int'
+  615 | void print_cipher(const char *cipher);
+      |                   ~~~~~~~~~~~~^~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:114:33: error: passing argument 1 of 'cipher_kt_insecure' makes pointer from integer without a cast [-Wint-conversion]
+  114 | #define EVP_CIPHER_get0_name    EVP_CIPHER_name
+<openvpn>/src/openvpn/crypto_openssl.c:416:32: note: in expansion of macro 'EVP_CIPHER_get0_name'
+  416 |         if (cipher_kt_insecure(EVP_CIPHER_get0_name(cipher_list.list[i])))
+      |                                ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_backend.h:289:37: note: expected 'const char *' but argument is of type 'int'
+  289 | bool cipher_kt_insecure(const char *ciphername);
+      |                         ~~~~~~~~~~~~^~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:114:33: error: passing argument 1 of 'print_cipher' makes pointer from integer without a cast [-Wint-conversion]
+  114 | #define EVP_CIPHER_get0_name    EVP_CIPHER_name
+<openvpn>/src/openvpn/crypto_openssl.c:418:26: note: in expansion of macro 'EVP_CIPHER_get0_name'
+  418 |             print_cipher(EVP_CIPHER_get0_name(cipher_list.list[i]));
+      |                          ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto.h:615:31: note: expected 'const char *' but argument is of type 'int'
+  615 | void print_cipher(const char *cipher);
+      |                   ~~~~~~~~~~~~^~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:425:14: error: unknown type name 'EVP_MD'
+  425 | print_digest(EVP_MD *digest, void *unused)
+      |              ^~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'show_available_digests':
+<openvpn>/src/openvpn/crypto_openssl.c:459:15: error: unknown type name 'EVP_MD'
+  459 |         const EVP_MD *digest = EVP_get_digestbynid(nid);
+      |               ^~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:459:32: error: implicit declaration of function 'EVP_get_digestbynid' [-Wimplicit-function-declaration]
+  459 |         const EVP_MD *digest = EVP_get_digestbynid(nid);
+      |                                ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:459:32: error: initialization of 'const int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/crypto_openssl.c:465:13: error: implicit declaration of function 'print_digest' [-Wimplicit-function-declaration]
+  465 |             print_digest((EVP_MD *)digest, NULL);
+      |             ^~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:465:27: error: 'EVP_MD' undeclared (first use in this function)
+  465 |             print_digest((EVP_MD *)digest, NULL);
+      |                           ^~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:465:35: error: expected expression before ')' token
+  465 |             print_digest((EVP_MD *)digest, NULL);
+      |                                   ^
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'crypto_pem_encode':
+<openvpn>/src/openvpn/crypto_openssl.c:500:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+  500 |     BIO *bio = BIO_new(BIO_s_mem());
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/crypto_openssl.c:500:16: error: implicit declaration of function 'BIO_new' [-Wimplicit-function-declaration]
+  500 |     BIO *bio = BIO_new(BIO_s_mem());
+      |                ^~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:500:24: error: implicit declaration of function 'BIO_s_mem' [-Wimplicit-function-declaration]
+  500 |     BIO *bio = BIO_new(BIO_s_mem());
+      |                        ^~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:500:16: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  500 |     BIO *bio = BIO_new(BIO_s_mem());
+      |                ^~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:501:18: error: implicit declaration of function 'PEM_write_bio' [-Wimplicit-function-declaration]
+  501 |     if (!bio || !PEM_write_bio(bio, name, "", BPTR(src), BLEN(src)))
+      |                  ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:507:5: error: unknown type name 'BUF_MEM'
+  507 |     BUF_MEM *bptr;
+      |     ^~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:508:5: error: implicit declaration of function 'BIO_get_mem_ptr' [-Wimplicit-function-declaration]
+  508 |     BIO_get_mem_ptr(bio, &bptr);
+      |     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:510:29: error: request for member 'length' in something not a structure or union
+  510 |     *dst = alloc_buf_gc(bptr->length, gc);
+      |                             ^~
+<openvpn>/src/openvpn/crypto_openssl.c:511:31: error: request for member 'data' in something not a structure or union
+  511 |     ASSERT(buf_write(dst, bptr->data, bptr->length));
+      |                               ^~
+<openvpn>/src/openvpn/error.h:222:15: note: in definition of macro 'ASSERT'
+  222 |         if (!(x))                                  \
+      |               ^
+<openvpn>/src/openvpn/crypto_openssl.c:511:43: error: request for member 'length' in something not a structure or union
+  511 |     ASSERT(buf_write(dst, bptr->data, bptr->length));
+      |                                           ^~
+<openvpn>/src/openvpn/error.h:222:15: note: in definition of macro 'ASSERT'
+  222 |         if (!(x))                                  \
+      |               ^
+<openvpn>/src/openvpn/crypto_openssl.c:515:10: error: implicit declaration of function 'BIO_free' [-Wimplicit-function-declaration]
+  515 |     if (!BIO_free(bio))
+      |          ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'crypto_pem_decode':
+<openvpn>/src/openvpn/crypto_openssl.c:528:5: error: unknown type name 'BIO'; did you mean 'BIT'?
+  528 |     BIO *bio = BIO_new_mem_buf((char *)BPTR(src), BLEN(src));
+      |     ^~~
+      |     BIT
+<openvpn>/src/openvpn/crypto_openssl.c:528:16: error: implicit declaration of function 'BIO_new_mem_buf' [-Wimplicit-function-declaration]
+  528 |     BIO *bio = BIO_new_mem_buf((char *)BPTR(src), BLEN(src));
+      |                ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:528:16: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/crypto_openssl.c:538:10: error: implicit declaration of function 'PEM_read_bio' [-Wimplicit-function-declaration]
+  538 |     if (!PEM_read_bio(bio, &name_read, &header_read, &data_read, &data_read_len))
+      |          ^~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:562:5: error: implicit declaration of function 'OPENSSL_free' [-Wimplicit-function-declaration]
+  562 |     OPENSSL_free(name_read);
+      |     ^~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:564:5: error: implicit declaration of function 'OPENSSL_cleanse' [-Wimplicit-function-declaration]
+  564 |     OPENSSL_cleanse(data_read, data_read_len);
+      |     ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'rand_bytes':
+<openvpn>/src/openvpn/crypto_openssl.c:586:23: error: implicit declaration of function 'RAND_bytes'; did you mean 'rand_bytes'? [-Wimplicit-function-declaration]
+  586 |     if (unlikely(1 != RAND_bytes(output, len)))
+      |                       ^~~~~~~~~~
+<openvpn>/src/openvpn/syshead.h:32:39: note: in definition of macro 'unlikely'
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |                                       ^
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_valid_reason':
+<openvpn>/src/openvpn/crypto_openssl.c:644:9: error: implicit declaration of function 'EVP_CIPHER_key_length' [-Wimplicit-function-declaration]
+  644 |     if (EVP_CIPHER_key_length(cipher) > MAX_CIPHER_KEY_LENGTH)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_kt_name':
+<openvpn>/src/openvpn/crypto_openssl.c:677:24: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  677 |     const char *name = EVP_CIPHER_name(cipher_kt);
+      |                        ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_kt_iv_size':
+<openvpn>/src/openvpn/crypto_openssl.c:695:18: error: implicit declaration of function 'EVP_CIPHER_iv_length'; did you mean 'EVP_CIPHER_fetch'? [-Wimplicit-function-declaration]
+  695 |     int ivsize = EVP_CIPHER_iv_length(cipher);
+      |                  ^~~~~~~~~~~~~~~~~~~~
+      |                  EVP_CIPHER_fetch
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_kt_block_size':
+<openvpn>/src/openvpn/crypto_openssl.c:719:22: error: implicit declaration of function 'EVP_CIPHER_block_size' [-Wimplicit-function-declaration]
+  719 |     int block_size = EVP_CIPHER_block_size(cipher);
+      |                      ^~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:721:15: error: assignment to 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  721 |     orig_name = EVP_CIPHER_name(cipher);
+      |               ^
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:785:22: error: unknown type name 'EVP_CIPHER'
+  785 | cipher_kt_mode(const EVP_CIPHER *cipher_kt)
+      |                      ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_kt_mode':
+<openvpn>/src/openvpn/crypto_openssl.c:788:12: error: implicit declaration of function 'EVP_CIPHER_mode'; did you mean 'EVP_CIPHER_free'? [-Wimplicit-function-declaration]
+  788 |     return EVP_CIPHER_mode(cipher_kt);
+      |            ^~~~~~~~~~~~~~~
+      |            EVP_CIPHER_free
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_kt_mode_cbc':
+<openvpn>/src/openvpn/crypto_openssl.h:78:26: error: 'EVP_CIPH_CBC_MODE' undeclared (first use in this function)
+   78 | #define OPENVPN_MODE_CBC EVP_CIPH_CBC_MODE
+      |                          ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:797:46: note: in expansion of macro 'OPENVPN_MODE_CBC'
+  797 |                && (cipher_kt_mode(cipher) == OPENVPN_MODE_CBC
+      |                                              ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:802:25: error: implicit declaration of function 'EVP_CIPHER_flags'; did you mean 'EVP_CIPHER_free'? [-Wimplicit-function-declaration]
+  802 |                    && !(EVP_CIPHER_flags(cipher) & EVP_CIPH_FLAG_AEAD_CIPHER)
+      |                         ^~~~~~~~~~~~~~~~
+      |                         EVP_CIPHER_free
+<openvpn>/src/openvpn/crypto_openssl.c:802:52: error: 'EVP_CIPH_FLAG_AEAD_CIPHER' undeclared (first use in this function)
+  802 |                    && !(EVP_CIPHER_flags(cipher) & EVP_CIPH_FLAG_AEAD_CIPHER)
+      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_kt_mode_ofb_cfb':
+<openvpn>/src/openvpn/crypto_openssl.h:81:26: error: 'EVP_CIPH_OFB_MODE' undeclared (first use in this function)
+   81 | #define OPENVPN_MODE_OFB EVP_CIPH_OFB_MODE
+      |                          ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:813:50: note: in expansion of macro 'OPENVPN_MODE_OFB'
+  813 |                    && (cipher_kt_mode(cipher) == OPENVPN_MODE_OFB
+      |                                                  ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.h:84:26: error: 'EVP_CIPH_CFB_MODE' undeclared (first use in this function)
+   84 | #define OPENVPN_MODE_CFB EVP_CIPH_CFB_MODE
+      |                          ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:814:53: note: in expansion of macro 'OPENVPN_MODE_CFB'
+  814 |                        || cipher_kt_mode(cipher) == OPENVPN_MODE_CFB)
+      |                                                     ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:816:52: error: 'EVP_CIPH_FLAG_AEAD_CIPHER' undeclared (first use in this function)
+  816 |                    && !(EVP_CIPHER_flags(cipher) & EVP_CIPH_FLAG_AEAD_CIPHER);
+      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_kt_mode_aead':
+<openvpn>/src/openvpn/crypto_openssl.h:87:26: error: 'EVP_CIPH_GCM_MODE' undeclared (first use in this function)
+   87 | #define OPENVPN_MODE_GCM EVP_CIPH_GCM_MODE
+      |                          ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:829:40: note: in expansion of macro 'OPENVPN_MODE_GCM'
+  829 |         if (EVP_CIPHER_mode(cipher) == OPENVPN_MODE_GCM)
+      |                                        ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_ctx_new':
+<openvpn>/src/openvpn/crypto_openssl.c:856:5: error: unknown type name 'EVP_CIPHER_CTX'
+  856 |     EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
+      |     ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:856:27: error: implicit declaration of function 'EVP_CIPHER_CTX_new'; did you mean 'EVP_CIPHER_free'? [-Wimplicit-function-declaration]
+  856 |     EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
+      |                           ^~~~~~~~~~~~~~~~~~
+      |                           EVP_CIPHER_free
+<openvpn>/src/openvpn/crypto_openssl.c:856:27: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:862:17: error: unknown type name 'EVP_CIPHER_CTX'
+  862 | cipher_ctx_free(EVP_CIPHER_CTX *ctx)
+      |                 ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:868:17: error: unknown type name 'EVP_CIPHER_CTX'
+  868 | cipher_ctx_init(EVP_CIPHER_CTX *ctx, const uint8_t *key, const char *ciphername,
+      |                 ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:886:28: error: unknown type name 'EVP_CIPHER_CTX'
+  886 | cipher_ctx_iv_length(const EVP_CIPHER_CTX *ctx)
+      |                            ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_ctx_iv_length':
+<openvpn>/src/openvpn/crypto_openssl.c:888:12: error: implicit declaration of function 'EVP_CIPHER_CTX_iv_length'; did you mean 'cipher_ctx_iv_length'? [-Wimplicit-function-declaration]
+  888 |     return EVP_CIPHER_CTX_iv_length(ctx);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+      |            cipher_ctx_iv_length
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:892:20: error: unknown type name 'EVP_CIPHER_CTX'
+  892 | cipher_ctx_get_tag(EVP_CIPHER_CTX *ctx, uint8_t *tag_buf, int tag_size)
+      |                    ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:898:29: error: unknown type name 'EVP_CIPHER_CTX'
+  898 | cipher_ctx_block_size(const EVP_CIPHER_CTX *ctx)
+      |                             ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_ctx_block_size':
+<openvpn>/src/openvpn/crypto_openssl.c:900:12: error: implicit declaration of function 'EVP_CIPHER_CTX_block_size'; did you mean 'EVP_CIPHER_CTX_get_mode'? [-Wimplicit-function-declaration]
+  900 |     return EVP_CIPHER_CTX_block_size(ctx);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |            EVP_CIPHER_CTX_get_mode
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:904:23: error: unknown type name 'EVP_CIPHER_CTX'
+  904 | cipher_ctx_mode(const EVP_CIPHER_CTX *ctx)
+      |                       ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_ctx_mode':
+<openvpn>/src/openvpn/crypto_openssl.c:906:12: error: implicit declaration of function 'EVP_CIPHER_CTX_mode'; did you mean 'EVP_CIPHER_CTX_get_mode'? [-Wimplicit-function-declaration]
+  906 |     return EVP_CIPHER_CTX_mode(ctx);
+      |            ^~~~~~~~~~~~~~~~~~~
+      |            EVP_CIPHER_CTX_get_mode
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_ctx_mode_cbc':
+<openvpn>/src/openvpn/crypto_openssl.c:917:27: error: implicit declaration of function 'EVP_CIPHER_CTX_flags' [-Wimplicit-function-declaration]
+  917 |     unsigned long flags = EVP_CIPHER_CTX_flags(ctx);
+      |                           ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:920:20: error: 'EVP_CIPH_CBC_MODE' undeclared (first use in this function)
+  920 |     return mode == EVP_CIPH_CBC_MODE
+      |                    ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:925:25: error: 'EVP_CIPH_FLAG_AEAD_CIPHER' undeclared (first use in this function)
+  925 |            && !(flags & EVP_CIPH_FLAG_AEAD_CIPHER);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_ctx_mode_ofb_cfb':
+<openvpn>/src/openvpn/crypto_openssl.c:938:21: error: 'EVP_CIPH_OFB_MODE' undeclared (first use in this function)
+  938 |     return (mode == EVP_CIPH_OFB_MODE || mode == EVP_CIPH_CFB_MODE)
+      |                     ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:938:50: error: 'EVP_CIPH_CFB_MODE' undeclared (first use in this function)
+  938 |     return (mode == EVP_CIPH_OFB_MODE || mode == EVP_CIPH_CFB_MODE)
+      |                                                  ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:940:45: error: 'EVP_CIPH_FLAG_AEAD_CIPHER' undeclared (first use in this function)
+  940 |            && !(EVP_CIPHER_CTX_flags(ctx) & EVP_CIPH_FLAG_AEAD_CIPHER);
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'cipher_ctx_mode_aead':
+<openvpn>/src/openvpn/crypto_openssl.c:949:21: error: 'EVP_CIPH_FLAG_AEAD_CIPHER' undeclared (first use in this function)
+  949 |         if (flags & EVP_CIPH_FLAG_AEAD_CIPHER)
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:967:18: error: unknown type name 'EVP_CIPHER_CTX'
+  967 | cipher_ctx_reset(EVP_CIPHER_CTX *ctx, const uint8_t *iv_buf)
+      |                  ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:973:22: error: unknown type name 'EVP_CIPHER_CTX'
+  973 | cipher_ctx_update_ad(EVP_CIPHER_CTX *ctx, const uint8_t *src, int src_len)
+      |                      ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:984:19: error: unknown type name 'EVP_CIPHER_CTX'
+  984 | cipher_ctx_update(EVP_CIPHER_CTX *ctx, uint8_t *dst, int *dst_len, uint8_t *src, int src_len)
+      |                   ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:994:18: error: unknown type name 'EVP_CIPHER_CTX'
+  994 | cipher_ctx_final(EVP_CIPHER_CTX *ctx, uint8_t *dst, int *dst_len)
+      |                  ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1000:28: error: unknown type name 'EVP_CIPHER_CTX'
+ 1000 | cipher_ctx_final_check_tag(EVP_CIPHER_CTX *ctx, uint8_t *dst, int *dst_len, uint8_t *tag,
+      |                            ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'md_get':
+<openvpn>/src/openvpn/crypto_openssl.c:1029:9: error: implicit declaration of function 'EVP_MD_size'; did you mean 'EVP_MD_free'? [-Wimplicit-function-declaration]
+ 1029 |     if (EVP_MD_size(md) > MAX_HMAC_KEY_LENGTH)
+      |         ^~~~~~~~~~~
+      |         EVP_MD_free
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'md_kt_name':
+<openvpn>/src/openvpn/openssl_compat.h:113:33: error: implicit declaration of function 'EVP_MD_name'; did you mean 'EVP_MD_free'? [-Wimplicit-function-declaration]
+  113 | #define EVP_MD_get0_name        EVP_MD_name
+      |                                 ^~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1081:24: note: in expansion of macro 'EVP_MD_get0_name'
+ 1081 |     const char *name = EVP_MD_get0_name(kt);
+      |                        ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/openssl_compat.h:113:33: error: initialization of 'const char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  113 | #define EVP_MD_get0_name        EVP_MD_name
+      |                                 ^~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1081:24: note: in expansion of macro 'EVP_MD_get0_name'
+ 1081 |     const char *name = EVP_MD_get0_name(kt);
+      |                        ^~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'md_full':
+<openvpn>/src/openvpn/crypto_openssl.c:1123:15: error: implicit declaration of function 'EVP_Digest' [-Wimplicit-function-declaration]
+ 1123 |     int ret = EVP_Digest(src, src_len, dst, &in_md_len, kt, NULL);
+      |               ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:1128:1: error: unknown type name 'EVP_MD_CTX'
+ 1128 | EVP_MD_CTX *
+      | ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'md_ctx_new':
+<openvpn>/src/openvpn/crypto_openssl.c:1131:5: error: unknown type name 'EVP_MD_CTX'
+ 1131 |     EVP_MD_CTX *ctx = EVP_MD_CTX_new();
+      |     ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1131:23: error: implicit declaration of function 'EVP_MD_CTX_new' [-Wimplicit-function-declaration]
+ 1131 |     EVP_MD_CTX *ctx = EVP_MD_CTX_new();
+      |                       ^~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1131:23: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:1137:13: error: unknown type name 'EVP_MD_CTX'
+ 1137 | md_ctx_free(EVP_MD_CTX *ctx)
+      |             ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1143:13: error: unknown type name 'EVP_MD_CTX'
+ 1143 | md_ctx_init(EVP_MD_CTX *ctx, const char *mdname)
+      |             ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1157:16: error: unknown type name 'EVP_MD_CTX'
+ 1157 | md_ctx_cleanup(EVP_MD_CTX *ctx)
+      |                ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1163:19: error: unknown type name 'EVP_MD_CTX'
+ 1163 | md_ctx_size(const EVP_MD_CTX *ctx)
+      |                   ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'md_ctx_size':
+<openvpn>/src/openvpn/crypto_openssl.c:1165:12: error: implicit declaration of function 'EVP_MD_CTX_size' [-Wimplicit-function-declaration]
+ 1165 |     return EVP_MD_CTX_size(ctx);
+      |            ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:1169:15: error: unknown type name 'EVP_MD_CTX'
+ 1169 | md_ctx_update(EVP_MD_CTX *ctx, const uint8_t *src, size_t src_len)
+      |               ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1175:14: error: unknown type name 'EVP_MD_CTX'
+ 1175 | md_ctx_final(EVP_MD_CTX *ctx, uint8_t *dst)
+      |              ^~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1189:1: error: unknown type name 'HMAC_CTX'
+ 1189 | HMAC_CTX *
+      | ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'hmac_ctx_new':
+<openvpn>/src/openvpn/crypto_openssl.c:1192:5: error: unknown type name 'HMAC_CTX'
+ 1192 |     HMAC_CTX *ctx = HMAC_CTX_new();
+      |     ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1192:21: error: implicit declaration of function 'HMAC_CTX_new'; did you mean 'hmac_ctx_new'? [-Wimplicit-function-declaration]
+ 1192 |     HMAC_CTX *ctx = HMAC_CTX_new();
+      |                     ^~~~~~~~~~~~
+      |                     hmac_ctx_new
+<openvpn>/src/openvpn/crypto_openssl.c:1192:21: error: initialization of 'int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<openvpn>/src/openvpn/crypto_openssl.c: At top level:
+<openvpn>/src/openvpn/crypto_openssl.c:1198:15: error: unknown type name 'HMAC_CTX'
+ 1198 | hmac_ctx_free(HMAC_CTX *ctx)
+      |               ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1204:15: error: unknown type name 'HMAC_CTX'
+ 1204 | hmac_ctx_init(HMAC_CTX *ctx, const uint8_t *key, const char *mdname)
+      |               ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1221:18: error: unknown type name 'HMAC_CTX'
+ 1221 | hmac_ctx_cleanup(HMAC_CTX *ctx)
+      |                  ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1232:15: error: unknown type name 'HMAC_CTX'
+ 1232 | hmac_ctx_size(HMAC_CTX *ctx)
+      |               ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1242:16: error: unknown type name 'HMAC_CTX'
+ 1242 | hmac_ctx_reset(HMAC_CTX *ctx)
+      |                ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1251:17: error: unknown type name 'HMAC_CTX'
+ 1251 | hmac_ctx_update(HMAC_CTX *ctx, const uint8_t *src, int src_len)
+      |                 ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1257:16: error: unknown type name 'HMAC_CTX'
+ 1257 | hmac_ctx_final(HMAC_CTX *ctx, uint8_t *dst)
+      |                ^~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'memcmp_constant_time':
+<openvpn>/src/openvpn/crypto_openssl.c:1362:12: error: implicit declaration of function 'CRYPTO_memcmp' [-Wimplicit-function-declaration]
+ 1362 |     return CRYPTO_memcmp(a, b, size);
+      |            ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c: In function 'ssl_tls1_PRF':
+<openvpn>/src/openvpn/crypto_openssl.c:1433:5: error: unknown type name 'EVP_PKEY_CTX'
+ 1433 |     EVP_PKEY_CTX *pctx = EVP_PKEY_CTX_new_id(EVP_PKEY_TLS1_PRF, NULL);
+      |     ^~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1433:26: error: implicit declaration of function 'EVP_PKEY_CTX_new_id' [-Wimplicit-function-declaration]
+ 1433 |     EVP_PKEY_CTX *pctx = EVP_PKEY_CTX_new_id(EVP_PKEY_TLS1_PRF, NULL);
+      |                          ^~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1433:46: error: 'EVP_PKEY_TLS1_PRF' undeclared (first use in this function)
+ 1433 |     EVP_PKEY_CTX *pctx = EVP_PKEY_CTX_new_id(EVP_PKEY_TLS1_PRF, NULL);
+      |                                              ^~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1440:10: error: implicit declaration of function 'EVP_PKEY_derive_init' [-Wimplicit-function-declaration]
+ 1440 |     if (!EVP_PKEY_derive_init(pctx))
+      |          ^~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1445:10: error: implicit declaration of function 'EVP_PKEY_CTX_set_tls1_prf_md' [-Wimplicit-function-declaration]
+ 1445 |     if (!EVP_PKEY_CTX_set_tls1_prf_md(pctx, EVP_md5_sha1()))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1445:45: error: implicit declaration of function 'EVP_md5_sha1' [-Wimplicit-function-declaration]
+ 1445 |     if (!EVP_PKEY_CTX_set_tls1_prf_md(pctx, EVP_md5_sha1()))
+      |                                             ^~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1450:10: error: implicit declaration of function 'EVP_PKEY_CTX_set1_tls1_prf_secret' [-Wimplicit-function-declaration]
+ 1450 |     if (!EVP_PKEY_CTX_set1_tls1_prf_secret(pctx, secret, secret_len))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1455:10: error: implicit declaration of function 'EVP_PKEY_CTX_add1_tls1_prf_seed' [-Wimplicit-function-declaration]
+ 1455 |     if (!EVP_PKEY_CTX_add1_tls1_prf_seed(pctx, seed, seed_len))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1461:10: error: implicit declaration of function 'EVP_PKEY_derive' [-Wimplicit-function-declaration]
+ 1461 |     if (!EVP_PKEY_derive(pctx, output, &out_len))
+      |          ^~~~~~~~~~~~~~~
+<openvpn>/src/openvpn/crypto_openssl.c:1471:5: error: implicit declaration of function 'EVP_PKEY_CTX_free' [-Wimplicit-function-declaration]
+ 1471 |     EVP_PKEY_CTX_free(pctx);
+      |     ^~~~~~~~~~~~~~~~~

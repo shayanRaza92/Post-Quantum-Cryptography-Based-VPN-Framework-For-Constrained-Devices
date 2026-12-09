@@ -1,0 +1,97 @@
+In file included from <openvpn>/src/openvpn/route.c:33:
+<openvpn>/src/openvpn/syshead.h:31:9: warning: "likely" redefined
+   31 | #define likely(x)   __builtin_expect((x), 1)
+      |         ^~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h:13,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_intr_alloc.h:12,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_cpu.h:21,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:11,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <openvpn>/src/compat/compat.h:36,
+                 from <openvpn>/src/openvpn/syshead.h:26:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:28:9: note: this is the location of the previous definition
+   28 | #define likely(x)      (x)
+      |         ^~~~~~
+<openvpn>/src/openvpn/syshead.h:32:9: warning: "unlikely" redefined
+   32 | #define unlikely(x) __builtin_expect((x), 0)
+      |         ^~~~~~~~
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h:31:9: note: this is the location of the previous definition
+   31 | #define unlikely(x)    (x)
+      |         ^~~~~~~~
+In file included from <openvpn>/src/openvpn/socket.h:37,
+                 from <openvpn>/src/openvpn/route.c:39:
+<openvpn>/src/openvpn/socket_util.h:62:28: error: field 'in6' has incomplete type
+   62 |         struct in6_pktinfo in6;
+      |                            ^~~
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_defined_ipi':
+<openvpn>/src/openvpn/socket_util.h:286:31: error: 'const struct in_pktinfo' has no member named 'ipi_spec_dst'
+  286 |             return lsa->pi.in4.ipi_spec_dst.s_addr != 0;
+      |                               ^
+<openvpn>/src/openvpn/socket_util.h: In function 'addr_match':
+<openvpn>/src/openvpn/socket_util.h:342:20: error: implicit declaration of function 'IN6_ARE_ADDR_EQUAL'; did you mean 'OPENVPN_IN6_ARE_ADDR_EQUAL'? [-Wimplicit-function-declaration]
+  342 |             return IN6_ARE_ADDR_EQUAL(&a1->addr.in6.sin6_addr, &a2->addr.in6.sin6_addr);
+      |                    ^~~~~~~~~~~~~~~~~~
+      |                    OPENVPN_IN6_ARE_ADDR_EQUAL
+<openvpn>/src/openvpn/route.c: In function 'get_default_gateway':
+<openvpn>/src/openvpn/route.c:3152:23: error: storage size of 'ifc' isn't known
+ 3152 |         struct ifconf ifc;
+      |                       ^~~
+<openvpn>/src/openvpn/route.c:3162:23: error: 'SIOCGIFCONF' undeclared (first use in this function)
+ 3162 |         if (ioctl(sd, SIOCGIFCONF, &ifc) < 0)
+      |                       ^~~~~~~~~~~
+<openvpn>/src/openvpn/route.c:3162:23: note: each undeclared identifier is reported only once for each function it appears in
+<openvpn>/src/openvpn/route.c:3172:20: error: 'struct ifreq' has no member named 'ifr_addr'
+ 3172 |             if (ifr->ifr_addr.sa_family == AF_INET)
+      |                    ^~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/arch.h:48,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/debug.h:40,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:52:
+<openvpn>/src/openvpn/route.c:3175:57: error: 'struct ifreq' has no member named 'ifr_addr'
+ 3175 |                 addr = ntohl(((struct sockaddr_in *)&ifr->ifr_addr)->sin_addr.s_addr);
+      |                                                         ^~
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/arch/cc.h:38:36: note: in definition of macro 'ntohl'
+   38 | #define ntohl(x) __builtin_bswap32(x)
+      |                                    ^
+<openvpn>/src/openvpn/route.c:3181:31: error: 'SIOCGIFFLAGS' undeclared (first use in this function)
+ 3181 |                 if (ioctl(sd, SIOCGIFFLAGS, &ifreq) < 0)
+      |                               ^~~~~~~~~~~~
+<openvpn>/src/openvpn/route.c:3185:28: error: 'struct ifreq' has no member named 'ifr_flags'
+ 3185 |                 if (!(ifreq.ifr_flags & IFF_UP))
+      |                            ^
+<openvpn>/src/openvpn/route.c:3185:41: error: 'IFF_UP' undeclared (first use in this function)
+ 3185 |                 if (!(ifreq.ifr_flags & IFF_UP))
+      |                                         ^~~~~~
+<openvpn>/src/openvpn/route.c:3213:35: error: 'SIOCGIFNETMASK' undeclared (first use in this function); did you mean 'SIG_SETMASK'?
+ 3213 |                     if (ioctl(sd, SIOCGIFNETMASK, &ifreq) < 0)
+      |                                   ^~~~~~~~~~~~~~
+      |                                   SIG_SETMASK
+<openvpn>/src/openvpn/route.c:3217:66: error: 'struct ifreq' has no member named 'ifr_addr'
+ 3217 |                     netmask = ntohl(((struct sockaddr_in *)&ifreq.ifr_addr)->sin_addr.s_addr);
+      |                                                                  ^
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/arch/cc.h:38:36: note: in definition of macro 'ntohl'
+   38 | #define ntohl(x) __builtin_bswap32(x)
+      |                                    ^
+<openvpn>/src/openvpn/route.c:3235:30: error: 'struct ifreq' has no member named 'ifr_hwaddr'
+ 3235 |                 memset(&ifreq.ifr_hwaddr, 0, sizeof(struct sockaddr));
+      |                              ^
+<openvpn>/src/openvpn/route.c:3236:31: error: 'SIOCGIFHWADDR' undeclared (first use in this function)
+ 3236 |                 if (ioctl(sd, SIOCGIFHWADDR, &ifreq) < 0)
+      |                               ^~~~~~~~~~~~~
+<openvpn>/src/openvpn/route.c:3241:43: error: 'struct ifreq' has no member named 'ifr_hwaddr'
+ 3241 |                 memcpy(rgi->hwaddr, &ifreq.ifr_hwaddr.sa_data, 6);
+      |                                           ^
+<openvpn>/src/openvpn/route.c: At top level:
+<openvpn>/src/openvpn/route.c:3264:21: error: field 'nh' has incomplete type
+ 3264 |     struct nlmsghdr nh;
+      |                     ^~
+<openvpn>/src/openvpn/route.c:3265:18: error: field 'rtm' has incomplete type
+ 3265 |     struct rtmsg rtm;
+      |                  ^~~

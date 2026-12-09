@@ -1,0 +1,3 @@
+build,sketch,benchmark_mode,arduino_esp32_core,bin_bytes,firmware_bytes
+classical,Non_PQC_VPN/esp32_client,1,?,1045920,1045888
+pqc,PQC_VPN/esp32_client,1,?,1058256,1058224

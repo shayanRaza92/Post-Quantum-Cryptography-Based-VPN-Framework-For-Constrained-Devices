@@ -29,6 +29,10 @@ build/
 
 # Keep the raw benchmark logs: every result is worked out from them
 !Benchmarking/**/results/**/*.log
+!Benchmarking/7_strongswan/esp32_compile_attempt/**/logs/*.log
+!Benchmarking/7_strongswan/esp32_compile_attempt/arduino_ide_attempt/*.log
+!Benchmarking/8_openvpn/esp32_compile_attempt/**/logs/*.log
+!Benchmarking/8_openvpn/esp32_compile_attempt/arduino_ide_attempt/*.log
 
 # Python virtual environments
 .venv/

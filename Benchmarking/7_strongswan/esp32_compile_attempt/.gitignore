@@ -2,3 +2,7 @@
 _shim_headers/
 _config_esp32.h
 _errt_rename.h
+# full source tree made by get_strongswan_source.sh (~55 MB)
+strongswan-6.1.0/
+# copy of strongSwan's libstrongswan made by arduino_ide_attempt/prepare_sketch.py (regenerable)
+arduino_ide_attempt/strongswan_on_arduino/src/

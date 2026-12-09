@@ -1,0 +1,29 @@
+In file included from <strongswan>/src/libstrongswan/library.h:102,
+                 from <strongswan>/src/libcharon/sa/ike_sa.h:36,
+                 from <strongswan>/src/libcharon/attributes/attribute_provider.h:25,
+                 from <strongswan>/src/libcharon/attributes/attribute_manager.h:25,
+                 from <strongswan>/src/libcharon/daemon.h:181,
+                 from <strongswan>/src/libcharon/daemon.c:52:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+<strongswan>/src/libcharon/daemon.c: In function 'handle_syslog_identifier':
+<strongswan>/src/libcharon/daemon.c:335:25: error: implicit declaration of function 'closelog'; did you mean 'closefrom'? [-Wimplicit-function-declaration]
+  335 |                         closelog();
+      |                         ^~~~~~~~
+      |                         closefrom
+<strongswan>/src/libcharon/daemon.c:337:25: error: implicit declaration of function 'openlog' [-Wimplicit-function-declaration]
+  337 |                         openlog(this->syslog_identifier, 0, 0);
+      |                         ^~~~~~~
+<strongswan>/src/libcharon/daemon.c: In function 'get_syslog_facility':
+<strongswan>/src/libcharon/daemon.c:357:24: error: 'LOG_DAEMON' undeclared (first use in this function)
+  357 |                 return LOG_DAEMON;
+      |                        ^~~~~~~~~~
+<strongswan>/src/libcharon/daemon.c:357:24: note: each undeclared identifier is reported only once for each function it appears in
+<strongswan>/src/libcharon/daemon.c:64:22: error: 'LOG_AUTH' undeclared (first use in this function)
+   64 | #define LOG_AUTHPRIV LOG_AUTH
+      |                      ^~~~~~~~
+<strongswan>/src/libcharon/daemon.c:361:24: note: in expansion of macro 'LOG_AUTHPRIV'
+  361 |                 return LOG_AUTHPRIV;
+      |                        ^~~~~~~~~~~~

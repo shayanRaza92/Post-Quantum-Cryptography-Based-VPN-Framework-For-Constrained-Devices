@@ -1,0 +1,4 @@
+<strongswan>/src/charon/charon.c:25:10: fatal error: sys/utsname.h: No such file or directory
+   25 | #include <sys/utsname.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.

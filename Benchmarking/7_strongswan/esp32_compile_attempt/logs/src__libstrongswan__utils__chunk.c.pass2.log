@@ -1,0 +1,49 @@
+In file included from <strongswan>/src/libstrongswan/utils/chunk.h:35,
+                 from <strongswan>/src/libstrongswan/utils/chunk.c:32:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from <strongswan>/src/libstrongswan/utils/utils.h:51:
+<strongswan>/src/libstrongswan/utils/utils/types.h:68:21: error: conflicting types for 'err_t'; have 'const char *'
+   68 | typedef const char *err_t;
+      |                     ^~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/netif.h:44,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <strongswan>/src/libstrongswan/utils/utils.h:43:
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/err.h:96:14: note: previous declaration of 'err_t' with type 'err_t' {aka 'signed char'}
+   96 | typedef s8_t err_t;
+      |              ^~~~~
+<strongswan>/src/libstrongswan/utils/chunk.c: In function 'chunk_map':
+<strongswan>/src/libstrongswan/utils/chunk.c:375:30: error: implicit declaration of function 'mmap' [-Wimplicit-function-declaration]
+  375 |                 chunk->map = mmap(NULL, chunk->len, PROT_READ | PROT_WRITE,
+      |                              ^~~~
+<strongswan>/src/libstrongswan/utils/chunk.c:375:53: error: 'PROT_READ' undeclared (first use in this function); did you mean 'REG_READ'?
+  375 |                 chunk->map = mmap(NULL, chunk->len, PROT_READ | PROT_WRITE,
+      |                                                     ^~~~~~~~~
+      |                                                     REG_READ
+<strongswan>/src/libstrongswan/utils/chunk.c:375:53: note: each undeclared identifier is reported only once for each function it appears in
+<strongswan>/src/libstrongswan/utils/chunk.c:375:65: error: 'PROT_WRITE' undeclared (first use in this function); did you mean 'REG_WRITE'?
+  375 |                 chunk->map = mmap(NULL, chunk->len, PROT_READ | PROT_WRITE,
+      |                                                                 ^~~~~~~~~~
+      |                                                                 REG_WRITE
+<strongswan>/src/libstrongswan/utils/chunk.c:376:56: error: 'MAP_SHARED' undeclared (first use in this function)
+  376 |                                                   wr ? MAP_SHARED : MAP_PRIVATE, chunk->fd, 0);
+      |                                                        ^~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/chunk.c:376:69: error: 'MAP_PRIVATE' undeclared (first use in this function)
+  376 |                                                   wr ? MAP_SHARED : MAP_PRIVATE, chunk->fd, 0);
+      |                                                                     ^~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/chunk.c:377:35: error: 'MAP_FAILED' undeclared (first use in this function); did you mean 'FAILED'?
+  377 |                 if (chunk->map == MAP_FAILED)
+      |                                   ^~~~~~~~~~
+      |                                   FAILED
+<strongswan>/src/libstrongswan/utils/chunk.c: In function 'chunk_unmap_internal':
+<strongswan>/src/libstrongswan/utils/chunk.c:411:41: error: 'MAP_FAILED' undeclared (first use in this function); did you mean 'FAILED'?
+  411 |         if (chunk->map && chunk->map != MAP_FAILED)
+      |                                         ^~~~~~~~~~
+      |                                         FAILED
+<strongswan>/src/libstrongswan/utils/chunk.c:417:23: error: implicit declaration of function 'munmap' [-Wimplicit-function-declaration]
+  417 |                 ret = munmap(chunk->map, chunk->len) == 0;
+      |                       ^~~~~~

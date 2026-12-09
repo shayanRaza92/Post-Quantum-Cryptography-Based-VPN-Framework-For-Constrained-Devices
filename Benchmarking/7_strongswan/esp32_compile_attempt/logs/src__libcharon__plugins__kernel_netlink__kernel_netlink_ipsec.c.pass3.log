@@ -1,0 +1,1443 @@
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:43:9: warning: "_GNU_SOURCE" redefined
+   43 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from <strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:65:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_shared.h:39:25: error: field 'hdr' has incomplete type
+   39 |         struct nlmsghdr hdr;
+      |                         ^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_shared.h:41:40: error: 'RTA_ALIGNTO' undeclared here (not in a function)
+   41 | } netlink_buf_t __attribute__((aligned(RTA_ALIGNTO)));
+      |                                        ^~~~~~~~~~~
+In file included from <strongswan>/src/libstrongswan/utils/utils.h:52,
+                 from <strongswan>/src/libstrongswan/networking/host.h:28,
+                 from <strongswan>/src/libcharon/kernel/kernel_ipsec.h:39,
+                 from <strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.h:25,
+                 from <strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:64:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:142:22: error: 'XFRM_MSG_NEWSA' undeclared here (not in a function)
+  142 | ENUM(xfrm_msg_names, XFRM_MSG_NEWSA, __XFRM_MSG_MAX,
+      |                      ^~~~~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/enum.h:83:42: note: in definition of macro 'ENUM_BEGIN'
+   83 |         static enum_name_t name##last = {first, last + \
+      |                                          ^~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:142:1: note: in expansion of macro 'ENUM'
+  142 | ENUM(xfrm_msg_names, XFRM_MSG_NEWSA, __XFRM_MSG_MAX,
+      | ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:142:38: error: '__XFRM_MSG_MAX' undeclared here (not in a function)
+  142 | ENUM(xfrm_msg_names, XFRM_MSG_NEWSA, __XFRM_MSG_MAX,
+      |                                      ^~~~~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/enum.h:83:49: note: in definition of macro 'ENUM_BEGIN'
+   83 |         static enum_name_t name##last = {first, last + \
+      |                                                 ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:142:1: note: in expansion of macro 'ENUM'
+  142 | ENUM(xfrm_msg_names, XFRM_MSG_NEWSA, __XFRM_MSG_MAX,
+      | ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:172:28: error: 'XFRMA_UNSPEC' undeclared here (not in a function); did you mean 'PF_UNSPEC'?
+  172 | ENUM(xfrm_attr_type_names, XFRMA_UNSPEC, __XFRMA_MAX,
+      |                            ^~~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/enum.h:83:42: note: in definition of macro 'ENUM_BEGIN'
+   83 |         static enum_name_t name##last = {first, last + \
+      |                                          ^~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:172:1: note: in expansion of macro 'ENUM'
+  172 | ENUM(xfrm_attr_type_names, XFRMA_UNSPEC, __XFRMA_MAX,
+      | ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:172:42: error: '__XFRMA_MAX' undeclared here (not in a function)
+  172 | ENUM(xfrm_attr_type_names, XFRMA_UNSPEC, __XFRMA_MAX,
+      |                                          ^~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/enum.h:83:49: note: in definition of macro 'ENUM_BEGIN'
+   83 |         static enum_name_t name##last = {first, last + \
+      |                                                 ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:172:1: note: in expansion of macro 'ENUM'
+  172 | ENUM(xfrm_attr_type_names, XFRMA_UNSPEC, __XFRMA_MAX,
+      | ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:656:30: error: field 'sel' has incomplete type
+  656 |         struct xfrm_selector sel;
+      |                              ^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'policy_equals':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:725:57: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_selector'
+  725 |         return memeq(&key->sel, &other_key->sel, sizeof(struct xfrm_selector)) &&
+      |                                                         ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'mode2kernel':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:804:32: error: 'XFRM_MODE_TRANSPORT' undeclared (first use in this function); did you mean 'MODE_TRANSPORT'?
+  804 |                         return XFRM_MODE_TRANSPORT;
+      |                                ^~~~~~~~~~~~~~~~~~~
+      |                                MODE_TRANSPORT
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:804:32: note: each undeclared identifier is reported only once for each function it appears in
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:806:32: error: 'XFRM_MODE_TUNNEL' undeclared (first use in this function); did you mean 'MODE_TUNNEL'?
+  806 |                         return XFRM_MODE_TUNNEL;
+      |                                ^~~~~~~~~~~~~~~~
+      |                                MODE_TUNNEL
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:808:32: error: 'XFRM_MODE_BEET' undeclared (first use in this function); did you mean 'MODE_BEET'?
+  808 |                         return XFRM_MODE_BEET;
+      |                                ^~~~~~~~~~~~~~
+      |                                MODE_BEET
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:810:32: error: 'XFRM_MODE_IPTFS' undeclared (first use in this function); did you mean 'MODE_IPTFS'?
+  810 |                         return XFRM_MODE_IPTFS;
+      |                                ^~~~~~~~~~~~~~~
+      |                                MODE_IPTFS
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: At top level:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:819:37: error: unknown type name 'xfrm_address_t'
+  819 | static void host2xfrm(host_t *host, xfrm_address_t *xfrm)
+      |                                     ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:828:38: error: unknown type name 'xfrm_address_t'
+  828 | static host_t* xfrm2host(int family, xfrm_address_t *xfrm, uint16_t port)
+      |                                      ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:850:43: error: unknown type name 'xfrm_address_t'
+  850 |                                           xfrm_address_t *net, uint8_t *mask)
+      |                                           ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:903:29: error: return type is an incomplete type
+  903 | static struct xfrm_selector ts2selector(traffic_selector_t *src,
+      |                             ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'ts2selector':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:907:30: error: storage size of 'sel' isn't known
+  907 |         struct xfrm_selector sel;
+      |                              ^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:914:9: error: implicit declaration of function 'ts2subnet' [-Wimplicit-function-declaration]
+  914 |         ts2subnet(dst, &sel.daddr, &sel.prefixlen_d);
+      |         ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:932:16: error: 'return' with a value, in function returning void [-Wreturn-mismatch]
+  932 |         return sel;
+      |                ^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:903:29: note: declared here
+  903 | static struct xfrm_selector ts2selector(traffic_selector_t *src,
+      |                             ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'selector2ts':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:947:37: error: invalid use of undefined type 'struct xfrm_selector'
+  947 |                 addr = (u_char*)&sel->saddr;
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:948:32: error: invalid use of undefined type 'struct xfrm_selector'
+  948 |                 prefixlen = sel->prefixlen_s;
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:949:24: error: invalid use of undefined type 'struct xfrm_selector'
+  949 |                 if (sel->sport_mask)
+      |                        ^~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/arch.h:48,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/debug.h:40,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:52,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/err.h:39,
+                 from <this-folder>/_errt_rename.h:1,
+                 from <command-line>:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:951:41: error: invalid use of undefined type 'struct xfrm_selector'
+  951 |                         port = ntohs(sel->sport);
+      |                                         ^~
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/arch/cc.h:32:36: note: in definition of macro 'ntohs'
+   32 | #define ntohs(x) __builtin_bswap16(x)
+      |                                    ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:956:37: error: invalid use of undefined type 'struct xfrm_selector'
+  956 |                 addr = (u_char*)&sel->daddr;
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:957:32: error: invalid use of undefined type 'struct xfrm_selector'
+  957 |                 prefixlen = sel->prefixlen_d;
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:958:24: error: invalid use of undefined type 'struct xfrm_selector'
+  958 |                 if (sel->dport_mask)
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:960:41: error: invalid use of undefined type 'struct xfrm_selector'
+  960 |                         port = ntohs(sel->dport);
+      |                                         ^~
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/arch/cc.h:32:36: note: in definition of macro 'ntohs'
+   32 | #define ntohs(x) __builtin_bswap16(x)
+      |                                    ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:963:16: error: invalid use of undefined type 'struct xfrm_selector'
+  963 |         if (sel->proto == IPPROTO_ICMP || sel->proto == IPPROTO_ICMPV6)
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:963:46: error: invalid use of undefined type 'struct xfrm_selector'
+  963 |         if (sel->proto == IPPROTO_ICMP || sel->proto == IPPROTO_ICMPV6)
+      |                                              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:966:28: error: invalid use of undefined type 'struct xfrm_selector'
+  966 |                 port = (sel->sport >> 8) | (sel->dport & 0xff00);
+      |                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:966:48: error: invalid use of undefined type 'struct xfrm_selector'
+  966 |                 port = (sel->sport >> 8) | (sel->dport & 0xff00);
+      |                                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:972:16: error: invalid use of undefined type 'struct xfrm_selector'
+  972 |         if (sel->family == AF_INET || sel->prefixlen_s == 32)
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:972:42: error: invalid use of undefined type 'struct xfrm_selector'
+  972 |         if (sel->family == AF_INET || sel->prefixlen_s == 32)
+      |                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:976:21: error: invalid use of undefined type 'struct xfrm_selector'
+  976 |         else if (sel->family == AF_INET6 || sel->prefixlen_s == 128)
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:976:48: error: invalid use of undefined type 'struct xfrm_selector'
+  976 |         else if (sel->family == AF_INET6 || sel->prefixlen_s == 128)
+      |                                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:984:92: error: invalid use of undefined type 'struct xfrm_selector'
+  984 |                                                                                         sel->proto, port, port ?: 65535);
+      |                                                                                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'process_acquire':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1005:19: error: implicit declaration of function 'NLMSG_DATA'; did you mean 'CMSG_DATA'? [-Wimplicit-function-declaration]
+ 1005 |         acquire = NLMSG_DATA(hdr);
+      |                   ^~~~~~~~~~
+      |                   CMSG_DATA
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1005:17: error: assignment to 'struct xfrm_user_acquire *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1005 |         acquire = NLMSG_DATA(hdr);
+      |                 ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1006:24: error: invalid use of undefined type 'struct xfrm_user_acquire'
+ 1006 |         proto = acquire->id.proto;
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:118:84: error: implicit declaration of function 'NLMSG_ALIGN' [-Wimplicit-function-declaration]
+  118 |                                                                                    NLMSG_ALIGN(sizeof(x))))
+      |                                                                                    ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1007:15: note: in expansion of macro 'XFRM_RTA'
+ 1007 |         rta = XFRM_RTA(hdr, struct xfrm_user_acquire);
+      |               ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1007:29: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_user_acquire'
+ 1007 |         rta = XFRM_RTA(hdr, struct xfrm_user_acquire);
+      |                             ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:118:103: note: in definition of macro 'XFRM_RTA'
+  118 |                                                                                    NLMSG_ALIGN(sizeof(x))))
+      |                                                                                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:123:30: error: implicit declaration of function 'NLMSG_PAYLOAD' [-Wimplicit-function-declaration]
+  123 | #define XFRM_PAYLOAD(nlh, x) NLMSG_PAYLOAD(nlh, sizeof(x))
+      |                              ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1008:19: note: in expansion of macro 'XFRM_PAYLOAD'
+ 1008 |         rtasize = XFRM_PAYLOAD(hdr, struct xfrm_user_acquire);
+      |                   ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1008:37: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_user_acquire'
+ 1008 |         rtasize = XFRM_PAYLOAD(hdr, struct xfrm_user_acquire);
+      |                                     ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:123:56: note: in definition of macro 'XFRM_PAYLOAD'
+  123 | #define XFRM_PAYLOAD(nlh, x) NLMSG_PAYLOAD(nlh, sizeof(x))
+      |                                                        ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1012:16: error: implicit declaration of function 'RTA_OK'; did you mean 'R_OK'? [-Wimplicit-function-declaration]
+ 1012 |         while (RTA_OK(rta, rtasize))
+      |                ^~~~~~
+      |                R_OK
+In file included from <strongswan>/src/libcharon/control/controller.h:26,
+                 from <strongswan>/src/libcharon/daemon.h:186,
+                 from <strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:68:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1014:64: error: invalid use of undefined type 'struct rtattr'
+ 1014 |                 DBG2(DBG_KNL, "  %N", xfrm_attr_type_names, rta->rta_type);
+      |                                                                ^~
+<strongswan>/src/libcharon/bus/bus.h:58:84: note: in definition of macro 'DBG2'
+   58 | #define DBG2(group, format, ...) charon->bus->log(charon->bus, group, 2, format, ##__VA_ARGS__)
+      |                                                                                    ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1016:24: error: invalid use of undefined type 'struct rtattr'
+ 1016 |                 if (rta->rta_type == XFRMA_TMPL)
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1016:38: error: 'XFRMA_TMPL' undeclared (first use in this function)
+ 1016 |                 if (rta->rta_type == XFRMA_TMPL)
+      |                                      ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1018:55: error: implicit declaration of function 'RTA_DATA' [-Wimplicit-function-declaration]
+ 1018 |                         struct xfrm_user_tmpl* tmpl = RTA_DATA(rta);
+      |                                                       ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1018:55: error: initialization of 'struct xfrm_user_tmpl *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1019:37: error: invalid use of undefined type 'struct xfrm_user_tmpl'
+ 1019 |                         reqid = tmpl->reqid;
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1021:24: error: invalid use of undefined type 'struct rtattr'
+ 1021 |                 if (rta->rta_type == XFRMA_SA_PCPU)
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1021:38: error: 'XFRMA_SA_PCPU' undeclared (first use in this function)
+ 1021 |                 if (rta->rta_type == XFRMA_SA_PCPU)
+      |                                      ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1037:23: error: implicit declaration of function 'RTA_NEXT' [-Wimplicit-function-declaration]
+ 1037 |                 rta = RTA_NEXT(rta, rtasize);
+      |                       ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1037:21: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1037 |                 rta = RTA_NEXT(rta, rtasize);
+      |                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1042:22: error: 'IPPROTO_ESP' undeclared (first use in this function); did you mean 'PROTO_ESP'?
+ 1042 |                 case IPPROTO_ESP:
+      |                      ^~~~~~~~~~~
+      |                      PROTO_ESP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1043:22: error: 'IPPROTO_AH' undeclared (first use in this function); did you mean 'PROTO_AH'?
+ 1043 |                 case IPPROTO_AH:
+      |                      ^~~~~~~~~~
+      |                      PROTO_AH
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1049:40: error: invalid use of undefined type 'struct xfrm_user_acquire'
+ 1049 |         data.src = selector2ts(&acquire->sel, TRUE);
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1050:40: error: invalid use of undefined type 'struct xfrm_user_acquire'
+ 1050 |         data.dst = selector2ts(&acquire->sel, FALSE);
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1052:27: error: invalid use of undefined type 'struct xfrm_user_acquire'
+ 1052 |         data.seq = acquire->seq;
+      |                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'process_expire':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1072:16: error: assignment to 'struct xfrm_user_expire *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1072 |         expire = NLMSG_DATA(hdr);
+      |                ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1073:26: error: invalid use of undefined type 'struct xfrm_user_expire'
+ 1073 |         protocol = expire->state.id.proto;
+      |                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1074:21: error: invalid use of undefined type 'struct xfrm_user_expire'
+ 1074 |         spi = expire->state.id.spi;
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1078:25: error: 'IPPROTO_ESP' undeclared (first use in this function); did you mean 'PROTO_ESP'?
+ 1078 |         if (protocol == IPPROTO_ESP || protocol == IPPROTO_AH)
+      |                         ^~~~~~~~~~~
+      |                         PROTO_ESP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1078:52: error: 'IPPROTO_AH' undeclared (first use in this function); did you mean 'PROTO_AH'?
+ 1078 |         if (protocol == IPPROTO_ESP || protocol == IPPROTO_AH)
+      |                                                    ^~~~~~~~~~
+      |                                                    PROTO_AH
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1080:23: error: implicit declaration of function 'xfrm2host' [-Wimplicit-function-declaration]
+ 1080 |                 dst = xfrm2host(expire->state.family, &expire->state.id.daddr, 0);
+      |                       ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1080:39: error: invalid use of undefined type 'struct xfrm_user_expire'
+ 1080 |                 dst = xfrm2host(expire->state.family, &expire->state.id.daddr, 0);
+      |                                       ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1080:62: error: invalid use of undefined type 'struct xfrm_user_expire'
+ 1080 |                 dst = xfrm2host(expire->state.family, &expire->state.id.daddr, 0);
+      |                                                              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1084:74: error: invalid use of undefined type 'struct xfrm_user_expire'
+ 1084 |                                                                    expire->hard != 0);
+      |                                                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'process_migrate':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1106:19: error: assignment to 'struct xfrm_userpolicy_id *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1106 |         policy_id = NLMSG_DATA(hdr);
+      |                   ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1107:33: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_userpolicy_id'
+ 1107 |         rta     = XFRM_RTA(hdr, struct xfrm_userpolicy_id);
+      |                                 ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:118:103: note: in definition of macro 'XFRM_RTA'
+  118 |                                                                                    NLMSG_ALIGN(sizeof(x))))
+      |                                                                                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1108:37: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_userpolicy_id'
+ 1108 |         rtasize = XFRM_PAYLOAD(hdr, struct xfrm_userpolicy_id);
+      |                                     ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:123:56: note: in definition of macro 'XFRM_PAYLOAD'
+  123 | #define XFRM_PAYLOAD(nlh, x) NLMSG_PAYLOAD(nlh, sizeof(x))
+      |                                                        ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1112:40: error: invalid use of undefined type 'struct xfrm_userpolicy_id'
+ 1112 |         src_ts = selector2ts(&policy_id->sel, TRUE);
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1113:40: error: invalid use of undefined type 'struct xfrm_userpolicy_id'
+ 1113 |         dst_ts = selector2ts(&policy_id->sel, FALSE);
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1114:38: error: invalid use of undefined type 'struct xfrm_userpolicy_id'
+ 1114 |         dir = (policy_dir_t)policy_id->dir;
+      |                                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1120:64: error: invalid use of undefined type 'struct rtattr'
+ 1120 |                 DBG2(DBG_KNL, "  %N", xfrm_attr_type_names, rta->rta_type);
+      |                                                                ^~
+<strongswan>/src/libcharon/bus/bus.h:58:84: note: in definition of macro 'DBG2'
+   58 | #define DBG2(group, format, ...) charon->bus->log(charon->bus, group, 2, format, ##__VA_ARGS__)
+      |                                                                                    ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1121:24: error: invalid use of undefined type 'struct rtattr'
+ 1121 |                 if (rta->rta_type == XFRMA_KMADDRESS)
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1121:38: error: 'XFRMA_KMADDRESS' undeclared (first use in this function)
+ 1121 |                 if (rta->rta_type == XFRMA_KMADDRESS)
+      |                                      ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1126:53: error: invalid use of undefined type 'struct xfrm_user_kmaddress'
+ 1126 |                         local  = xfrm2host(kmaddress->family, &kmaddress->local, 0);
+      |                                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1126:73: error: invalid use of undefined type 'struct xfrm_user_kmaddress'
+ 1126 |                         local  = xfrm2host(kmaddress->family, &kmaddress->local, 0);
+      |                                                                         ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1127:53: error: invalid use of undefined type 'struct xfrm_user_kmaddress'
+ 1127 |                         remote = xfrm2host(kmaddress->family, &kmaddress->remote, 0);
+      |                                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1127:73: error: invalid use of undefined type 'struct xfrm_user_kmaddress'
+ 1127 |                         remote = xfrm2host(kmaddress->family, &kmaddress->remote, 0);
+      |                                                                         ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1130:29: error: invalid use of undefined type 'struct rtattr'
+ 1130 |                 else if (rta->rta_type == XFRMA_MIGRATE)
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1130:43: error: 'XFRMA_MIGRATE' undeclared (first use in this function)
+ 1130 |                 else if (rta->rta_type == XFRMA_MIGRATE)
+      |                                           ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1135:52: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1135 |                         old_src = xfrm2host(migrate->old_family, &migrate->old_saddr, 0);
+      |                                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1135:74: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1135 |                         old_src = xfrm2host(migrate->old_family, &migrate->old_saddr, 0);
+      |                                                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1136:52: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1136 |                         old_dst = xfrm2host(migrate->old_family, &migrate->old_daddr, 0);
+      |                                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1136:74: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1136 |                         old_dst = xfrm2host(migrate->old_family, &migrate->old_daddr, 0);
+      |                                                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1137:52: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1137 |                         new_src = xfrm2host(migrate->new_family, &migrate->new_saddr, 0);
+      |                                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1137:74: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1137 |                         new_src = xfrm2host(migrate->new_family, &migrate->new_saddr, 0);
+      |                                                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1138:52: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1138 |                         new_dst = xfrm2host(migrate->new_family, &migrate->new_daddr, 0);
+      |                                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1138:74: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1138 |                         new_dst = xfrm2host(migrate->new_family, &migrate->new_daddr, 0);
+      |                                                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1139:40: error: invalid use of undefined type 'struct xfrm_user_migrate'
+ 1139 |                         reqid = migrate->reqid;
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1147:21: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1147 |                 rta = RTA_NEXT(rta, rtasize);
+      |                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'process_mapping':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1173:17: error: assignment to 'struct xfrm_user_mapping *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1173 |         mapping = NLMSG_DATA(hdr);
+      |                 ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1174:22: error: invalid use of undefined type 'struct xfrm_user_mapping'
+ 1174 |         spi = mapping->id.spi;
+      |                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1178:20: error: invalid use of undefined type 'struct xfrm_user_mapping'
+ 1178 |         if (mapping->id.proto == IPPROTO_ESP)
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1178:34: error: 'IPPROTO_ESP' undeclared (first use in this function); did you mean 'PROTO_ESP'?
+ 1178 |         if (mapping->id.proto == IPPROTO_ESP)
+      |                                  ^~~~~~~~~~~
+      |                                  PROTO_ESP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1182:40: error: invalid use of undefined type 'struct xfrm_user_mapping'
+ 1182 |                 dst = xfrm2host(mapping->id.family, &mapping->id.daddr, 0);
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1182:61: error: invalid use of undefined type 'struct xfrm_user_mapping'
+ 1182 |                 dst = xfrm2host(mapping->id.family, &mapping->id.daddr, 0);
+      |                                                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1185:37: error: invalid use of undefined type 'struct xfrm_user_mapping'
+ 1185 |                         if (!mapping->old_sport)
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1194:56: error: invalid use of undefined type 'struct xfrm_user_mapping'
+ 1194 |                                 new = xfrm2host(mapping->id.family, &mapping->new_saddr,
+      |                                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1194:77: error: invalid use of undefined type 'struct xfrm_user_mapping'
+ 1194 |                                 new = xfrm2host(mapping->id.family, &mapping->new_saddr,
+      |                                                                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1195:72: error: invalid use of undefined type 'struct xfrm_user_mapping'
+ 1195 |                                                                 mapping->new_sport);
+      |                                                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function '_cb_receive_events':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1211:20: error: invalid use of undefined type 'struct nlmsghdr'
+ 1211 |         switch (hdr->nlmsg_type)
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1213:22: error: 'XFRM_MSG_ACQUIRE' undeclared (first use in this function)
+ 1213 |                 case XFRM_MSG_ACQUIRE:
+      |                      ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1216:22: error: 'XFRM_MSG_EXPIRE' undeclared (first use in this function)
+ 1216 |                 case XFRM_MSG_EXPIRE:
+      |                      ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1219:22: error: 'XFRM_MSG_MIGRATE' undeclared (first use in this function)
+ 1219 |                 case XFRM_MSG_MIGRATE:
+      |                      ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1222:22: error: 'XFRM_MSG_MAPPING' undeclared (first use in this function)
+ 1222 |                 case XFRM_MSG_MAPPING:
+      |                      ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1225:22: error: 'XFRM_MSG_MIGRATE_STATE' undeclared (first use in this function)
+ 1225 |                 case XFRM_MSG_MIGRATE_STATE:
+      |                      ^~~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1230:51: error: invalid use of undefined type 'struct nlmsghdr'
+ 1230 |                                  "socket: %d", hdr->nlmsg_type);
+      |                                                   ^~
+<strongswan>/src/libcharon/bus/bus.h:55:84: note: in definition of macro 'DBG1'
+   55 | #define DBG1(group, format, ...) charon->bus->log(charon->bus, group, 1, format, ##__VA_ARGS__)
+      |                                                                                    ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'add_mark':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1262:53: error: 'XFRMA_MARK' undeclared (first use in this function)
+ 1262 |                 xmrk = netlink_reserve(hdr, buflen, XFRMA_MARK, sizeof(*xmrk));
+      |                                                     ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1262:71: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_mark'
+ 1262 |                 xmrk = netlink_reserve(hdr, buflen, XFRMA_MARK, sizeof(*xmrk));
+      |                                                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1267:21: error: invalid use of undefined type 'struct xfrm_mark'
+ 1267 |                 xmrk->v = mark.value;
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1268:21: error: invalid use of undefined type 'struct xfrm_mark'
+ 1268 |                 xmrk->m = mark.mask;
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: At top level:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1318:49: warning: 'enum xfrm_attr_type_t' declared inside parameter list will not be visible outside of this definition or declaration
+ 1318 |                                            enum xfrm_attr_type_t type, uint32_t value)
+      |                                                 ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1318:66: error: parameter 3 ('type') has incomplete type
+ 1318 |                                            enum xfrm_attr_type_t type, uint32_t value)
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1335:49: warning: 'enum xfrm_attr_type_t' declared inside parameter list will not be visible outside of this definition or declaration
+ 1335 |                                            enum xfrm_attr_type_t type, uint16_t value)
+      |                                                 ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1335:66: error: parameter 3 ('type') has incomplete type
+ 1335 |                                            enum xfrm_attr_type_t type, uint16_t value)
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1352:48: warning: 'enum xfrm_attr_type_t' declared inside parameter list will not be visible outside of this definition or declaration
+ 1352 |                                           enum xfrm_attr_type_t type, uint8_t value)
+      |                                                ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1352:65: error: parameter 3 ('type') has incomplete type
+ 1352 |                                           enum xfrm_attr_type_t type, uint8_t value)
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'get_spi_internal':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1381:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1381 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1381:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 1381 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1382:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1382 |         hdr->nlmsg_type = XFRM_MSG_ALLOCSPI;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1382:27: error: 'XFRM_MSG_ALLOCSPI' undeclared (first use in this function)
+ 1382 |         hdr->nlmsg_type = XFRM_MSG_ALLOCSPI;
+      |                           ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1383:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1383 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_userspi_info));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1383:26: error: implicit declaration of function 'NLMSG_LENGTH' [-Wimplicit-function-declaration]
+ 1383 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_userspi_info));
+      |                          ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1383:46: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_userspi_info'
+ 1383 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_userspi_info));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1385:17: error: assignment to 'struct xfrm_userspi_info *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1385 |         userspi = NLMSG_DATA(hdr);
+      |                 ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1386:9: error: implicit declaration of function 'host2xfrm'; did you mean 'strxfrm'? [-Wimplicit-function-declaration]
+ 1386 |         host2xfrm(src, &userspi->info.saddr);
+      |         ^~~~~~~~~
+      |         strxfrm
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1386:32: error: invalid use of undefined type 'struct xfrm_userspi_info'
+ 1386 |         host2xfrm(src, &userspi->info.saddr);
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1387:32: error: invalid use of undefined type 'struct xfrm_userspi_info'
+ 1387 |         host2xfrm(dst, &userspi->info.id.daddr);
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1388:16: error: invalid use of undefined type 'struct xfrm_userspi_info'
+ 1388 |         userspi->info.id.proto = proto;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1389:16: error: invalid use of undefined type 'struct xfrm_userspi_info'
+ 1389 |         userspi->info.mode = XFRM_MODE_TUNNEL;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1389:30: error: 'XFRM_MODE_TUNNEL' undeclared (first use in this function); did you mean 'MODE_TUNNEL'?
+ 1389 |         userspi->info.mode = XFRM_MODE_TUNNEL;
+      |                              ^~~~~~~~~~~~~~~~
+      |                              MODE_TUNNEL
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1390:16: error: invalid use of undefined type 'struct xfrm_userspi_info'
+ 1390 |         userspi->info.family = src->get_family(src);
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1391:16: error: invalid use of undefined type 'struct xfrm_userspi_info'
+ 1391 |         userspi->min = min;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1392:16: error: invalid use of undefined type 'struct xfrm_userspi_info'
+ 1392 |         userspi->max = max;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1395:50: error: 'XFRMA_SA_DIR' undeclared (first use in this function)
+ 1395 |                 !add_uint8(hdr, sizeof(request), XFRMA_SA_DIR, XFRM_SA_DIR_IN))
+      |                                                  ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1395:64: error: 'XFRM_SA_DIR_IN' undeclared (first use in this function)
+ 1395 |                 !add_uint8(hdr, sizeof(request), XFRMA_SA_DIR, XFRM_SA_DIR_IN))
+      |                                                                ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1403:24: error: implicit declaration of function 'NLMSG_OK' [-Wimplicit-function-declaration]
+ 1403 |                 while (NLMSG_OK(hdr, len))
+      |                        ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1405:36: error: invalid use of undefined type 'struct nlmsghdr'
+ 1405 |                         switch (hdr->nlmsg_type)
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1409:75: error: initialization of 'struct xfrm_usersa_info *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1409 |                                         struct xfrm_usersa_info* usersa = NLMSG_DATA(hdr);
+      |                                                                           ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1410:62: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1410 |                                         received_spi = usersa->id.spi;
+      |                                                              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1413:38: error: 'NLMSG_ERROR' undeclared (first use in this function)
+ 1413 |                                 case NLMSG_ERROR:
+      |                                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1419:47: error: implicit declaration of function 'NLMSG_NEXT' [-Wimplicit-function-declaration]
+ 1419 |                                         hdr = NLMSG_NEXT(hdr, len);
+      |                                               ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1419:45: error: assignment to 'struct nlmsghdr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1419 |                                         hdr = NLMSG_NEXT(hdr, len);
+      |                                             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1421:38: error: 'NLMSG_DONE' undeclared (first use in this function); did you mean 'MSG_MORE'?
+ 1421 |                                 case NLMSG_DONE:
+      |                                      ^~~~~~~~~~
+      |                                      MSG_MORE
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'get_cpi':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1466:46: error: 'IPPROTO_COMP' undeclared (first use in this function); did you mean 'IPPROTO_ICMP'?
+ 1466 |         if (get_spi_internal(this, src, dst, IPPROTO_COMP,
+      |                                              ^~~~~~~~~~~~
+      |                                              IPPROTO_ICMP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: At top level:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1642:59: warning: 'struct xfrm_user_offload' declared inside parameter list will not be visible outside of this definition or declaration
+ 1642 |                                                    struct xfrm_user_offload **offload)
+      |                                                           ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'add_hw_offload':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1675:60: error: 'XFRMA_OFFLOAD_DEV' undeclared (first use in this function)
+ 1675 |                                                            XFRMA_OFFLOAD_DEV, sizeof(**offload));
+      |                                                            ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1675:85: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_user_offload'
+ 1675 |                                                            XFRMA_OFFLOAD_DEV, sizeof(**offload));
+      |                                                                                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1680:19: error: invalid use of undefined type 'struct xfrm_user_offload'
+ 1680 |         (*offload)->ifindex = if_nametoindex(ifname);
+      |                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1685:27: error: invalid use of undefined type 'struct xfrm_user_offload'
+ 1685 |                 (*offload)->flags |= XFRM_OFFLOAD_PACKET;
+      |                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1685:38: error: 'XFRM_OFFLOAD_PACKET' undeclared (first use in this function); did you mean 'HW_OFFLOAD_PACKET'?
+ 1685 |                 (*offload)->flags |= XFRM_OFFLOAD_PACKET;
+      |                                      ^~~~~~~~~~~~~~~~~~~
+      |                                      HW_OFFLOAD_PACKET
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: At top level:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1701:66: warning: 'struct xfrm_user_offload' declared inside parameter list will not be visible outside of this definition or declaration
+ 1701 |                                                           struct xfrm_user_offload **offload)
+      |                                                                  ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'add_hw_offload_sa':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1703:67: error: passing argument 6 of 'add_hw_offload' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1703 |         if (!add_hw_offload(hdr, buflen, local, NULL, hw_offload, offload))
+      |                                                                   ^~~~~~~
+      |                                                                   |
+      |                                                                   struct xfrm_user_offload **
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1642:79: note: expected 'struct xfrm_user_offload **' but argument is of type 'struct xfrm_user_offload **'
+ 1642 |                                                    struct xfrm_user_offload **offload)
+      |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1709:27: error: invalid use of undefined type 'struct xfrm_user_offload'
+ 1709 |                 (*offload)->flags |= inbound ? XFRM_OFFLOAD_INBOUND : 0;
+      |                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1709:48: error: 'XFRM_OFFLOAD_INBOUND' undeclared (first use in this function)
+ 1709 |                 (*offload)->flags |= inbound ? XFRM_OFFLOAD_INBOUND : 0;
+      |                                                ^~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: At top level:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1720:74: warning: 'struct xfrm_user_offload' declared inside parameter list will not be visible outside of this definition or declaration
+ 1720 |                                                                   struct xfrm_user_offload **offload)
+      |                                                                          ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'add_hw_offload_policy':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1747:78: error: passing argument 6 of 'add_hw_offload' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1747 |         return add_hw_offload(hdr, buflen, local, ifname, ipsec->hw_offload, offload);
+      |                                                                              ^~~~~~~
+      |                                                                              |
+      |                                                                              struct xfrm_user_offload **
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1642:79: note: expected 'struct xfrm_user_offload **' but argument is of type 'struct xfrm_user_offload **'
+ 1642 |                                                    struct xfrm_user_offload **offload)
+      |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'add_sa':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1774:34: error: 'IPPROTO_COMP' undeclared (first use in this function); did you mean 'IPPROTO_ICMP'?
+ 1774 |                         .proto = IPPROTO_COMP,
+      |                                  ^~~~~~~~~~~~
+      |                                  IPPROTO_ICMP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1806:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1806 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1806:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 1806 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1806:44: error: 'NLM_F_ACK' undeclared (first use in this function)
+ 1806 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1807:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1807 |         hdr->nlmsg_type = data->update ? XFRM_MSG_UPDSA : XFRM_MSG_NEWSA;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1807:42: error: 'XFRM_MSG_UPDSA' undeclared (first use in this function)
+ 1807 |         hdr->nlmsg_type = data->update ? XFRM_MSG_UPDSA : XFRM_MSG_NEWSA;
+      |                                          ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1808:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1808 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_usersa_info));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1808:46: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_usersa_info'
+ 1808 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_usersa_info));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1810:12: error: assignment to 'struct xfrm_usersa_info *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1810 |         sa = NLMSG_DATA(hdr);
+      |            ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1811:31: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1811 |         host2xfrm(id->src, &sa->saddr);
+      |                               ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1812:31: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1812 |         host2xfrm(id->dst, &sa->id.daddr);
+      |                               ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1813:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1813 |         sa->id.spi = id->spi;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1814:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1814 |         sa->id.proto = id->proto;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1815:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1815 |         sa->family = id->src->get_family(id->src);
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1816:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1816 |         sa->mode = mode2kernel(mode);
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1817:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1817 |         sa->seq = data->seq;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1821:19: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1821 |                 sa->flags |= XFRM_STATE_NOECN;
+      |                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1821:30: error: 'XFRM_STATE_NOECN' undeclared (first use in this function); did you mean 'XFRM_STATE_AF_UNSPEC'?
+ 1821 |                 sa->flags |= XFRM_STATE_NOECN;
+      |                              ^~~~~~~~~~~~~~~~
+      |                              XFRM_STATE_AF_UNSPEC
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1826:19: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1826 |                 sa->flags |= XFRM_STATE_ICMP;
+      |                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1826:30: error: 'XFRM_STATE_ICMP' undeclared (first use in this function)
+ 1826 |                 sa->flags |= XFRM_STATE_ICMP;
+      |                              ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1835:35: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1835 |                                 sa->flags |= XFRM_STATE_DECAP_DSCP;
+      |                                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1835:46: error: 'XFRM_STATE_DECAP_DSCP' undeclared (first use in this function)
+ 1835 |                                 sa->flags |= XFRM_STATE_DECAP_DSCP;
+      |                                              ^~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1845:27: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1845 |                         sa->flags |= XFRM_STATE_NOPMTUDISC;
+      |                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1845:38: error: 'XFRM_STATE_NOPMTUDISC' undeclared (first use in this function)
+ 1845 |                         sa->flags |= XFRM_STATE_NOPMTUDISC;
+      |                                      ^~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1853:71: error: 'XFRMA_SA_EXTRA_FLAGS' undeclared (first use in this function)
+ 1853 |                                 if (!add_uint32(hdr, sizeof(request), XFRMA_SA_EXTRA_FLAGS,
+      |                                                                       ^~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1854:65: error: 'XFRM_SA_XFLAG_DONT_ENCAP_DSCP' undeclared (first use in this function)
+ 1854 |                                                                 XFRM_SA_XFLAG_DONT_ENCAP_DSCP))
+      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1869:27: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1869 |                         sa->flags |= XFRM_STATE_AF_UNSPEC;
+      |                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1878:43: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1878 |                                         sa->flags |= XFRM_STATE_AF_UNSPEC;
+      |                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1887:35: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1887 |                                 sa->sel = ts2selector(first_src_ts, first_dst_ts,
+      |                                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1894:43: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1894 |                                         sa->sel.proto = 0;
+      |                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1895:43: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1895 |                                         sa->sel.dport = sa->sel.dport_mask = 0;
+      |                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1895:59: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1895 |                                         sa->sel.dport = sa->sel.dport_mask = 0;
+      |                                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1896:43: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1896 |                                         sa->sel.sport = sa->sel.sport_mask = 0;
+      |                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1896:59: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1896 |                                         sa->sel.sport = sa->sel.sport_mask = 0;
+      |                                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1903:26: error: 'IPPROTO_AH' undeclared (first use in this function); did you mean 'PROTO_AH'?
+ 1903 |         if (id->proto == IPPROTO_AH && sa->family == AF_INET)
+      |                          ^~~~~~~~~~
+      |                          PROTO_AH
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1903:42: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1903 |         if (id->proto == IPPROTO_AH && sa->family == AF_INET)
+      |                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1906:19: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1906 |                 sa->flags |= XFRM_STATE_ALIGN4;
+      |                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1906:30: error: 'XFRM_STATE_ALIGN4' undeclared (first use in this function); did you mean 'XFRM_STATE_AF_UNSPEC'?
+ 1906 |                 sa->flags |= XFRM_STATE_ALIGN4;
+      |                              ^~~~~~~~~~~~~~~~~
+      |                              XFRM_STATE_AF_UNSPEC
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1909:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1909 |         sa->reqid = data->reqid;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1910:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1910 |         sa->lft.soft_byte_limit = XFRM_LIMIT(data->lifetime->bytes.rekey);
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:111:35: error: 'XFRM_INF' undeclared (first use in this function)
+  111 | #define XFRM_LIMIT(x) ((x) == 0 ? XFRM_INF : (x))
+      |                                   ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1910:35: note: in expansion of macro 'XFRM_LIMIT'
+ 1910 |         sa->lft.soft_byte_limit = XFRM_LIMIT(data->lifetime->bytes.rekey);
+      |                                   ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1911:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1911 |         sa->lft.hard_byte_limit = XFRM_LIMIT(data->lifetime->bytes.life);
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1912:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1912 |         sa->lft.soft_packet_limit = XFRM_LIMIT(data->lifetime->packets.rekey);
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1913:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1913 |         sa->lft.hard_packet_limit = XFRM_LIMIT(data->lifetime->packets.life);
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1915:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1915 |         sa->lft.soft_add_expires_seconds = data->lifetime->time.rekey;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1916:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1916 |         sa->lft.hard_add_expires_seconds = data->lifetime->time.life;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1917:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1917 |         sa->lft.soft_use_expires_seconds = 0;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1918:11: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 1918 |         sa->lft.hard_use_expires_seconds = 0;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1954:70: error: 'XFRMA_ALG_AEAD' undeclared (first use in this function)
+ 1954 |                         algo = netlink_reserve(hdr, sizeof(request), XFRMA_ALG_AEAD,
+      |                                                                      ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1955:74: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_algo_aead'
+ 1955 |                                                                    sizeof(*algo) + data->enc_key.len);
+      |                                                                          ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1960:29: error: invalid use of undefined type 'struct xfrm_algo_aead'
+ 1960 |                         algo->alg_key_len = data->enc_key.len * 8;
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1961:29: error: invalid use of undefined type 'struct xfrm_algo_aead'
+ 1961 |                         algo->alg_icv_len = icv_size;
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1962:37: error: invalid use of undefined type 'struct xfrm_algo_aead'
+ 1962 |                         strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1962:70: error: invalid use of undefined type 'struct xfrm_algo_aead'
+ 1962 |                         strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                                                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1963:29: error: invalid use of undefined type 'struct xfrm_algo_aead'
+ 1963 |                         algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1963:51: error: invalid use of undefined type 'struct xfrm_algo_aead'
+ 1963 |                         algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                                                   ^~
+In file included from <strongswan>/src/libstrongswan/utils/utils.h:58:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1964:36: error: invalid use of undefined type 'struct xfrm_algo_aead'
+ 1964 |                         memcpy(algo->alg_key, data->enc_key.ptr, data->enc_key.len);
+      |                                    ^~
+<strongswan>/src/libstrongswan/utils/utils/memory.h:55:35: note: in definition of macro 'memcpy'
+   55 | #define memcpy(d,s,n) memcpy_noop(d,s,n)
+      |                                   ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1982:70: error: 'XFRMA_ALG_CRYPT' undeclared (first use in this function)
+ 1982 |                         algo = netlink_reserve(hdr, sizeof(request), XFRMA_ALG_CRYPT,
+      |                                                                      ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1983:74: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_algo'
+ 1983 |                                                                    sizeof(*algo) + data->enc_key.len);
+      |                                                                          ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1988:29: error: invalid use of undefined type 'struct xfrm_algo'
+ 1988 |                         algo->alg_key_len = data->enc_key.len * 8;
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1989:37: error: invalid use of undefined type 'struct xfrm_algo'
+ 1989 |                         strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1989:70: error: invalid use of undefined type 'struct xfrm_algo'
+ 1989 |                         strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                                                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1990:29: error: invalid use of undefined type 'struct xfrm_algo'
+ 1990 |                         algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1990:51: error: invalid use of undefined type 'struct xfrm_algo'
+ 1990 |                         algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                                                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1991:36: error: invalid use of undefined type 'struct xfrm_algo'
+ 1991 |                         memcpy(algo->alg_key, data->enc_key.ptr, data->enc_key.len);
+      |                                    ^~
+<strongswan>/src/libstrongswan/utils/utils/memory.h:55:35: note: in definition of macro 'memcpy'
+   55 | #define memcpy(d,s,n) memcpy_noop(d,s,n)
+      |                                   ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2038:70: error: 'XFRMA_ALG_AUTH_TRUNC' undeclared (first use in this function)
+ 2038 |                         algo = netlink_reserve(hdr, sizeof(request), XFRMA_ALG_AUTH_TRUNC,
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2039:74: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_algo_auth'
+ 2039 |                                                                    sizeof(*algo) + data->int_key.len);
+      |                                                                          ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2044:29: error: invalid use of undefined type 'struct xfrm_algo_auth'
+ 2044 |                         algo->alg_key_len = data->int_key.len * 8;
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2045:29: error: invalid use of undefined type 'struct xfrm_algo_auth'
+ 2045 |                         algo->alg_trunc_len = trunc_len;
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2046:37: error: invalid use of undefined type 'struct xfrm_algo_auth'
+ 2046 |                         strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2046:70: error: invalid use of undefined type 'struct xfrm_algo_auth'
+ 2046 |                         strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                                                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2047:29: error: invalid use of undefined type 'struct xfrm_algo_auth'
+ 2047 |                         algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2047:51: error: invalid use of undefined type 'struct xfrm_algo_auth'
+ 2047 |                         algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                                                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2048:36: error: invalid use of undefined type 'struct xfrm_algo_auth'
+ 2048 |                         memcpy(algo->alg_key, data->int_key.ptr, data->int_key.len);
+      |                                    ^~
+<strongswan>/src/libstrongswan/utils/utils/memory.h:55:35: note: in definition of macro 'memcpy'
+   55 | #define memcpy(d,s,n) memcpy_noop(d,s,n)
+      |                                   ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2054:70: error: 'XFRMA_ALG_AUTH' undeclared (first use in this function)
+ 2054 |                         algo = netlink_reserve(hdr, sizeof(request), XFRMA_ALG_AUTH,
+      |                                                                      ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2055:74: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_algo'
+ 2055 |                                                                    sizeof(*algo) + data->int_key.len);
+      |                                                                          ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2060:29: error: invalid use of undefined type 'struct xfrm_algo'
+ 2060 |                         algo->alg_key_len = data->int_key.len * 8;
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2061:37: error: invalid use of undefined type 'struct xfrm_algo'
+ 2061 |                         strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2061:70: error: invalid use of undefined type 'struct xfrm_algo'
+ 2061 |                         strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                                                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2062:29: error: invalid use of undefined type 'struct xfrm_algo'
+ 2062 |                         algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2062:51: error: invalid use of undefined type 'struct xfrm_algo'
+ 2062 |                         algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                                                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2063:36: error: invalid use of undefined type 'struct xfrm_algo'
+ 2063 |                         memcpy(algo->alg_key, data->int_key.ptr, data->int_key.len);
+      |                                    ^~
+<strongswan>/src/libstrongswan/utils/utils/memory.h:55:35: note: in definition of macro 'memcpy'
+   55 | #define memcpy(d,s,n) memcpy_noop(d,s,n)
+      |                                   ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2081:62: error: 'XFRMA_ALG_COMP' undeclared (first use in this function)
+ 2081 |                 algo = netlink_reserve(hdr, sizeof(request), XFRMA_ALG_COMP,
+      |                                                              ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2082:66: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_algo'
+ 2082 |                                                            sizeof(*algo));
+      |                                                                  ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2087:21: error: invalid use of undefined type 'struct xfrm_algo'
+ 2087 |                 algo->alg_key_len = 0;
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2088:29: error: invalid use of undefined type 'struct xfrm_algo'
+ 2088 |                 strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                             ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2088:62: error: invalid use of undefined type 'struct xfrm_algo'
+ 2088 |                 strncpy(algo->alg_name, alg_name, sizeof(algo->alg_name)-1);
+      |                                                              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2089:21: error: invalid use of undefined type 'struct xfrm_algo'
+ 2089 |                 algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2089:43: error: invalid use of undefined type 'struct xfrm_algo'
+ 2089 |                 algo->alg_name[sizeof(algo->alg_name)-1] = '\0';
+      |                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2096:62: error: 'XFRMA_ENCAP' undeclared (first use in this function)
+ 2096 |                 tmpl = netlink_reserve(hdr, sizeof(request), XFRMA_ENCAP, sizeof(*tmpl));
+      |                                                              ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2096:81: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_encap_tmpl'
+ 2096 |                 tmpl = netlink_reserve(hdr, sizeof(request), XFRMA_ENCAP, sizeof(*tmpl));
+      |                                                                                 ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2101:21: error: invalid use of undefined type 'struct xfrm_encap_tmpl'
+ 2101 |                 tmpl->encap_type = UDP_ENCAP_ESPINUDP;
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2102:21: error: invalid use of undefined type 'struct xfrm_encap_tmpl'
+ 2102 |                 tmpl->encap_sport = htons(id->src->get_port(id->src));
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2103:21: error: invalid use of undefined type 'struct xfrm_encap_tmpl'
+ 2103 |                 tmpl->encap_dport = htons(id->dst->get_port(id->dst));
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2104:29: error: invalid use of undefined type 'struct xfrm_encap_tmpl'
+ 2104 |                 memset(&tmpl->encap_oa, 0, sizeof (xfrm_address_t));
+      |                             ^~
+<strongswan>/src/libstrongswan/utils/utils/memory.h:92:35: note: in definition of macro 'memset'
+   92 | #define memset(s,c,n) memset_noop(s,c,n)
+      |                                   ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2104:52: error: 'xfrm_address_t' undeclared (first use in this function)
+ 2104 |                 memset(&tmpl->encap_oa, 0, sizeof (xfrm_address_t));
+      |                                                    ^~~~~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/utils/memory.h:92:39: note: in definition of macro 'memset'
+   92 | #define memset(s,c,n) memset_noop(s,c,n)
+      |                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2120:59: error: 'XFRMA_MTIMER_THRESH' undeclared (first use in this function)
+ 2120 |                         !add_uint32(hdr, sizeof(request), XFRMA_MTIMER_THRESH, UINT32_MAX))
+      |                                                           ^~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2131:60: error: 'XFRMA_IF_ID' undeclared (first use in this function)
+ 2131 |         if (id->if_id && !add_uint32(hdr, sizeof(request), XFRMA_IF_ID, id->if_id))
+      |                                                            ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2143:55: error: 'XFRMA_SET_MARK' undeclared (first use in this function)
+ 2143 |                 if (!add_uint32(hdr, sizeof(request), XFRMA_SET_MARK,
+      |                                                       ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2145:59: error: 'XFRMA_SET_MARK_MASK' undeclared (first use in this function)
+ 2145 |                         !add_uint32(hdr, sizeof(request), XFRMA_SET_MARK_MASK,
+      |                                                           ^~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2152:39: error: 'IPPROTO_ESP' undeclared (first use in this function); did you mean 'PROTO_ESP'?
+ 2152 |         if (data->tfc && id->proto == IPPROTO_ESP && mode == MODE_TUNNEL)
+      |                                       ^~~~~~~~~~~
+      |                                       PROTO_ESP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2154:55: error: 'XFRMA_TFCPAD' undeclared (first use in this function)
+ 2154 |                 if (!add_uint32(hdr, sizeof(request), XFRMA_TFCPAD, data->tfc))
+      |                                                       ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2161:50: error: 'XFRMA_SA_DIR' undeclared (first use in this function)
+ 2161 |                 !add_uint8(hdr, sizeof(request), XFRMA_SA_DIR,
+      |                                                  ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2162:52: error: 'XFRM_SA_DIR_IN' undeclared (first use in this function)
+ 2162 |                                    data->inbound ? XFRM_SA_DIR_IN : XFRM_SA_DIR_OUT))
+      |                                                    ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2162:69: error: 'XFRM_SA_DIR_OUT' undeclared (first use in this function)
+ 2162 |                                    data->inbound ? XFRM_SA_DIR_IN : XFRM_SA_DIR_OUT))
+      |                                                                     ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2169:55: error: 'XFRMA_SA_PCPU' undeclared (first use in this function)
+ 2169 |                 if (!add_uint32(hdr, sizeof(request), XFRMA_SA_PCPU, data->cpu))
+      |                                                       ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2180:63: error: 'XFRMA_IPTFS_DROP_TIME' undeclared (first use in this function)
+ 2180 |                         if (!add_uint32(hdr, sizeof(request), XFRMA_IPTFS_DROP_TIME,
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2186:63: error: 'XFRMA_IPTFS_REORDER_WINDOW' undeclared (first use in this function)
+ 2186 |                         if (!add_uint16(hdr, sizeof(request), XFRMA_IPTFS_REORDER_WINDOW,
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2195:63: error: 'XFRMA_IPTFS_INIT_DELAY' undeclared (first use in this function)
+ 2195 |                         if (!add_uint32(hdr, sizeof(request), XFRMA_IPTFS_INIT_DELAY,
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2201:63: error: 'XFRMA_IPTFS_MAX_QSIZE' undeclared (first use in this function)
+ 2201 |                         if (!add_uint32(hdr, sizeof(request), XFRMA_IPTFS_MAX_QSIZE,
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2207:63: error: 'XFRMA_IPTFS_PKT_SIZE' undeclared (first use in this function)
+ 2207 |                         if (!add_uint32(hdr, sizeof(request), XFRMA_IPTFS_PKT_SIZE,
+      |                                                               ^~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2216:72: error: 'XFRMA_IPTFS_DONT_FRAG' undeclared (first use in this function)
+ 2216 |                                 !netlink_reserve(hdr, sizeof(request), XFRMA_IPTFS_DONT_FRAG, 0))
+      |                                                                        ^~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2240:72: error: 'XFRMA_REPLAY_ESN_VAL' undeclared (first use in this function)
+ 2240 |                         replay = netlink_reserve(hdr, sizeof(request), XFRMA_REPLAY_ESN_VAL,
+      |                                                                        ^~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2241:80: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_replay_state_esn'
+ 2241 |                                                                          sizeof(*replay) + bmp_size);
+      |                                                                                ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2247:31: error: invalid use of undefined type 'struct xfrm_replay_state_esn'
+ 2247 |                         replay->bmp_len = bmp_size / sizeof(uint32_t);
+      |                               ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2248:31: error: invalid use of undefined type 'struct xfrm_replay_state_esn'
+ 2248 |                         replay->replay_window = data->replay_window;
+      |                               ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2255:35: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 2255 |                                 sa->flags |= XFRM_STATE_ESN;
+      |                                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2255:46: error: 'XFRM_STATE_ESN' undeclared (first use in this function)
+ 2255 |                                 sa->flags |= XFRM_STATE_ESN;
+      |                                              ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2262:27: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 2262 |                         sa->replay_window = data->replay_window;
+      |                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2268:78: error: passing argument 6 of 'add_hw_offload_sa' from incompatible pointer type [-Wincompatible-pointer-types]
+ 2268 |                                                            data->hw_offload, &offload))
+      |                                                                              ^~~~~~~~
+      |                                                                              |
+      |                                                                              struct xfrm_user_offload **
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1701:86: note: expected 'struct xfrm_user_offload **' but argument is of type 'struct xfrm_user_offload **'
+ 1701 |                                                           struct xfrm_user_offload **offload)
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2282:24: error: invalid use of undefined type 'struct xfrm_user_offload'
+ 2282 |                 offload->flags &= ~XFRM_OFFLOAD_PACKET;
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2282:36: error: 'XFRM_OFFLOAD_PACKET' undeclared (first use in this function); did you mean 'HW_OFFLOAD_PACKET'?
+ 2282 |                 offload->flags &= ~XFRM_OFFLOAD_PACKET;
+      |                                    ^~~~~~~~~~~~~~~~~~~
+      |                                    HW_OFFLOAD_PACKET
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2289:20: error: invalid use of undefined type 'struct nlmsghdr'
+ 2289 |                 hdr->nlmsg_type = XFRM_MSG_NEWSA;
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: At top level:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2317:65: warning: 'struct xfrm_lifetime_cur' declared inside parameter list will not be visible outside of this definition or declaration
+ 2317 |                                                          struct xfrm_lifetime_cur **lifetime)
+      |                                                                 ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2316:65: warning: 'struct xfrm_replay_state' declared inside parameter list will not be visible outside of this definition or declaration
+ 2316 |                                                          struct xfrm_replay_state **replay,
+      |                                                                 ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'get_replay_state':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2332:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2332 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2332:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2332 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2333:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2333 |         hdr->nlmsg_type = XFRM_MSG_GETAE;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2333:27: error: 'XFRM_MSG_GETAE' undeclared (first use in this function)
+ 2333 |         hdr->nlmsg_type = XFRM_MSG_GETAE;
+      |                           ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2334:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2334 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_aevent_id));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2334:46: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_aevent_id'
+ 2334 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_aevent_id));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2336:19: error: assignment to 'struct xfrm_aevent_id *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2336 |         aevent_id = NLMSG_DATA(hdr);
+      |                   ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2337:18: error: invalid use of undefined type 'struct xfrm_aevent_id'
+ 2337 |         aevent_id->flags = XFRM_AE_RVAL;
+      |                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2337:28: error: 'XFRM_AE_RVAL' undeclared (first use in this function)
+ 2337 |         aevent_id->flags = XFRM_AE_RVAL;
+      |                            ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2339:38: error: invalid use of undefined type 'struct xfrm_aevent_id'
+ 2339 |         host2xfrm(sa->dst, &aevent_id->sa_id.daddr);
+      |                                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2340:18: error: invalid use of undefined type 'struct xfrm_aevent_id'
+ 2340 |         aevent_id->sa_id.spi = sa->spi;
+      |                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2341:18: error: invalid use of undefined type 'struct xfrm_aevent_id'
+ 2341 |         aevent_id->sa_id.proto = sa->proto;
+      |                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2342:18: error: invalid use of undefined type 'struct xfrm_aevent_id'
+ 2342 |         aevent_id->sa_id.family = sa->dst->get_family(sa->dst);
+      |                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2348:60: error: 'XFRMA_IF_ID' undeclared (first use in this function)
+ 2348 |         if (sa->if_id && !add_uint32(hdr, sizeof(request), XFRMA_IF_ID, sa->if_id))
+      |                                                            ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2358:36: error: invalid use of undefined type 'struct nlmsghdr'
+ 2358 |                         switch (hdr->nlmsg_type)
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2360:38: error: 'XFRM_MSG_NEWAE' undeclared (first use in this function)
+ 2360 |                                 case XFRM_MSG_NEWAE:
+      |                                      ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2362:52: error: assignment to 'struct xfrm_aevent_id *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2362 |                                         out_aevent = NLMSG_DATA(hdr);
+      |                                                    ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2365:38: error: 'NLMSG_ERROR' undeclared (first use in this function)
+ 2365 |                                 case NLMSG_ERROR:
+      |                                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2372:45: error: assignment to 'struct nlmsghdr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2372 |                                         hdr = NLMSG_NEXT(hdr, len);
+      |                                             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2374:38: error: 'NLMSG_DONE' undeclared (first use in this function); did you mean 'MSG_MORE'?
+ 2374 |                                 case NLMSG_DONE:
+      |                                      ^~~~~~~~~~
+      |                                      MSG_MORE
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2383:37: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_aevent_id'
+ 2383 |                 rta = XFRM_RTA(out, struct xfrm_aevent_id);
+      |                                     ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:118:103: note: in definition of macro 'XFRM_RTA'
+  118 |                                                                                    NLMSG_ALIGN(sizeof(x))))
+      |                                                                                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2384:45: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_aevent_id'
+ 2384 |                 rtasize = XFRM_PAYLOAD(out, struct xfrm_aevent_id);
+      |                                             ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:123:56: note: in definition of macro 'XFRM_PAYLOAD'
+  123 | #define XFRM_PAYLOAD(nlh, x) NLMSG_PAYLOAD(nlh, sizeof(x))
+      |                                                        ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2387:32: error: invalid use of undefined type 'struct rtattr'
+ 2387 |                         if (rta->rta_type == XFRMA_LTIME_VAL &&
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2387:46: error: 'XFRMA_LTIME_VAL' undeclared (first use in this function)
+ 2387 |                         if (rta->rta_type == XFRMA_LTIME_VAL &&
+      |                                              ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2388:33: error: implicit declaration of function 'RTA_PAYLOAD'; did you mean 'XFRM_PAYLOAD'? [-Wimplicit-function-declaration]
+ 2388 |                                 RTA_PAYLOAD(rta) == sizeof(**lifetime))
+      |                                 ^~~~~~~~~~~
+      |                                 XFRM_PAYLOAD
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2388:59: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_lifetime_cur'
+ 2388 |                                 RTA_PAYLOAD(rta) == sizeof(**lifetime))
+      |                                                           ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2392:51: error: passing argument 2 of 'memcpy_noop' makes pointer from integer without a cast [-Wint-conversion]
+ 2392 |                                 memcpy(*lifetime, RTA_DATA(rta), RTA_PAYLOAD(rta));
+      |                                                   ^~~~~~~~~~~~~
+      |                                                   |
+      |                                                   int
+<strongswan>/src/libstrongswan/utils/utils/memory.h:55:37: note: in definition of macro 'memcpy'
+   55 | #define memcpy(d,s,n) memcpy_noop(d,s,n)
+      |                                     ^
+<strongswan>/src/libstrongswan/utils/utils/memory.h:48:56: note: expected 'const void *' but argument is of type 'int'
+   48 | static inline void *memcpy_noop(void *dst, const void *src, size_t n)
+      |                                            ~~~~~~~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2394:32: error: invalid use of undefined type 'struct rtattr'
+ 2394 |                         if (rta->rta_type == XFRMA_REPLAY_VAL &&
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2394:46: error: 'XFRMA_REPLAY_VAL' undeclared (first use in this function)
+ 2394 |                         if (rta->rta_type == XFRMA_REPLAY_VAL &&
+      |                                              ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2395:59: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_replay_state'
+ 2395 |                                 RTA_PAYLOAD(rta) == sizeof(**replay))
+      |                                                           ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2399:49: error: passing argument 2 of 'memcpy_noop' makes pointer from integer without a cast [-Wint-conversion]
+ 2399 |                                 memcpy(*replay, RTA_DATA(rta), RTA_PAYLOAD(rta));
+      |                                                 ^~~~~~~~~~~~~
+      |                                                 |
+      |                                                 int
+<strongswan>/src/libstrongswan/utils/utils/memory.h:55:37: note: in definition of macro 'memcpy'
+   55 | #define memcpy(d,s,n) memcpy_noop(d,s,n)
+      |                                     ^
+<strongswan>/src/libstrongswan/utils/utils/memory.h:48:56: note: expected 'const void *' but argument is of type 'int'
+   48 | static inline void *memcpy_noop(void *dst, const void *src, size_t n)
+      |                                            ~~~~~~~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2401:29: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2401 |                         rta = RTA_NEXT(rta, rtasize);
+      |                             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'get_lastused':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2415:29: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_usersa_info'
+ 2415 |         rta = XFRM_RTA(hdr, struct xfrm_usersa_info);
+      |                             ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:118:103: note: in definition of macro 'XFRM_RTA'
+  118 |                                                                                    NLMSG_ALIGN(sizeof(x))))
+      |                                                                                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2416:37: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_usersa_info'
+ 2416 |         rtasize = XFRM_PAYLOAD(hdr, struct xfrm_usersa_info);
+      |                                     ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:123:56: note: in definition of macro 'XFRM_PAYLOAD'
+  123 | #define XFRM_PAYLOAD(nlh, x) NLMSG_PAYLOAD(nlh, sizeof(x))
+      |                                                        ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2419:24: error: invalid use of undefined type 'struct rtattr'
+ 2419 |                 if (rta->rta_type == XFRMA_LASTUSED &&
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2419:38: error: 'XFRMA_LASTUSED' undeclared (first use in this function)
+ 2419 |                 if (rta->rta_type == XFRMA_LASTUSED &&
+      |                                      ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2425:21: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2425 |                 rta = RTA_NEXT(rta, rtasize);
+      |                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'query_sa':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2450:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2450 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2450:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2450 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2451:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2451 |         hdr->nlmsg_type = XFRM_MSG_GETSA;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2451:27: error: 'XFRM_MSG_GETSA' undeclared (first use in this function)
+ 2451 |         hdr->nlmsg_type = XFRM_MSG_GETSA;
+      |                           ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2452:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2452 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_usersa_id));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2452:46: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_usersa_id'
+ 2452 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_usersa_id));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2454:15: error: assignment to 'struct xfrm_usersa_id *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2454 |         sa_id = NLMSG_DATA(hdr);
+      |               ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2455:34: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2455 |         host2xfrm(id->dst, &sa_id->daddr);
+      |                                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2456:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2456 |         sa_id->spi = id->spi;
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2457:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2457 |         sa_id->proto = id->proto;
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2458:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2458 |         sa_id->family = id->dst->get_family(id->dst);
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2464:60: error: 'XFRMA_IF_ID' undeclared (first use in this function)
+ 2464 |         if (id->if_id && !add_uint32(hdr, sizeof(request), XFRMA_IF_ID, id->if_id))
+      |                                                            ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2474:36: error: invalid use of undefined type 'struct nlmsghdr'
+ 2474 |                         switch (hdr->nlmsg_type)
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2478:44: error: assignment to 'struct xfrm_usersa_info *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2478 |                                         sa = NLMSG_DATA(hdr);
+      |                                            ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2481:38: error: 'NLMSG_ERROR' undeclared (first use in this function)
+ 2481 |                                 case NLMSG_ERROR:
+      |                                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2487:45: error: assignment to 'struct nlmsghdr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2487 |                                         hdr = NLMSG_NEXT(hdr, len);
+      |                                             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2489:38: error: 'NLMSG_DONE' undeclared (first use in this function); did you mean 'MSG_MORE'?
+ 2489 |                                 case NLMSG_DONE:
+      |                                      ^~~~~~~~~~
+      |                                      MSG_MORE
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2505:36: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 2505 |                         *bytes = sa->curlft.bytes;
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2509:38: error: invalid use of undefined type 'struct xfrm_usersa_info'
+ 2509 |                         *packets = sa->curlft.packets;
+      |                                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'del_sa':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2549:34: error: 'IPPROTO_COMP' undeclared (first use in this function); did you mean 'IPPROTO_ICMP'?
+ 2549 |                         .proto = IPPROTO_COMP,
+      |                                  ^~~~~~~~~~~~
+      |                                  IPPROTO_ICMP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2563:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2563 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2563:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2563 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2563:44: error: 'NLM_F_ACK' undeclared (first use in this function)
+ 2563 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2564:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2564 |         hdr->nlmsg_type = XFRM_MSG_DELSA;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2564:27: error: 'XFRM_MSG_DELSA' undeclared (first use in this function)
+ 2564 |         hdr->nlmsg_type = XFRM_MSG_DELSA;
+      |                           ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2565:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2565 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_usersa_id));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2565:46: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_usersa_id'
+ 2565 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_usersa_id));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2567:15: error: assignment to 'struct xfrm_usersa_id *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2567 |         sa_id = NLMSG_DATA(hdr);
+      |               ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2568:34: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2568 |         host2xfrm(id->dst, &sa_id->daddr);
+      |                                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2569:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2569 |         sa_id->spi = id->spi;
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2570:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2570 |         sa_id->proto = id->proto;
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2571:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2571 |         sa_id->family = id->dst->get_family(id->dst);
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2577:60: error: 'XFRMA_IF_ID' undeclared (first use in this function)
+ 2577 |         if (id->if_id && !add_uint32(hdr, sizeof(request), XFRMA_IF_ID, id->if_id))
+      |                                                            ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'migrate_sa':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2621:34: error: 'IPPROTO_COMP' undeclared (first use in this function); did you mean 'IPPROTO_ICMP'?
+ 2621 |                         .proto = IPPROTO_COMP,
+      |                                  ^~~~~~~~~~~~
+      |                                  IPPROTO_ICMP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2645:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2645 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2645:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2645 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2645:44: error: 'NLM_F_ACK' undeclared (first use in this function)
+ 2645 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2646:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2646 |         hdr->nlmsg_type = XFRM_MSG_MIGRATE_STATE;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2646:27: error: 'XFRM_MSG_MIGRATE_STATE' undeclared (first use in this function)
+ 2646 |         hdr->nlmsg_type = XFRM_MSG_MIGRATE_STATE;
+      |                           ^~~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2647:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2647 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_user_migrate_state));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2647:46: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_user_migrate_state'
+ 2647 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_user_migrate_state));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2649:17: error: assignment to 'struct xfrm_user_migrate_state *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2649 |         migrate = NLMSG_DATA(hdr);
+      |                 ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2650:36: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2650 |         host2xfrm(id->dst, &migrate->id.daddr);
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2651:16: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2651 |         migrate->id.spi = id->spi;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2652:16: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2652 |         migrate->id.proto = id->proto;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2653:16: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2653 |         migrate->id.family = id->dst->get_family(id->dst);
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2654:16: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2654 |         migrate->old_mark.v = id->mark.value;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2655:16: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2655 |         migrate->old_mark.m = id->mark.mask;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2657:42: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2657 |         host2xfrm(data->new_src, &migrate->new_saddr);
+      |                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2658:42: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2658 |         host2xfrm(data->new_dst, &migrate->new_daddr);
+      |                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2659:16: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2659 |         migrate->new_reqid = data->new_reqid;
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2660:16: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2660 |         migrate->new_family = data->new_dst->get_family(data->new_dst);
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2671:32: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2671 |                         migrate->new_sel = ts2selector(first_src_ts, first_dst_ts,
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2675:40: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2675 |                                 migrate->new_sel.proto = 0;
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2676:40: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2676 |                                 migrate->new_sel.dport = migrate->new_sel.dport_mask = 0;
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2676:65: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2676 |                                 migrate->new_sel.dport = migrate->new_sel.dport_mask = 0;
+      |                                                                 ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2677:40: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2677 |                                 migrate->new_sel.sport = migrate->new_sel.sport_mask = 0;
+      |                                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2677:65: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2677 |                                 migrate->new_sel.sport = migrate->new_sel.sport_mask = 0;
+      |                                                                 ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2684:63: error: 'XFRMA_ENCAP' undeclared (first use in this function)
+ 2684 |                 encap = netlink_reserve(hdr, sizeof(request), XFRMA_ENCAP,
+      |                                                               ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2685:71: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_encap_tmpl'
+ 2685 |                                                                 sizeof(*encap));
+      |                                                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2690:22: error: invalid use of undefined type 'struct xfrm_encap_tmpl'
+ 2690 |                 encap->encap_type = UDP_ENCAP_ESPINUDP;
+      |                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2691:22: error: invalid use of undefined type 'struct xfrm_encap_tmpl'
+ 2691 |                 encap->encap_sport = htons(data->new_src->get_port(data->new_src));
+      |                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2692:22: error: invalid use of undefined type 'struct xfrm_encap_tmpl'
+ 2692 |                 encap->encap_dport = htons(data->new_dst->get_port(data->new_dst));
+      |                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2693:30: error: invalid use of undefined type 'struct xfrm_encap_tmpl'
+ 2693 |                 memset(&encap->encap_oa, 0, sizeof (xfrm_address_t));
+      |                              ^~
+<strongswan>/src/libstrongswan/utils/utils/memory.h:92:35: note: in definition of macro 'memset'
+   92 | #define memset(s,c,n) memset_noop(s,c,n)
+      |                                   ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2693:53: error: 'xfrm_address_t' undeclared (first use in this function)
+ 2693 |                 memset(&encap->encap_oa, 0, sizeof (xfrm_address_t));
+      |                                                     ^~~~~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/utils/memory.h:92:39: note: in definition of macro 'memset'
+   92 | #define memset(s,c,n) memset_noop(s,c,n)
+      |                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2698:71: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_encap_tmpl'
+ 2698 |                                                                 sizeof(*encap));
+      |                                                                       ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2709:93: error: passing argument 6 of 'add_hw_offload_sa' from incompatible pointer type [-Wincompatible-pointer-types]
+ 2709 |                                                            data->inbound, data->hw_offload, &offload))
+      |                                                                                             ^~~~~~~~
+      |                                                                                             |
+      |                                                                                             struct xfrm_user_offload **
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:1701:86: note: expected 'struct xfrm_user_offload **' but argument is of type 'struct xfrm_user_offload **'
+ 1701 |                                                           struct xfrm_user_offload **offload)
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2718:32: error: invalid use of undefined type 'struct xfrm_user_migrate_state'
+ 2718 |                         migrate->flags |= XFRM_MIGRATE_STATE_CLEAR_OFFLOAD;
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2718:43: error: 'XFRM_MIGRATE_STATE_CLEAR_OFFLOAD' undeclared (first use in this function)
+ 2718 |                         migrate->flags |= XFRM_MIGRATE_STATE_CLEAR_OFFLOAD;
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2729:24: error: invalid use of undefined type 'struct xfrm_user_offload'
+ 2729 |                 offload->flags &= ~XFRM_OFFLOAD_PACKET;
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2729:36: error: 'XFRM_OFFLOAD_PACKET' undeclared (first use in this function); did you mean 'HW_OFFLOAD_PACKET'?
+ 2729 |                 offload->flags &= ~XFRM_OFFLOAD_PACKET;
+      |                                    ^~~~~~~~~~~~~~~~~~~
+      |                                    HW_OFFLOAD_PACKET
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c: In function 'update_sa':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2794:26: error: 'IPPROTO_COMP' undeclared (first use in this function); did you mean 'IPPROTO_ICMP'?
+ 2794 |         if (id->proto != IPPROTO_COMP && this->sa_migrate &&
+      |                          ^~~~~~~~~~~~
+      |                          IPPROTO_ICMP
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2834:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2834 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2834:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2834 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2835:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2835 |         hdr->nlmsg_type = XFRM_MSG_GETSA;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2835:27: error: 'XFRM_MSG_GETSA' undeclared (first use in this function)
+ 2835 |         hdr->nlmsg_type = XFRM_MSG_GETSA;
+      |                           ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2836:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2836 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_usersa_id));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2836:46: error: invalid application of 'sizeof' to incomplete type 'struct xfrm_usersa_id'
+ 2836 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct xfrm_usersa_id));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2838:15: error: assignment to 'struct xfrm_usersa_id *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2838 |         sa_id = NLMSG_DATA(hdr);
+      |               ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2839:34: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2839 |         host2xfrm(id->dst, &sa_id->daddr);
+      |                                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2840:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2840 |         sa_id->spi = id->spi;
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2841:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2841 |         sa_id->proto = id->proto;
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2842:14: error: invalid use of undefined type 'struct xfrm_usersa_id'
+ 2842 |         sa_id->family = id->dst->get_family(id->dst);
+      |              ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2848:60: error: 'XFRMA_IF_ID' undeclared (first use in this function)
+ 2848 |         if (id->if_id && !add_uint32(hdr, sizeof(request), XFRMA_IF_ID, id->if_id))
+      |                                                            ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2858:36: error: invalid use of undefined type 'struct nlmsghdr'
+ 2858 |                         switch (hdr->nlmsg_type)
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:2865:38: error: 'NLMSG_ERROR' undeclared (first use in this function)
+ 2865 |                                 case NLMSG_ERROR:
+      |                                      ^~~~~~~~~~~
+compilation terminated due to -fmax-errors=400.

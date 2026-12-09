@@ -1,0 +1,40 @@
+=== classical_run2 (X25519 / ed25519) ===
+Traceback (most recent call last):
+  File "D:\Merit Grid\Post-Quantum-Cryptography-Based-VPN-Framework-For-Constrained-Devices\Benchmarking\8_openvpn\run_benchmark.py", line 260, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\Merit Grid\Post-Quantum-Cryptography-Based-VPN-Framework-For-Constrained-Devices\Benchmarking\8_openvpn\run_benchmark.py", line 255, in main
+    run_mode(mode, run, a.cycles, a.interval)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Merit Grid\Post-Quantum-Cryptography-Based-VPN-Framework-For-Constrained-Devices\Benchmarking\8_openvpn\run_benchmark.py", line 194, in run_mode
+    r = dexec(CL, f"python3 -u /bench/bench_loop.py --mode {mode} --cycles {cycles} "
+                  f"--interval {interval} --peer {SRV_IP} --tunnel-peer {TUN_SRV}",
+              check=False, timeout=cycles * 30 + 120)
+  File "D:\Merit Grid\Post-Quantum-Cryptography-Based-VPN-Framework-For-Constrained-Devices\Benchmarking\8_openvpn\run_benchmark.py", line 62, in dexec
+    return sh(args, check=check, timeout=timeout, input=stdin)
+  File "D:\Merit Grid\Post-Quantum-Cryptography-Based-VPN-Framework-For-Constrained-Devices\Benchmarking\8_openvpn\run_benchmark.py", line 53, in sh
+    r = subprocess.run(args, capture_output=True, text=True, env=ENV, timeout=timeout,
+                       encoding="utf-8", errors="replace", **kw)
+  File "C:\Python313\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\subprocess.py", line 1241, in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+  File "C:\Python313\Lib\subprocess.py", line 1280, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\subprocess.py", line 1609, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['docker', 'exec', 'pqc-ovpn-cl', 'sh', '-c', 'python3 -u /bench/bench_loop.py --mode classical --cycles 100 --interval 0.5 --peer 172.31.0.10 --tunnel-peer 10.9.0.1']' timed out after 3120 seconds
+=== full_pq_run1 (MLKEM512 / mldsa44) ===
+  ok in 178s  BENCH,O_full_pq,handshake_failures,100,0,,,,,,count
+all done
+=== pq_mlkem512_run1 (MLKEM512 / ed25519) ===
+  ok in 178s  BENCH,O_pq_mlkem512,handshake_failures,100,0,,,,,,count
+all done
+=== pq_mlkem512_run2 (MLKEM512 / ed25519) ===
+  ok in 178s  BENCH,O_pq_mlkem512,handshake_failures,100,0,,,,,,count
+all done
+=== classical_run2 (X25519 / ed25519) ===
+  ok in 175s  BENCH,O_classical,handshake_failures,100,0,,,,,,count
+all done

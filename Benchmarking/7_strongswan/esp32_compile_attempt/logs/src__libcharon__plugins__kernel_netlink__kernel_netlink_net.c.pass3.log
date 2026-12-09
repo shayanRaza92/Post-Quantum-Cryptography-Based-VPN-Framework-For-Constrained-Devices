@@ -1,0 +1,1097 @@
+In file included from <strongswan>/src/libstrongswan/collections/enumerator.h:28,
+                 from <strongswan>/src/libcharon/kernel/kernel_net.h:29,
+                 from <strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.h:25,
+                 from <strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:52:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from <strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:53:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_shared.h:39:25: error: field 'hdr' has incomplete type
+   39 |         struct nlmsghdr hdr;
+      |                         ^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_shared.h:41:40: error: 'RTA_ALIGNTO' undeclared here (not in a function)
+   41 | } netlink_buf_t __attribute__((aligned(RTA_ALIGNTO)));
+      |                                        ^~~~~~~~~~~
+In file included from <strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:60:
+<strongswan>/src/libstrongswan/threading/spinlock.h:25:27: error: conflicting types for 'spinlock_t'; have 'struct spinlock_t'
+   25 | typedef struct spinlock_t spinlock_t;
+      |                           ^~~~~~~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:49,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/esp_system/include/esp_task.h:24,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/include/lwipopts.h:20,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/opt.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/err.h:39,
+                 from <this-folder>/_errt_rename.h:1,
+                 from <command-line>:
+<esp32-package>/tools/esp32-libs/3.3.12/include/esp_hw_support/include/spinlock.h:45:3: note: previous declaration of 'spinlock_t' with type 'spinlock_t'
+   45 | } spinlock_t;
+      |   ^~~~~~~~~~
+In file included from <strongswan>/src/libstrongswan/utils/utils.h:52:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:82:20: error: 'RTM_NEWLINK' undeclared here (not in a function)
+   82 | ENUM(rt_msg_names, RTM_NEWLINK, RTM_GETRULE,
+      |                    ^~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/enum.h:83:42: note: in definition of macro 'ENUM_BEGIN'
+   83 |         static enum_name_t name##last = {first, last + \
+      |                                          ^~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:82:1: note: in expansion of macro 'ENUM'
+   82 | ENUM(rt_msg_names, RTM_NEWLINK, RTM_GETRULE,
+      | ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:82:33: error: 'RTM_GETRULE' undeclared here (not in a function)
+   82 | ENUM(rt_msg_names, RTM_NEWLINK, RTM_GETRULE,
+      |                                 ^~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/enum.h:83:49: note: in definition of macro 'ENUM_BEGIN'
+   83 |         static enum_name_t name##last = {first, last + \
+      |                                                 ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:82:1: note: in expansion of macro 'ENUM'
+   82 | ENUM(rt_msg_names, RTM_NEWLINK, RTM_GETRULE,
+      | ^~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'iface_entry_up':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:191:32: error: 'IFF_UP' undeclared (first use in this function)
+  191 |         return (iface->flags & IFF_UP) == IFF_UP;
+      |                                ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:191:32: note: each undeclared identifier is reported only once for each function it appears in
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'reinstall_routes':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:525:47: error: 'RTM_NEWROUTE' undeclared (first use in this function)
+  525 |                         manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE | NLM_F_EXCL,
+      |                                               ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:525:61: error: 'NLM_F_CREATE' undeclared (first use in this function)
+  525 |                         manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE | NLM_F_EXCL,
+      |                                                             ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:525:76: error: 'NLM_F_EXCL' undeclared (first use in this function)
+  525 |                         manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE | NLM_F_EXCL,
+      |                                                                            ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'is_address_better':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:859:25: error: 'IFA_F_DEPRECATED' undeclared (first use in this function); did you mean 'IDF_DEPRECATED'?
+  859 |         if ((a->flags & IFA_F_DEPRECATED) != (b->flags & IFA_F_DEPRECATED))
+      |                         ^~~~~~~~~~~~~~~~
+      |                         IDF_DEPRECATED
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:883:25: error: 'IFA_F_TEMPORARY' undeclared (first use in this function)
+  883 |         if ((a->flags & IFA_F_TEMPORARY) != (b->flags & IFA_F_TEMPORARY))
+      |                         ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'get_matching_address':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:943:57: error: 'IFA_F_DEPRECATED' undeclared (first use in this function); did you mean 'IDF_DEPRECATED'?
+  943 |                                         !(addr->flags & IFA_F_DEPRECATED))
+      |                                                         ^~~~~~~~~~~~~~~~
+      |                                                         IDF_DEPRECATED
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'process_link':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1089:33: error: implicit declaration of function 'NLMSG_DATA'; did you mean 'CMSG_DATA'? [-Wimplicit-function-declaration]
+ 1089 |         struct ifinfomsg* msg = NLMSG_DATA(hdr);
+      |                                 ^~~~~~~~~~
+      |                                 CMSG_DATA
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1089:33: error: initialization of 'struct ifinfomsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1090:30: error: implicit declaration of function 'IFLA_RTA' [-Wimplicit-function-declaration]
+ 1090 |         struct rtattr *rta = IFLA_RTA(msg);
+      |                              ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1090:30: error: initialization of 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1091:26: error: implicit declaration of function 'IFLA_PAYLOAD' [-Wimplicit-function-declaration]
+ 1091 |         size_t rtasize = IFLA_PAYLOAD (hdr);
+      |                          ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1097:16: error: implicit declaration of function 'RTA_OK'; did you mean 'R_OK'? [-Wimplicit-function-declaration]
+ 1097 |         while (RTA_OK(rta, rtasize))
+      |                ^~~~~~
+      |                R_OK
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1099:28: error: invalid use of undefined type 'struct rtattr'
+ 1099 |                 switch (rta->rta_type)
+      |                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1101:30: error: 'IFLA_IFNAME' undeclared (first use in this function)
+ 1101 |                         case IFLA_IFNAME:
+      |                              ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1102:40: error: implicit declaration of function 'RTA_DATA' [-Wimplicit-function-declaration]
+ 1102 |                                 name = RTA_DATA(rta);
+      |                                        ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1102:38: error: assignment to 'char *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1102 |                                 name = RTA_DATA(rta);
+      |                                      ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1105:23: error: implicit declaration of function 'RTA_NEXT' [-Wimplicit-function-declaration]
+ 1105 |                 rta = RTA_NEXT(rta, rtasize);
+      |                       ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1105:21: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1105 |                 rta = RTA_NEXT(rta, rtasize);
+      |                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1113:20: error: invalid use of undefined type 'struct nlmsghdr'
+ 1113 |         switch (hdr->nlmsg_type)
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1118:101: error: invalid use of undefined type 'struct ifinfomsg'
+ 1118 |                                                                                  (void**)&entry, msg->ifi_index))
+      |                                                                                                     ^~
+In file included from <strongswan>/src/libstrongswan/utils/utils.h:61:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1121:55: error: invalid use of undefined type 'struct ifinfomsg'
+ 1121 |                                         .ifindex = msg->ifi_index,
+      |                                                       ^~
+<strongswan>/src/libstrongswan/utils/utils/object.h:45:81: note: in definition of macro 'INIT'
+   45 |                                                    *(this) = (typeof(*(this))){ __VA_ARGS__ }; (this); })
+      |                                                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1132:54: error: 'IFF_UP' undeclared (first use in this function)
+ 1132 |                                 if (!(entry->flags & IFF_UP) && (msg->ifi_flags & IFF_UP))
+      |                                                      ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1132:69: error: invalid use of undefined type 'struct ifinfomsg'
+ 1132 |                                 if (!(entry->flags & IFF_UP) && (msg->ifi_flags & IFF_UP))
+      |                                                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1137:69: error: invalid use of undefined type 'struct ifinfomsg'
+ 1137 |                                 if ((entry->flags & IFF_UP) && !(msg->ifi_flags & IFF_UP))
+      |                                                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1143:43: error: invalid use of undefined type 'struct ifinfomsg'
+ 1143 |                         entry->flags = msg->ifi_flags;
+      |                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1146:22: error: 'RTM_DELLINK' undeclared (first use in this function)
+ 1146 |                 case RTM_DELLINK:
+      |                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1151:60: error: invalid use of undefined type 'struct ifinfomsg'
+ 1151 |                                 if (current->ifindex == msg->ifi_index)
+      |                                                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'process_addr':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1190:33: error: initialization of 'struct ifaddrmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1190 |         struct ifaddrmsg* msg = NLMSG_DATA(hdr);
+      |                                 ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1191:30: error: implicit declaration of function 'IFA_RTA' [-Wimplicit-function-declaration]
+ 1191 |         struct rtattr *rta = IFA_RTA(msg);
+      |                              ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1191:30: error: initialization of 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1192:26: error: implicit declaration of function 'IFA_PAYLOAD' [-Wimplicit-function-declaration]
+ 1192 |         size_t rtasize = IFA_PAYLOAD (hdr);
+      |                          ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1201:28: error: invalid use of undefined type 'struct rtattr'
+ 1201 |                 switch (rta->rta_type)
+      |                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1203:30: error: 'IFA_LOCAL' undeclared (first use in this function)
+ 1203 |                         case IFA_LOCAL:
+      |                              ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1204:43: error: assignment to 'u_char *' {aka 'unsigned char *'} from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1204 |                                 local.ptr = RTA_DATA(rta);
+      |                                           ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1205:45: error: implicit declaration of function 'RTA_PAYLOAD' [-Wimplicit-function-declaration]
+ 1205 |                                 local.len = RTA_PAYLOAD(rta);
+      |                                             ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1207:30: error: 'IFA_ADDRESS' undeclared (first use in this function)
+ 1207 |                         case IFA_ADDRESS:
+      |                              ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1208:45: error: assignment to 'u_char *' {aka 'unsigned char *'} from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1208 |                                 address.ptr = RTA_DATA(rta);
+      |                                             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1212:21: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1212 |                 rta = RTA_NEXT(rta, rtasize);
+      |                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1220:50: error: invalid use of undefined type 'struct ifaddrmsg'
+ 1220 |                 host = host_create_from_chunk(msg->ifa_family, local, 0);
+      |                                                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1224:50: error: invalid use of undefined type 'struct ifaddrmsg'
+ 1224 |                 host = host_create_from_chunk(msg->ifa_family, address, 0);
+      |                                                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1234:85: error: invalid use of undefined type 'struct ifaddrmsg'
+ 1234 |                                                                  (void**)&iface, msg->ifa_index))
+      |                                                                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1245:32: error: invalid use of undefined type 'struct nlmsghdr'
+ 1245 |                         if (hdr->nlmsg_type == RTM_NEWADDR)
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1245:48: error: 'RTM_NEWADDR' undeclared (first use in this function)
+ 1245 |                         if (hdr->nlmsg_type == RTM_NEWADDR)
+      |                                                ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1265:32: error: invalid use of undefined type 'struct nlmsghdr'
+ 1265 |                         if (hdr->nlmsg_type == RTM_DELADDR)
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1265:48: error: 'RTM_DELADDR' undeclared (first use in this function)
+ 1265 |                         if (hdr->nlmsg_type == RTM_DELADDR)
+      |                                                ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1279:59: error: invalid use of undefined type 'struct ifaddrmsg'
+ 1279 |                         else if (entry->addr->flags != msg->ifa_flags)
+      |                                                           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1282:57: error: invalid use of undefined type 'struct ifaddrmsg'
+ 1282 |                                 entry->addr->flags = msg->ifa_flags;
+      |                                                         ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1293:32: error: invalid use of undefined type 'struct nlmsghdr'
+ 1293 |                         if (hdr->nlmsg_type == RTM_NEWADDR)
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1300:53: error: invalid use of undefined type 'struct ifaddrmsg'
+ 1300 |                                         .flags = msg->ifa_flags,
+      |                                                     ^~
+<strongswan>/src/libstrongswan/utils/utils/object.h:45:81: note: in definition of macro 'INIT'
+   45 |                                                    *(this) = (typeof(*(this))){ __VA_ARGS__ }; (this); })
+      |                                                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1301:53: error: invalid use of undefined type 'struct ifaddrmsg'
+ 1301 |                                         .scope = msg->ifa_scope,
+      |                                                     ^~
+<strongswan>/src/libstrongswan/utils/utils/object.h:45:81: note: in definition of macro 'INIT'
+   45 |                                                    *(this) = (typeof(*(this))){ __VA_ARGS__ }; (this); })
+      |                                                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1311:46: error: 'IFF_UP' undeclared (first use in this function)
+ 1311 |                 if (found && (iface->flags & IFF_UP))
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'process_route':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1345:29: error: initialization of 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1345 |         struct rtmsg* msg = NLMSG_DATA(hdr);
+      |                             ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1346:30: error: implicit declaration of function 'RTM_RTA' [-Wimplicit-function-declaration]
+ 1346 |         struct rtattr *rta = RTM_RTA(msg);
+      |                              ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1346:30: error: initialization of 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1347:26: error: implicit declaration of function 'RTM_PAYLOAD' [-Wimplicit-function-declaration]
+ 1347 |         size_t rtasize = RTM_PAYLOAD(hdr);
+      |                          ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1352:16: error: invalid use of undefined type 'struct rtmsg'
+ 1352 |         if (msg->rtm_table && (msg->rtm_table == this->routing_table ||
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1352:35: error: invalid use of undefined type 'struct rtmsg'
+ 1352 |         if (msg->rtm_table && (msg->rtm_table == this->routing_table ||
+      |                                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1353:55: error: invalid use of undefined type 'struct rtmsg'
+ 1353 |                                                    msg->rtm_table == RT_TABLE_LOCAL))
+      |                                                       ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1353:70: error: 'RT_TABLE_LOCAL' undeclared (first use in this function)
+ 1353 |                                                    msg->rtm_table == RT_TABLE_LOCAL))
+      |                                                                      ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1357:21: error: invalid use of undefined type 'struct rtmsg'
+ 1357 |         else if (msg->rtm_flags & RTM_F_CLONED)
+      |                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1357:35: error: 'RTM_F_CLONED' undeclared (first use in this function)
+ 1357 |         else if (msg->rtm_flags & RTM_F_CLONED)
+      |                                   ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1364:28: error: invalid use of undefined type 'struct rtattr'
+ 1364 |                 switch (rta->rta_type)
+      |                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1367:30: error: 'RTA_TABLE' undeclared (first use in this function)
+ 1367 |                         case RTA_TABLE:
+      |                              ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1377:30: error: 'RTA_PREFSRC' undeclared (first use in this function)
+ 1377 |                         case RTA_PREFSRC:
+      |                              ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1379:66: error: invalid use of undefined type 'struct rtmsg'
+ 1379 |                                 host = host_create_from_chunk(msg->rtm_family,
+      |                                                                  ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1380:70: error: passing argument 1 of 'chunk_create' makes pointer from integer without a cast [-Wint-conversion]
+ 1380 |                                                         chunk_create(RTA_DATA(rta), RTA_PAYLOAD(rta)), 0);
+      |                                                                      ^~~~~~~~~~~~~
+      |                                                                      |
+      |                                                                      int
+In file included from <strongswan>/src/libstrongswan/networking/host.h:29,
+                 from <strongswan>/src/libcharon/kernel/kernel_net.h:30:
+<strongswan>/src/libstrongswan/utils/chunk.h:59:44: note: expected 'u_char *' {aka 'unsigned char *'} but argument is of type 'int'
+   59 | static inline chunk_t chunk_create(u_char *ptr, size_t len)
+      |                                    ~~~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1382:30: error: 'RTA_OIF' undeclared (first use in this function)
+ 1382 |                         case RTA_OIF:
+      |                              ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1389:21: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1389 |                 rta = RTA_NEXT(rta, rtasize);
+      |                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1400:64: error: invalid use of undefined type 'struct rtmsg'
+ 1400 |                 host = get_interface_address(this, rta_oif, msg->rtm_family,
+      |                                                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'process_rule':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1421:29: error: initialization of 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1421 |         struct rtmsg* msg = NLMSG_DATA(hdr);
+      |                             ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1422:30: error: initialization of 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1422 |         struct rtattr *rta = RTM_RTA(msg);
+      |                              ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1426:16: error: invalid use of undefined type 'struct rtmsg'
+ 1426 |         if (msg->rtm_table && (msg->rtm_table == this->routing_table ||
+      |                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1426:35: error: invalid use of undefined type 'struct rtmsg'
+ 1426 |         if (msg->rtm_table && (msg->rtm_table == this->routing_table ||
+      |                                   ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1427:55: error: invalid use of undefined type 'struct rtmsg'
+ 1427 |                                                    msg->rtm_table == RT_TABLE_LOCAL))
+      |                                                       ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1427:70: error: 'RT_TABLE_LOCAL' undeclared (first use in this function)
+ 1427 |                                                    msg->rtm_table == RT_TABLE_LOCAL))
+      |                                                                      ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1434:28: error: invalid use of undefined type 'struct rtattr'
+ 1434 |                 switch (rta->rta_type)
+      |                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1436:30: error: 'FRA_TABLE' undeclared (first use in this function)
+ 1436 |                         case FRA_TABLE:
+      |                              ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1445:21: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1445 |                 rta = RTA_NEXT(rta, rtasize);
+      |                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function '_cb_receive_events':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1454:20: error: invalid use of undefined type 'struct nlmsghdr'
+ 1454 |         switch (hdr->nlmsg_type)
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1456:22: error: 'RTM_NEWADDR' undeclared (first use in this function)
+ 1456 |                 case RTM_NEWADDR:
+      |                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1457:22: error: 'RTM_DELADDR' undeclared (first use in this function)
+ 1457 |                 case RTM_DELADDR:
+      |                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1461:22: error: 'RTM_DELLINK' undeclared (first use in this function)
+ 1461 |                 case RTM_DELLINK:
+      |                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1464:22: error: 'RTM_NEWROUTE' undeclared (first use in this function)
+ 1464 |                 case RTM_NEWROUTE:
+      |                      ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1465:22: error: 'RTM_DELROUTE' undeclared (first use in this function)
+ 1465 |                 case RTM_DELROUTE:
+      |                      ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1471:22: error: 'RTM_NEWRULE' undeclared (first use in this function)
+ 1471 |                 case RTM_NEWRULE:
+      |                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1472:22: error: 'RTM_DELRULE' undeclared (first use in this function)
+ 1472 |                 case RTM_DELRULE:
+      |                      ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function '_cb_filter_addresses':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1515:35: error: 'IFA_F_DEPRECATED' undeclared (first use in this function); did you mean 'IDF_DEPRECATED'?
+ 1515 |                 if (addr->flags & IFA_F_DEPRECATED ||
+      |                                   ^~~~~~~~~~~~~~~~
+      |                                   IDF_DEPRECATED
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1516:40: error: 'RT_SCOPE_LINK' undeclared (first use in this function)
+ 1516 |                         addr->scope >= RT_SCOPE_LINK)
+      |                                        ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1522:57: error: 'IFA_F_TEMPORARY' undeclared (first use in this function)
+ 1522 |                         bool temporary = (addr->flags & IFA_F_TEMPORARY) == IFA_F_TEMPORARY;
+      |                                                         ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function '_cb_filter_interfaces':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1558:76: error: 'IFF_LOOPBACK' undeclared (first use in this function); did you mean 'IP_LOOPBACKNET'?
+ 1558 |                 if (!(data->which & ADDR_TYPE_LOOPBACK) && (iface->flags & IFF_LOOPBACK))
+      |                                                                            ^~~~~~~~~~~~
+      |                                                                            IP_LOOPBACKNET
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1562:73: error: 'IFF_UP' undeclared (first use in this function)
+ 1562 |                 if (!(data->which & ADDR_TYPE_DOWN) && !(iface->flags & IFF_UP))
+      |                                                                         ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'route_usable':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1723:13: error: assignment to 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1723 |         msg = NLMSG_DATA(hdr);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1724:20: error: invalid use of undefined type 'struct rtmsg'
+ 1724 |         switch (msg->rtm_type)
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1726:22: error: 'RTN_BLACKHOLE' undeclared (first use in this function)
+ 1726 |                 case RTN_BLACKHOLE:
+      |                      ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1727:22: error: 'RTN_UNREACHABLE' undeclared (first use in this function)
+ 1727 |                 case RTN_UNREACHABLE:
+      |                      ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1728:22: error: 'RTN_PROHIBIT' undeclared (first use in this function)
+ 1728 |                 case RTN_PROHIBIT:
+      |                      ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1729:22: error: 'RTN_THROW' undeclared (first use in this function)
+ 1729 |                 case RTN_THROW:
+      |                      ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1731:22: error: 'RTN_LOCAL' undeclared (first use in this function)
+ 1731 |                 case RTN_LOCAL:
+      |                      ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'parse_route':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1750:13: error: assignment to 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1750 |         msg = NLMSG_DATA(hdr);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1751:13: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1751 |         rta = RTM_RTA(msg);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1757:39: error: invalid use of undefined type 'struct rtmsg'
+ 1757 |                         .dst_len = msg->rtm_dst_len,
+      |                                       ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1758:39: error: invalid use of undefined type 'struct rtmsg'
+ 1758 |                         .src_len = msg->rtm_src_len,
+      |                                       ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1759:37: error: invalid use of undefined type 'struct rtmsg'
+ 1759 |                         .table = msg->rtm_table,
+      |                                     ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1765:39: error: invalid use of undefined type 'struct rtmsg'
+ 1765 |                         .dst_len = msg->rtm_dst_len,
+      |                                       ^~
+<strongswan>/src/libstrongswan/utils/utils/object.h:45:81: note: in definition of macro 'INIT'
+   45 |                                                    *(this) = (typeof(*(this))){ __VA_ARGS__ }; (this); })
+      |                                                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1766:39: error: invalid use of undefined type 'struct rtmsg'
+ 1766 |                         .src_len = msg->rtm_src_len,
+      |                                       ^~
+<strongswan>/src/libstrongswan/utils/utils/object.h:45:81: note: in definition of macro 'INIT'
+   45 |                                                    *(this) = (typeof(*(this))){ __VA_ARGS__ }; (this); })
+      |                                                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1767:37: error: invalid use of undefined type 'struct rtmsg'
+ 1767 |                         .table = msg->rtm_table,
+      |                                     ^~
+<strongswan>/src/libstrongswan/utils/utils/object.h:45:81: note: in definition of macro 'INIT'
+   45 |                                                    *(this) = (typeof(*(this))){ __VA_ARGS__ }; (this); })
+      |                                                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1773:28: error: invalid use of undefined type 'struct rtattr'
+ 1773 |                 switch (rta->rta_type)
+      |                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1775:30: error: 'RTA_PREFSRC' undeclared (first use in this function)
+ 1775 |                         case RTA_PREFSRC:
+      |                              ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1776:64: error: passing argument 1 of 'chunk_create' makes pointer from integer without a cast [-Wint-conversion]
+ 1776 |                                 route->pref_src = chunk_create(RTA_DATA(rta), RTA_PAYLOAD(rta));
+      |                                                                ^~~~~~~~~~~~~
+      |                                                                |
+      |                                                                int
+<strongswan>/src/libstrongswan/utils/chunk.h:59:44: note: expected 'u_char *' {aka 'unsigned char *'} but argument is of type 'int'
+   59 | static inline chunk_t chunk_create(u_char *ptr, size_t len)
+      |                                    ~~~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1778:30: error: 'RTA_GATEWAY' undeclared (first use in this function)
+ 1778 |                         case RTA_GATEWAY:
+      |                              ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1779:59: error: passing argument 1 of 'chunk_create' makes pointer from integer without a cast [-Wint-conversion]
+ 1779 |                                 route->gtw = chunk_create(RTA_DATA(rta), RTA_PAYLOAD(rta));
+      |                                                           ^~~~~~~~~~~~~
+      |                                                           |
+      |                                                           int
+<strongswan>/src/libstrongswan/utils/chunk.h:59:44: note: expected 'u_char *' {aka 'unsigned char *'} but argument is of type 'int'
+   59 | static inline chunk_t chunk_create(u_char *ptr, size_t len)
+      |                                    ~~~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1781:30: error: 'RTA_DST' undeclared (first use in this function)
+ 1781 |                         case RTA_DST:
+      |                              ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1782:59: error: passing argument 1 of 'chunk_create' makes pointer from integer without a cast [-Wint-conversion]
+ 1782 |                                 route->dst = chunk_create(RTA_DATA(rta), RTA_PAYLOAD(rta));
+      |                                                           ^~~~~~~~~~~~~
+      |                                                           |
+      |                                                           int
+<strongswan>/src/libstrongswan/utils/chunk.h:59:44: note: expected 'u_char *' {aka 'unsigned char *'} but argument is of type 'int'
+   59 | static inline chunk_t chunk_create(u_char *ptr, size_t len)
+      |                                    ~~~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1784:30: error: 'RTA_SRC' undeclared (first use in this function)
+ 1784 |                         case RTA_SRC:
+      |                              ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1785:59: error: passing argument 1 of 'chunk_create' makes pointer from integer without a cast [-Wint-conversion]
+ 1785 |                                 route->src = chunk_create(RTA_DATA(rta), RTA_PAYLOAD(rta));
+      |                                                           ^~~~~~~~~~~~~
+      |                                                           |
+      |                                                           int
+<strongswan>/src/libstrongswan/utils/chunk.h:59:44: note: expected 'u_char *' {aka 'unsigned char *'} but argument is of type 'int'
+   59 | static inline chunk_t chunk_create(u_char *ptr, size_t len)
+      |                                    ~~~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1787:30: error: 'RTA_OIF' undeclared (first use in this function)
+ 1787 |                         case RTA_OIF:
+      |                              ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1793:30: error: 'RTA_PRIORITY' undeclared (first use in this function)
+ 1793 |                         case RTA_PRIORITY:
+      |                              ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1800:30: error: 'RTA_TABLE' undeclared (first use in this function)
+ 1800 |                         case RTA_TABLE:
+      |                              ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1808:21: error: assignment to 'struct rtattr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1808 |                 rta = RTA_NEXT(rta, rtasize);
+      |                     ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'get_route':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1845:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1845 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1845:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 1845 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1846:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1846 |         hdr->nlmsg_type = RTM_GETROUTE;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1846:27: error: 'RTM_GETROUTE' undeclared (first use in this function)
+ 1846 |         hdr->nlmsg_type = RTM_GETROUTE;
+      |                           ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1847:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 1847 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1847:26: error: implicit declaration of function 'NLMSG_LENGTH' [-Wimplicit-function-declaration]
+ 1847 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |                          ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1847:46: error: invalid application of 'sizeof' to incomplete type 'struct rtmsg'
+ 1847 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1849:13: error: assignment to 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1849 |         msg = NLMSG_DATA(hdr);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1850:12: error: invalid use of undefined type 'struct rtmsg'
+ 1850 |         msg->rtm_family = family;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1856:44: error: 'RTA_MARK' undeclared (first use in this function)
+ 1856 |                 netlink_add_attribute(hdr, RTA_MARK, chunk, sizeof(request));
+      |                                            ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1865:28: error: invalid use of undefined type 'struct nlmsghdr'
+ 1865 |                         hdr->nlmsg_flags |= NLM_F_DUMP;
+      |                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1865:45: error: 'NLM_F_DUMP' undeclared (first use in this function)
+ 1865 |                         hdr->nlmsg_flags |= NLM_F_DUMP;
+      |                                             ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1871:24: error: invalid use of undefined type 'struct nlmsghdr'
+ 1871 |                 if (hdr->nlmsg_flags & NLM_F_DUMP)
+      |                        ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1873:52: error: 'RTA_PREFSRC' undeclared (first use in this function)
+ 1873 |                         netlink_add_attribute(hdr, RTA_PREFSRC, chunk, sizeof(request));
+      |                                                    ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1877:52: error: 'RTA_SRC' undeclared (first use in this function)
+ 1877 |                         netlink_add_attribute(hdr, RTA_SRC, chunk, sizeof(request));
+      |                                                    ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1884:44: error: 'RTA_DST' undeclared (first use in this function)
+ 1884 |                 netlink_add_attribute(hdr, RTA_DST, chunk, sizeof(request));
+      |                                            ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1896:29: error: implicit declaration of function 'NLMSG_OK' [-Wimplicit-function-declaration]
+ 1896 |         for (current = out; NLMSG_OK(current, len);
+      |                             ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1897:28: error: implicit declaration of function 'NLMSG_NEXT' [-Wimplicit-function-declaration]
+ 1897 |                  current = NLMSG_NEXT(current, len))
+      |                            ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1897:26: error: assignment to 'struct nlmsghdr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 1897 |                  current = NLMSG_NEXT(current, len))
+      |                          ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1899:32: error: invalid use of undefined type 'struct nlmsghdr'
+ 1899 |                 switch (current->nlmsg_type)
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1901:30: error: 'NLMSG_DONE' undeclared (first use in this function); did you mean 'MSG_MORE'?
+ 1901 |                         case NLMSG_DONE:
+      |                              ^~~~~~~~~~
+      |                              MSG_MORE
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1903:30: error: 'RTM_NEWROUTE' undeclared (first use in this function)
+ 1903 |                         case RTM_NEWROUTE:
+      |                              ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1935:81: error: invalid use of undefined type 'struct rtmsg'
+ 1935 |                                         host_t *src = host_create_from_chunk(msg->rtm_family,
+      |                                                                                 ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:1990:92: error: invalid use of undefined type 'struct rtmsg'
+ 1990 |                                                                                         msg->rtm_family, dest, candidate);
+      |                                                                                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2008:71: error: invalid use of undefined type 'struct rtmsg'
+ 2008 |                         route->src_host = get_subnet_address(this, msg->rtm_family,
+      |                                                                       ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2026:92: error: invalid use of undefined type 'struct rtmsg'
+ 2026 |                                                                                         msg->rtm_family, dest, candidate);
+      |                                                                                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2043:57: error: invalid use of undefined type 'struct rtmsg'
+ 2043 |                         gtw = host_create_from_chunk(msg->rtm_family, route->gtw, 0);
+      |                                                         ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2072:58: error: invalid use of undefined type 'struct rtmsg'
+ 2072 |                         addr = host_create_from_chunk(msg->rtm_family, best->gtw, 0);
+      |                                                          ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'enumerate_subnets':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2167:31: error: assignment to 'struct nlmsghdr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2167 |                 this->current = NLMSG_NEXT(this->current, this->len);
+      |                               ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2174:38: error: invalid use of undefined type 'struct nlmsghdr'
+ 2174 |                 switch (this->current->nlmsg_type)
+      |                                      ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2176:30: error: 'NLMSG_DONE' undeclared (first use in this function); did you mean 'MSG_MORE'?
+ 2176 |                         case NLMSG_DONE:
+      |                              ^~~~~~~~~~
+      |                              MSG_MORE
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2178:30: error: 'RTM_NEWROUTE' undeclared (first use in this function)
+ 2178 |                         case RTM_NEWROUTE:
+      |                              ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2189:72: error: 'RT_TABLE_LOCAL' undeclared (first use in this function)
+ 2189 |                                                         route.table == RT_TABLE_LOCAL ||
+      |                                                                        ^~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2213:31: error: assignment to 'struct nlmsghdr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2213 |                 this->current = NLMSG_NEXT(this->current, this->len);
+      |                               ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'create_local_subnet_enumerator':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2230:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2230 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2230:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2230 |         hdr->nlmsg_flags = NLM_F_REQUEST;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2231:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2231 |         hdr->nlmsg_type = RTM_GETROUTE;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2231:27: error: 'RTM_GETROUTE' undeclared (first use in this function)
+ 2231 |         hdr->nlmsg_type = RTM_GETROUTE;
+      |                           ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2232:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2232 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2232:46: error: invalid application of 'sizeof' to incomplete type 'struct rtmsg'
+ 2232 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2233:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2233 |         hdr->nlmsg_flags |= NLM_F_DUMP;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2233:29: error: 'NLM_F_DUMP' undeclared (first use in this function)
+ 2233 |         hdr->nlmsg_flags |= NLM_F_DUMP;
+      |                             ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2235:13: error: assignment to 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2235 |         msg = NLMSG_DATA(hdr);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2236:12: error: invalid use of undefined type 'struct rtmsg'
+ 2236 |         msg->rtm_scope = RT_SCOPE_LINK;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2236:26: error: 'RT_SCOPE_LINK' undeclared (first use in this function)
+ 2236 |         msg->rtm_scope = RT_SCOPE_LINK;
+      |                          ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'manage_addrlabel':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2275:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2275 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2275:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2275 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2275:44: error: 'NLM_F_ACK' undeclared (first use in this function)
+ 2275 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2276:27: error: 'RTM_NEWADDRLABEL' undeclared (first use in this function)
+ 2276 |         if (nlmsg_type == RTM_NEWADDRLABEL)
+      |                           ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2278:20: error: invalid use of undefined type 'struct nlmsghdr'
+ 2278 |                 hdr->nlmsg_flags |= NLM_F_CREATE | NLM_F_EXCL;
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2278:37: error: 'NLM_F_CREATE' undeclared (first use in this function)
+ 2278 |                 hdr->nlmsg_flags |= NLM_F_CREATE | NLM_F_EXCL;
+      |                                     ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2278:52: error: 'NLM_F_EXCL' undeclared (first use in this function)
+ 2278 |                 hdr->nlmsg_flags |= NLM_F_CREATE | NLM_F_EXCL;
+      |                                                    ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2280:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2280 |         hdr->nlmsg_type = nlmsg_type;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2281:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2281 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct ifaddrlblmsg));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2281:46: error: invalid application of 'sizeof' to incomplete type 'struct ifaddrlblmsg'
+ 2281 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct ifaddrlblmsg));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2283:13: error: assignment to 'struct ifaddrlblmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2283 |         msg = NLMSG_DATA(hdr);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2284:12: error: invalid use of undefined type 'struct ifaddrlblmsg'
+ 2284 |         msg->ifal_family = ip->get_family(ip);
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2285:12: error: invalid use of undefined type 'struct ifaddrlblmsg'
+ 2285 |         msg->ifal_prefixlen = chunk.len * 8;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2287:36: error: 'IFAL_ADDRESS' undeclared (first use in this function)
+ 2287 |         netlink_add_attribute(hdr, IFAL_ADDRESS, chunk, sizeof(request));
+      |                                    ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2291:36: error: 'IFAL_LABEL' undeclared (first use in this function)
+ 2291 |         netlink_add_attribute(hdr, IFAL_LABEL, chunk_from_thing(label),
+      |                                    ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'manage_ipaddr':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2314:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2314 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | flags;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2314:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2314 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | flags;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2314:44: error: 'NLM_F_ACK' undeclared (first use in this function)
+ 2314 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | flags;
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2315:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2315 |         hdr->nlmsg_type = nlmsg_type;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2316:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2316 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct ifaddrmsg));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2316:46: error: invalid application of 'sizeof' to incomplete type 'struct ifaddrmsg'
+ 2316 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct ifaddrmsg));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2318:13: error: assignment to 'struct ifaddrmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2318 |         msg = NLMSG_DATA(hdr);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2319:12: error: invalid use of undefined type 'struct ifaddrmsg'
+ 2319 |         msg->ifa_family = ip->get_family(ip);
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2320:12: error: invalid use of undefined type 'struct ifaddrmsg'
+ 2320 |         msg->ifa_flags = 0;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2321:12: error: invalid use of undefined type 'struct ifaddrmsg'
+ 2321 |         msg->ifa_prefixlen = prefix < 0 ? chunk.len * 8 : prefix;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2322:12: error: invalid use of undefined type 'struct ifaddrmsg'
+ 2322 |         msg->ifa_scope = RT_SCOPE_UNIVERSE;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2322:26: error: 'RT_SCOPE_UNIVERSE' undeclared (first use in this function)
+ 2322 |         msg->ifa_scope = RT_SCOPE_UNIVERSE;
+      |                          ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2323:12: error: invalid use of undefined type 'struct ifaddrmsg'
+ 2323 |         msg->ifa_index = if_index;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2325:36: error: 'IFA_LOCAL' undeclared (first use in this function)
+ 2325 |         netlink_add_attribute(hdr, IFA_LOCAL, chunk, sizeof(request));
+      |                                    ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2337:53: error: 'RTM_NEWADDR' undeclared (first use in this function)
+ 2337 |                         int labelop = nlmsg_type == RTM_NEWADDR ? RTM_NEWADDRLABEL
+      |                                                     ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2337:67: error: 'RTM_NEWADDRLABEL' undeclared (first use in this function)
+ 2337 |                         int labelop = nlmsg_type == RTM_NEWADDR ? RTM_NEWADDRLABEL
+      |                                                                   ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2338:107: error: 'RTM_DELADDRLABEL' undeclared (first use in this function)
+ 2338 |                                                                                                         : RTM_DELADDRLABEL;
+      |                                                                                                           ^~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2345:40: error: variable 'cache' has initializer but incomplete type
+ 2345 |                                 struct ifa_cacheinfo cache = {
+      |                                        ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2346:42: error: 'struct ifa_cacheinfo' has no member named 'ifa_valid'
+ 2346 |                                         .ifa_valid = 0xFFFFFFFF,
+      |                                          ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2346:54: warning: excess elements in struct initializer
+ 2346 |                                         .ifa_valid = 0xFFFFFFFF,
+      |                                                      ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2346:54: note: (near initialization for 'cache')
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2347:42: error: 'struct ifa_cacheinfo' has no member named 'ifa_prefered'
+ 2347 |                                         .ifa_prefered = 0,
+      |                                          ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2347:57: warning: excess elements in struct initializer
+ 2347 |                                         .ifa_prefered = 0,
+      |                                                         ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2347:57: note: (near initialization for 'cache')
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2345:54: error: storage size of 'cache' isn't known
+ 2345 |                                 struct ifa_cacheinfo cache = {
+      |                                                      ^~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2349:60: error: 'IFA_CACHEINFO' undeclared (first use in this function)
+ 2349 |                                 netlink_add_attribute(hdr, IFA_CACHEINFO,
+      |                                                            ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'add_ip':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2425:34: error: 'RT_SCOPE_UNIVERSE' undeclared (first use in this function)
+ 2425 |                         .scope = RT_SCOPE_UNIVERSE,
+      |                                  ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/utils/object.h:45:81: note: in definition of macro 'INIT'
+   45 |                                                    *(this) = (typeof(*(this))){ __VA_ARGS__ }; (this); })
+      |                                                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2431:41: error: 'RTM_NEWADDR' undeclared (first use in this function)
+ 2431 |                 if (manage_ipaddr(this, RTM_NEWADDR, NLM_F_CREATE | NLM_F_EXCL,
+      |                                         ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2431:54: error: 'NLM_F_CREATE' undeclared (first use in this function)
+ 2431 |                 if (manage_ipaddr(this, RTM_NEWADDR, NLM_F_CREATE | NLM_F_EXCL,
+      |                                                      ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2431:69: error: 'NLM_F_EXCL' undeclared (first use in this function)
+ 2431 |                 if (manage_ipaddr(this, RTM_NEWADDR, NLM_F_CREATE | NLM_F_EXCL,
+      |                                                                     ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'del_ip':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2516:46: error: 'RTM_DELADDR' undeclared (first use in this function)
+ 2516 |                 status = manage_ipaddr(this, RTM_DELADDR, 0, ifi, virtual_ip, prefix);
+      |                                              ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'manage_srcroute':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2580:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2580 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | flags;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2580:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2580 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | flags;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2580:44: error: 'NLM_F_ACK' undeclared (first use in this function)
+ 2580 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | flags;
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2581:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2581 |         hdr->nlmsg_type = nlmsg_type;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2582:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2582 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2582:46: error: invalid application of 'sizeof' to incomplete type 'struct rtmsg'
+ 2582 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2584:13: error: assignment to 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2584 |         msg = NLMSG_DATA(hdr);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2585:12: error: invalid use of undefined type 'struct rtmsg'
+ 2585 |         msg->rtm_family = (dst_net.len == 4) ? AF_INET : AF_INET6;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2586:12: error: invalid use of undefined type 'struct rtmsg'
+ 2586 |         msg->rtm_dst_len = prefixlen;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2587:12: error: invalid use of undefined type 'struct rtmsg'
+ 2587 |         msg->rtm_protocol = RTPROT_STATIC;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2587:29: error: 'RTPROT_STATIC' undeclared (first use in this function)
+ 2587 |         msg->rtm_protocol = RTPROT_STATIC;
+      |                             ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2588:12: error: invalid use of undefined type 'struct rtmsg'
+ 2588 |         msg->rtm_type = pass ? RTN_THROW : RTN_UNICAST;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2588:32: error: 'RTN_THROW' undeclared (first use in this function)
+ 2588 |         msg->rtm_type = pass ? RTN_THROW : RTN_UNICAST;
+      |                                ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2588:44: error: 'RTN_UNICAST' undeclared (first use in this function); did you mean 'IP6_UNICAST'?
+ 2588 |         msg->rtm_type = pass ? RTN_THROW : RTN_UNICAST;
+      |                                            ^~~~~~~~~~~
+      |                                            IP6_UNICAST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2589:12: error: invalid use of undefined type 'struct rtmsg'
+ 2589 |         msg->rtm_scope = RT_SCOPE_UNIVERSE;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2589:26: error: 'RT_SCOPE_UNIVERSE' undeclared (first use in this function)
+ 2589 |         msg->rtm_scope = RT_SCOPE_UNIVERSE;
+      |                          ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2593:20: error: invalid use of undefined type 'struct rtmsg'
+ 2593 |                 msg->rtm_table = this->routing_table;
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2599:44: error: 'RTA_TABLE' undeclared (first use in this function)
+ 2599 |                 netlink_add_attribute(hdr, RTA_TABLE, chunk, sizeof(request));
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2605:36: error: 'RTA_DST' undeclared (first use in this function)
+ 2605 |         netlink_add_attribute(hdr, RTA_DST, dst_net, sizeof(request));
+      |                                    ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2610:27: error: 'RTM_NEWROUTE' undeclared (first use in this function)
+ 2610 |         if (nlmsg_type == RTM_NEWROUTE && !pass)
+      |                           ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2613:44: error: 'RTA_PREFSRC' undeclared (first use in this function)
+ 2613 |                 netlink_add_attribute(hdr, RTA_PREFSRC, chunk, sizeof(request));
+      |                                            ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2618:52: error: 'RTA_GATEWAY' undeclared (first use in this function)
+ 2618 |                         netlink_add_attribute(hdr, RTA_GATEWAY, chunk, sizeof(request));
+      |                                                    ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2623:44: error: 'RTA_OIF' undeclared (first use in this function)
+ 2623 |                 netlink_add_attribute(hdr, RTA_OIF, chunk, sizeof(request));
+      |                                            ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2627:46: error: implicit declaration of function 'RTA_LENGTH' [-Wimplicit-function-declaration]
+ 2627 |                         chunk = chunk_alloca(RTA_LENGTH((sizeof(struct rtattr) +
+      |                                              ^~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/chunk.h:273:43: note: in definition of macro 'chunk_alloca'
+  273 | #define chunk_alloca(bytes) ({size_t x = (bytes); chunk_create(x ? alloca(x) : NULL, x);})
+      |                                           ^~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2627:65: error: invalid application of 'sizeof' to incomplete type 'struct rtattr'
+ 2627 |                         chunk = chunk_alloca(RTA_LENGTH((sizeof(struct rtattr) +
+      |                                                                 ^~~~~~
+<strongswan>/src/libstrongswan/utils/chunk.h:273:43: note: in definition of macro 'chunk_alloca'
+  273 | #define chunk_alloca(bytes) ({size_t x = (bytes); chunk_create(x ? alloca(x) : NULL, x);})
+      |                                           ^~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2633:36: error: invalid use of undefined type 'struct rtattr'
+ 2633 |                                 rta->rta_type = RTAX_MTU;
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2633:49: error: 'RTAX_MTU' undeclared (first use in this function)
+ 2633 |                                 rta->rta_type = RTAX_MTU;
+      |                                                 ^~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2634:36: error: invalid use of undefined type 'struct rtattr'
+ 2634 |                                 rta->rta_len = RTA_LENGTH(sizeof(uint32_t));
+      |                                    ^~
+In file included from <strongswan>/src/libstrongswan/utils/utils.h:58:
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2635:40: error: passing argument 1 of 'memcpy_noop' makes pointer from integer without a cast [-Wint-conversion]
+ 2635 |                                 memcpy(RTA_DATA(rta), &this->mtu, sizeof(uint32_t));
+      |                                        ^~~~~~~~~~~~~
+      |                                        |
+      |                                        int
+<strongswan>/src/libstrongswan/utils/utils/memory.h:55:35: note: in definition of macro 'memcpy'
+   55 | #define memcpy(d,s,n) memcpy_noop(d,s,n)
+      |                                   ^
+<strongswan>/src/libstrongswan/utils/utils/memory.h:48:39: note: expected 'void *' but argument is of type 'int'
+   48 | static inline void *memcpy_noop(void *dst, const void *src, size_t n)
+      |                                 ~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2636:48: error: invalid use of undefined type 'struct rtattr'
+ 2636 |                                 chunk.len = rta->rta_len;
+      |                                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2640:68: error: implicit declaration of function 'RTA_ALIGN' [-Wimplicit-function-declaration]
+ 2640 |                                 rta = (struct rtattr*)(chunk.ptr + RTA_ALIGN(chunk.len));
+      |                                                                    ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2641:36: error: invalid use of undefined type 'struct rtattr'
+ 2641 |                                 rta->rta_type = RTAX_ADVMSS;
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2641:49: error: 'RTAX_ADVMSS' undeclared (first use in this function)
+ 2641 |                                 rta->rta_type = RTAX_ADVMSS;
+      |                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2642:36: error: invalid use of undefined type 'struct rtattr'
+ 2642 |                                 rta->rta_len = RTA_LENGTH(sizeof(uint32_t));
+      |                                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2643:40: error: passing argument 1 of 'memcpy_noop' makes pointer from integer without a cast [-Wint-conversion]
+ 2643 |                                 memcpy(RTA_DATA(rta), &this->mss, sizeof(uint32_t));
+      |                                        ^~~~~~~~~~~~~
+      |                                        |
+      |                                        int
+<strongswan>/src/libstrongswan/utils/utils/memory.h:55:35: note: in definition of macro 'memcpy'
+   55 | #define memcpy(d,s,n) memcpy_noop(d,s,n)
+      |                                   ^
+<strongswan>/src/libstrongswan/utils/utils/memory.h:48:39: note: expected 'void *' but argument is of type 'int'
+   48 | static inline void *memcpy_noop(void *dst, const void *src, size_t n)
+      |                                 ~~~~~~^~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2644:71: error: invalid use of undefined type 'struct rtattr'
+ 2644 |                                 chunk.len = RTA_ALIGN(chunk.len) + rta->rta_len;
+      |                                                                       ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2646:52: error: 'RTA_METRICS' undeclared (first use in this function)
+ 2646 |                         netlink_add_attribute(hdr, RTA_METRICS, chunk, sizeof(request));
+      |                                                    ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'add_route':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2735:48: error: 'RTM_NEWROUTE' undeclared (first use in this function)
+ 2735 |                 status = manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE|NLM_F_REPLACE,
+      |                                                ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2735:62: error: 'NLM_F_CREATE' undeclared (first use in this function)
+ 2735 |                 status = manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE|NLM_F_REPLACE,
+      |                                                              ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2735:75: error: 'NLM_F_REPLACE' undeclared (first use in this function)
+ 2735 |                 status = manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE|NLM_F_REPLACE,
+      |                                                                           ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'del_route':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2793:48: error: 'RTM_NEWROUTE' undeclared (first use in this function)
+ 2793 |                 status = manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE|NLM_F_REPLACE,
+      |                                                ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2793:62: error: 'NLM_F_CREATE' undeclared (first use in this function)
+ 2793 |                 status = manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE|NLM_F_REPLACE,
+      |                                                              ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2793:75: error: 'NLM_F_REPLACE' undeclared (first use in this function)
+ 2793 |                 status = manage_srcroute(this, RTM_NEWROUTE, NLM_F_CREATE|NLM_F_REPLACE,
+      |                                                                           ^~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2799:48: error: 'RTM_DELROUTE' undeclared (first use in this function)
+ 2799 |                 status = manage_srcroute(this, RTM_DELROUTE, 0, dst_net, prefixlen,
+      |                                                ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'init_address_list':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2824:11: error: invalid use of undefined type 'struct nlmsghdr'
+ 2824 |         in->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtgenmsg));
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2824:45: error: invalid application of 'sizeof' to incomplete type 'struct rtgenmsg'
+ 2824 |         in->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtgenmsg));
+      |                                             ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2825:11: error: invalid use of undefined type 'struct nlmsghdr'
+ 2825 |         in->nlmsg_flags = NLM_F_REQUEST | NLM_F_MATCH | NLM_F_ROOT;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2825:27: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2825 |         in->nlmsg_flags = NLM_F_REQUEST | NLM_F_MATCH | NLM_F_ROOT;
+      |                           ^~~~~~~~~~~~~
+      |                           CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2825:43: error: 'NLM_F_MATCH' undeclared (first use in this function)
+ 2825 |         in->nlmsg_flags = NLM_F_REQUEST | NLM_F_MATCH | NLM_F_ROOT;
+      |                                           ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2825:57: error: 'NLM_F_ROOT' undeclared (first use in this function)
+ 2825 |         in->nlmsg_flags = NLM_F_REQUEST | NLM_F_MATCH | NLM_F_ROOT;
+      |                                                         ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2826:13: error: assignment to 'struct rtgenmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2826 |         msg = NLMSG_DATA(in);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2827:12: error: invalid use of undefined type 'struct rtgenmsg'
+ 2827 |         msg->rtgen_family = AF_UNSPEC;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2830:11: error: invalid use of undefined type 'struct nlmsghdr'
+ 2830 |         in->nlmsg_type = RTM_GETLINK;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2830:26: error: 'RTM_GETLINK' undeclared (first use in this function)
+ 2830 |         in->nlmsg_type = RTM_GETLINK;
+      |                          ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2838:32: error: invalid use of undefined type 'struct nlmsghdr'
+ 2838 |                 switch (current->nlmsg_type)
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2840:30: error: 'NLMSG_DONE' undeclared (first use in this function); did you mean 'MSG_MORE'?
+ 2840 |                         case NLMSG_DONE:
+      |                              ^~~~~~~~~~
+      |                              MSG_MORE
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2846:41: error: assignment to 'struct nlmsghdr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2846 |                                 current = NLMSG_NEXT(current, len);
+      |                                         ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2854:11: error: invalid use of undefined type 'struct nlmsghdr'
+ 2854 |         in->nlmsg_type = RTM_GETADDR;
+      |           ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2854:26: error: 'RTM_GETADDR' undeclared (first use in this function)
+ 2854 |         in->nlmsg_type = RTM_GETADDR;
+      |                          ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2862:32: error: invalid use of undefined type 'struct nlmsghdr'
+ 2862 |                 switch (current->nlmsg_type)
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2866:30: error: 'RTM_NEWADDR' undeclared (first use in this function)
+ 2866 |                         case RTM_NEWADDR:
+      |                              ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2870:41: error: assignment to 'struct nlmsghdr *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2870 |                                 current = NLMSG_NEXT(current, len);
+      |                                         ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'manage_rule':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2916:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2916 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2916:28: error: 'NLM_F_REQUEST' undeclared (first use in this function); did you mean 'CFG_REQUEST'?
+ 2916 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                            ^~~~~~~~~~~~~
+      |                            CFG_REQUEST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2916:44: error: 'NLM_F_ACK' undeclared (first use in this function)
+ 2916 |         hdr->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2917:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2917 |         hdr->nlmsg_type = nlmsg_type;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2918:27: error: 'RTM_NEWRULE' undeclared (first use in this function)
+ 2918 |         if (nlmsg_type == RTM_NEWRULE)
+      |                           ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2920:20: error: invalid use of undefined type 'struct nlmsghdr'
+ 2920 |                 hdr->nlmsg_flags |= NLM_F_CREATE | NLM_F_EXCL;
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2920:37: error: 'NLM_F_CREATE' undeclared (first use in this function)
+ 2920 |                 hdr->nlmsg_flags |= NLM_F_CREATE | NLM_F_EXCL;
+      |                                     ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2920:52: error: 'NLM_F_EXCL' undeclared (first use in this function)
+ 2920 |                 hdr->nlmsg_flags |= NLM_F_CREATE | NLM_F_EXCL;
+      |                                                    ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2922:12: error: invalid use of undefined type 'struct nlmsghdr'
+ 2922 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2922:46: error: invalid application of 'sizeof' to incomplete type 'struct rtmsg'
+ 2922 |         hdr->nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg));
+      |                                              ^~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2924:13: error: assignment to 'struct rtmsg *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+ 2924 |         msg = NLMSG_DATA(hdr);
+      |             ^
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2925:12: error: invalid use of undefined type 'struct rtmsg'
+ 2925 |         msg->rtm_family = family;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2926:12: error: invalid use of undefined type 'struct rtmsg'
+ 2926 |         msg->rtm_protocol = RTPROT_BOOT;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2926:29: error: 'RTPROT_BOOT' undeclared (first use in this function)
+ 2926 |         msg->rtm_protocol = RTPROT_BOOT;
+      |                             ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2927:12: error: invalid use of undefined type 'struct rtmsg'
+ 2927 |         msg->rtm_scope = RT_SCOPE_UNIVERSE;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2927:26: error: 'RT_SCOPE_UNIVERSE' undeclared (first use in this function)
+ 2927 |         msg->rtm_scope = RT_SCOPE_UNIVERSE;
+      |                          ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2928:12: error: invalid use of undefined type 'struct rtmsg'
+ 2928 |         msg->rtm_type = RTN_UNICAST;
+      |            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2928:25: error: 'RTN_UNICAST' undeclared (first use in this function); did you mean 'IP6_UNICAST'?
+ 2928 |         msg->rtm_type = RTN_UNICAST;
+      |                         ^~~~~~~~~~~
+      |                         IP6_UNICAST
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2932:20: error: invalid use of undefined type 'struct rtmsg'
+ 2932 |                 msg->rtm_table = table;
+      |                    ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2938:44: error: 'FRA_TABLE' undeclared (first use in this function)
+ 2938 |                 netlink_add_attribute(hdr, FRA_TABLE, chunk, sizeof(request));
+      |                                            ^~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2945:36: error: 'RTA_PRIORITY' undeclared (first use in this function)
+ 2945 |         netlink_add_attribute(hdr, RTA_PRIORITY, chunk, sizeof(request));
+      |                                    ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2956:28: error: invalid use of undefined type 'struct rtmsg'
+ 2956 |                         msg->rtm_flags |= FIB_RULE_INVERT;
+      |                            ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2956:43: error: 'FIB_RULE_INVERT' undeclared (first use in this function)
+ 2956 |                         msg->rtm_flags |= FIB_RULE_INVERT;
+      |                                           ^~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2962:52: error: 'FRA_FWMARK' undeclared (first use in this function)
+ 2962 |                         netlink_add_attribute(hdr, FRA_FWMARK, chunk, sizeof(request));
+      |                                                    ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2964:52: error: 'FRA_FWMASK' undeclared (first use in this function)
+ 2964 |                         netlink_add_attribute(hdr, FRA_FWMASK, chunk, sizeof(request));
+      |                                                    ^~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2965:32: error: invalid use of undefined type 'struct rtmsg'
+ 2965 |                         if (msg->rtm_flags & FIB_RULE_INVERT)
+      |                                ^~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'check_kernel_features':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2982:24: error: storage size of 'utsname' isn't known
+ 2982 |         struct utsname utsname;
+      |                        ^~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:2985:13: error: implicit declaration of function 'uname'; did you mean 'rename'? [-Wimplicit-function-declaration]
+ 2985 |         if (uname(&utsname) == 0)
+      |             ^~~~~
+      |             rename
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'destroy':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3028:35: error: 'RTM_DELRULE' undeclared (first use in this function)
+ 3028 |                 manage_rule(this, RTM_DELRULE, AF_INET, this->routing_table,
+      |                                   ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3037:39: error: 'RTM_DELROUTE' undeclared (first use in this function)
+ 3037 |                 manage_srcroute(this, RTM_DELROUTE, 0, route->dst_net, route->prefixlen,
+      |                                       ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c: In function 'kernel_netlink_net_create':
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3087:49: error: 'NETLINK_ROUTE' undeclared (first use in this function)
+ 3087 |                 .socket = netlink_socket_create(NETLINK_ROUTE, rt_msg_names,
+      |                                                 ^~~~~~~~~~~~~
+<strongswan>/src/libstrongswan/utils/utils/object.h:45:81: note: in definition of macro 'INIT'
+   45 |                                                    *(this) = (typeof(*(this))){ __VA_ARGS__ }; (this); })
+      |                                                                                 ^~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3162:27: error: 'RTNLGRP_IPV4_IFADDR' undeclared (first use in this function)
+ 3162 |         groups = nl_group(RTNLGRP_IPV4_IFADDR) |
+      |                           ^~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3163:35: error: 'RTNLGRP_IPV6_IFADDR' undeclared (first use in this function)
+ 3163 |                          nl_group(RTNLGRP_IPV6_IFADDR) |
+      |                                   ^~~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3164:35: error: 'RTNLGRP_LINK' undeclared (first use in this function)
+ 3164 |                          nl_group(RTNLGRP_LINK);
+      |                                   ^~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3167:36: error: 'RTNLGRP_IPV4_ROUTE' undeclared (first use in this function)
+ 3167 |                 groups |= nl_group(RTNLGRP_IPV4_ROUTE) |
+      |                                    ^~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3168:44: error: 'RTNLGRP_IPV6_ROUTE' undeclared (first use in this function)
+ 3168 |                                   nl_group(RTNLGRP_IPV6_ROUTE);
+      |                                            ^~~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3172:36: error: 'RTNLGRP_IPV4_RULE' undeclared (first use in this function)
+ 3172 |                 groups |= nl_group(RTNLGRP_IPV4_RULE) |
+      |                                    ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3173:44: error: 'RTNLGRP_IPV6_RULE' undeclared (first use in this function)
+ 3173 |                                   nl_group(RTNLGRP_IPV6_RULE);
+      |                                            ^~~~~~~~~~~~~~~~~
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_net.c:3192:39: error: 'RTM_NEWRULE' undeclared (first use in this function)
+ 3192 |                 if (manage_rule(this, RTM_NEWRULE, AF_INET, this->routing_table,
+      |                                       ^~~~~~~~~~~

@@ -1,0 +1,3 @@
+side,phase,RssAnon_kB,RssFile_kB,Threads,VmData_kB,VmHWM_kB,VmPeak_kB,VmRSS_kB,VmSize_kB
+server,idle_started,1536,4992,1,1056,6528,9056,6528,9024
+server,after_cycles,2024,5504,1,1500,7680,9560,7528,9468

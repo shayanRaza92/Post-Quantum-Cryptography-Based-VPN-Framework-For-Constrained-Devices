@@ -1,0 +1,8 @@
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:43:9: warning: "_GNU_SOURCE" redefined
+   43 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+<strongswan>/src/libcharon/plugins/kernel_netlink/kernel_netlink_ipsec.c:47:10: fatal error: sys/utsname.h: No such file or directory
+   47 | #include <sys/utsname.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.

@@ -1,0 +1,14 @@
+id,metric,n,mean,median,p95,std,min,max,unit
+P_full_pq,handshake_on_wire_time,100,17.7074,16.4585,28.5571,4.7608,10.7119,33.0639,ms
+P_full_pq,tls_until_first_reply_time,100,3.8608,3.5830,6.4309,1.5095,1.8780,10.2329,ms
+P_full_pq,handshake_messages,100,46.0100,46.0000,46.0000,0.1000,46.0000,47.0000,count
+P_full_pq,handshake_ip_bytes,100,27055.9300,27055.0000,27055.0000,9.3000,27055.0000,27148.0000,B
+P_full_pq,control_packets_client,100,12.0100,12.0000,12.0000,0.1000,12.0000,13.0000,count
+P_full_pq,control_packets_server,100,14.0000,14.0000,14.0000,0.0000,14.0000,14.0000,count
+P_full_pq,ack_packets,100,20.0000,20.0000,20.0000,0.0000,20.0000,20.0000,count
+P_full_pq,client_ip_bytes,100,13483.9300,13483.0000,13483.0000,9.3000,13483.0000,13576.0000,B
+P_full_pq,server_ip_bytes,100,13572.0000,13572.0000,13572.0000,0.0000,13572.0000,13572.0000,B
+P_full_pq,largest_message_ip_bytes,100,1250.0000,1250.0000,1250.0000,0.0000,1250.0000,1250.0000,B
+P_full_pq,complete_handshakes,1,100.0000,100.0000,100.0000,0,100.0000,100.0000,count
+P_full_pq,ip_fragments,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
+P_full_pq,data_packet_ip_bytes,1,140.0000,140.0000,140.0000,0,140.0000,140.0000,B

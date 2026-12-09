@@ -1,0 +1,19 @@
+In file included from <strongswan>/src/libstrongswan/library.h:102,
+                 from <strongswan>/src/libcharon/sa/ikev2/tasks/ike_init.h:27,
+                 from <strongswan>/src/libcharon/sa/ikev2/tasks/ike_init.c:19:
+<strongswan>/src/libstrongswan/utils/utils.h:26:9: warning: "_GNU_SOURCE" redefined
+   26 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from <strongswan>/src/libstrongswan/utils/utils.h:51:
+<strongswan>/src/libstrongswan/utils/utils/types.h:68:21: error: conflicting types for 'err_t'; have 'const char *'
+   68 | typedef const char *err_t;
+      |                     ^~~~~
+In file included from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/netif.h:44,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/sockets.h:51,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/include/lwip/sockets.h:8,
+                 from <esp32-package>/tools/esp32-libs/3.3.12/include/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from <strongswan>/src/libstrongswan/utils/utils.h:43:
+<esp32-package>/tools/esp32-libs/3.3.12/include/lwip/lwip/src/include/lwip/err.h:96:14: note: previous declaration of 'err_t' with type 'err_t' {aka 'signed char'}
+   96 | typedef s8_t err_t;
+      |              ^~~~~

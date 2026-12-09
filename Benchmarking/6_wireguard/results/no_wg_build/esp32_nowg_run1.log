@@ -1,7 +1,7 @@
-HOST,date,2026-12-06T01:08:09
+HOST,date,2026-12-09T13:59:09
 HOST,git_commit,unknown
 HOST,git_uncommitted_changes,no
-HOST,port,COM11
+HOST,port,COM10
 ets Jun  8 2016 00:22:57
 
 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
@@ -14,18 +14,18 @@ load:0x40080400,len:3600
 entry 0x400805f0
 
 Connecting to Wi-Fi ...
-Wi-Fi connected, IP 10.93.180.58, RSSI -54 dBm
+Wi-Fi connected, IP 10.93.180.58, RSSI -21 dBm
 
 ==============================================================================
 SYSTEM BENCHMARK: no VPN only (WireGuard not linked)
 Laptop 10.93.180.253 (direct) / 10.8.0.1 (tunnel) | ESP32 @ 240 MHz
-META,build,Dec  6 2026 01:06:24
+META,build,Dec  9 2026 13:58:30
 META,protocol,WireGuard (Noise_IKpsk2: X25519, ChaCha20-Poly1305, BLAKE2s), no pre-shared key
 META,wireguard_library,not linked
 META,arduino_core,2.0.17
 META,esp_idf,v4.4.7-dirty
 META,chip,ESP32-D0WD rev 1, 2 cores, CPU 240 MHz
-META,wifi_rssi_dbm,-40
+META,wifi_rssi_dbm,-23
 META,clock_synced,yes
 ==============================================================================
 BENCH,id,metric,n,mean,median,p95,std,min,max,unit
@@ -33,10 +33,10 @@ BENCH,id,metric,n,mean,median,p95,std,min,max,unit
 ------------------------------------------------------------------------------
 [T0] SET-UP BEFORE A TUNNEL CAN EXIST
 ------------------------------------------------------------------------------
-  T0   wifi_join_time                               2259.812 ms
-BENCH,T0,wifi_join_time,1,2259.8120,2259.8120,2259.8120,0,2259.8120,2259.8120,ms
-  T0   ntp_clock_sync_time                          3199.867 ms
-BENCH,T0,ntp_clock_sync_time,1,3199.8669,3199.8669,3199.8669,0,3199.8669,3199.8669,ms
+  T0   wifi_join_time                               2425.812 ms
+BENCH,T0,wifi_join_time,1,2425.8120,2425.8120,2425.8120,0,2425.8120,2425.8120,ms
+  T0   ntp_clock_sync_time                          4049.868 ms
+BENCH,T0,ntp_clock_sync_time,1,4049.8679,4049.8679,4049.8679,0,4049.8679,4049.8679,ms
   T0   ntp_clock_synced                                1.000 bool
 BENCH,T0,ntp_clock_synced,1,1.0000,1.0000,1.0000,0,1.0000,1.0000,bool
 CHECK,direct path OK (echo server answers)
@@ -44,20 +44,20 @@ CHECK,direct path OK (echo server answers)
 ------------------------------------------------------------------------------
 [T3] ROUND-TRIP TIME: DIRECT vs WIREGUARD, UDP and TCP, 200 per size and path
 ------------------------------------------------------------------------------
-  T3   rtt_udp_direct_64B                       n=200  mean=   12.006 median=    8.501 p95=   35.554 std=  11.014 min=    3.211 max=   86.722 ms
-BENCH,T3,rtt_udp_direct_64B,200,12.0064,8.5010,35.5542,11.0138,3.2110,86.7220,ms
+  T3   rtt_udp_direct_64B                       n=200  mean=   25.499 median=   14.827 p95=   79.271 std=  24.335 min=    4.460 max=  157.780 ms
+BENCH,T3,rtt_udp_direct_64B,200,25.4991,14.8270,79.2705,24.3349,4.4600,157.7800,ms
   T3   udp_lost_direct_64B                             0.000 count
 BENCH,T3,udp_lost_direct_64B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
-  T3   rtt_tcp_direct_64B                       n=200  mean=   11.310 median=    8.788 p95=   33.304 std=  10.974 min=    3.756 max=   99.321 ms
-BENCH,T3,rtt_tcp_direct_64B,200,11.3096,8.7885,33.3037,10.9738,3.7560,99.3210,ms
+  T3   rtt_tcp_direct_64B                       n=200  mean=   23.876 median=   11.281 p95=   71.101 std=  26.917 min=    4.255 max=  191.441 ms
+BENCH,T3,rtt_tcp_direct_64B,200,23.8760,11.2805,71.1012,26.9166,4.2550,191.4410,ms
   T3   tcp_timeouts_direct_64B                         0.000 count
 BENCH,T3,tcp_timeouts_direct_64B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
-  T3   rtt_udp_direct_1023B                     n=200  mean=   12.314 median=    8.450 p95=   41.634 std=  15.658 min=    3.471 max=  184.137 ms
-BENCH,T3,rtt_udp_direct_1023B,200,12.3141,8.4500,41.6341,15.6581,3.4710,184.1370,ms
+  T3   rtt_udp_direct_1023B                     n=200  mean=   38.852 median=   18.975 p95=  115.781 std=  51.066 min=    4.436 max=  343.903 ms
+BENCH,T3,rtt_udp_direct_1023B,200,38.8520,18.9750,115.7811,51.0662,4.4360,343.9030,ms
   T3   udp_lost_direct_1023B                           0.000 count
 BENCH,T3,udp_lost_direct_1023B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
-  T3   rtt_tcp_direct_1023B                     n=200  mean=   11.110 median=    8.795 p95=   19.415 std=   8.898 min=    4.135 max=   58.365 ms
-BENCH,T3,rtt_tcp_direct_1023B,200,11.1103,8.7955,19.4146,8.8984,4.1350,58.3650,ms
+  T3   rtt_tcp_direct_1023B                     n=200  mean=   32.108 median=   14.194 p95=   87.470 std=  43.393 min=    5.052 max=  388.532 ms
+BENCH,T3,rtt_tcp_direct_1023B,200,32.1076,14.1945,87.4704,43.3928,5.0520,388.5320,ms
   T3   tcp_timeouts_direct_1023B                       0.000 count
 BENCH,T3,tcp_timeouts_direct_1023B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
 
@@ -69,28 +69,28 @@ BENCH,T3,tcp_timeouts_direct_1023B,1,0.0000,0.0000,0.0000,0,0.0000,0.0000,count
   ... 3/5 throughput rounds done
   ... 4/5 throughput rounds done
   ... 5/5 throughput rounds done
-  T4   tcp_goodput_direct                       n=5    mean= 2211.942 median= 2320.929 p95= 2477.236 std= 279.852 min= 1833.516 max= 2496.303 kbps
-BENCH,T4,tcp_goodput_direct,5,2211.9421,2320.9290,2477.2358,279.8522,1833.5162,2496.3035,kbps
-  T4   udp_offered_direct                       n=5    mean=10224.301 median=10260.455 p95=10348.978 std= 178.948 min= 9914.463 max=10350.581 kbps
-BENCH,T4,udp_offered_direct,5,10224.3008,10260.4551,10348.9775,178.9476,9914.4629,10350.5811,kbps
-  T4   udp_delivered_direct                     n=5    mean=10224.301 median=10260.455 p95=10348.978 std= 178.948 min= 9914.463 max=10350.581 kbps
-BENCH,T4,udp_delivered_direct,5,10224.3008,10260.4551,10348.9775,178.9476,9914.4629,10350.5811,kbps
-  T4   udp_loss_direct                          n=5    mean=    0.000 median=    0.000 p95=    0.000 std=   0.000 min=    0.000 max=    0.000 percent
-BENCH,T4,udp_loss_direct,5,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,percent
-  T4   udp_send_errors_direct                   n=5    mean=  153.400 median=  151.000 p95=  195.200 std=  34.493 min=  108.000 max=  204.000 count
-BENCH,T4,udp_send_errors_direct,5,153.4000,151.0000,195.2000,34.4935,108.0000,204.0000,count
+  T4   tcp_goodput_direct                       n=5    mean=  700.145 median=  759.726 p95= 1058.067 std= 373.607 min=  142.317 max= 1078.607 kbps
+BENCH,T4,tcp_goodput_direct,5,700.1454,759.7260,1058.0673,373.6070,142.3171,1078.6072,kbps
+  T4   udp_offered_direct                       n=5    mean= 5342.214 median= 5483.775 p95= 7527.773 std=1842.420 min= 2918.641 max= 7961.589 kbps
+BENCH,T4,udp_offered_direct,5,5342.2144,5483.7754,7527.7729,1842.4196,2918.6409,7961.5894,kbps
+  T4   udp_delivered_direct                     n=5    mean= 5322.225 median= 5404.260 p95= 7527.773 std=1847.924 min= 2898.210 max= 7961.589 kbps
+BENCH,T4,udp_delivered_direct,5,5322.2251,5404.2603,7527.7729,1847.9244,2898.2102,7961.5894,kbps
+  T4   udp_loss_direct                          n=5    mean=    0.430 median=    0.000 p95=    1.300 std=   0.646 min=    0.000 max=    1.450 percent
+BENCH,T4,udp_loss_direct,5,0.4300,0.0000,1.3000,0.6458,0.0000,1.4500,percent
+  T4   udp_send_errors_direct                   n=5    mean= 2094.200 median= 1675.000 p95= 3872.600 std=1334.182 min=  743.000 max= 4278.000 count
+BENCH,T4,udp_send_errors_direct,5,2094.2000,1675.0000,3872.5999,1334.1820,743.0000,4278.0000,count
 
 ------------------------------------------------------------------------------
 [T7] MEMORY AND FLASH
 ------------------------------------------------------------------------------
-  T7   heap_total                                 310516.000 bytes
-BENCH,T7,heap_total,1,310516.0000,310516.0000,310516.0000,0,310516.0000,310516.0000,bytes
-  T7   heap_free_before_wireguard                 201388.000 bytes
-BENCH,T7,heap_free_before_wireguard,1,201388.0000,201388.0000,201388.0000,0,201388.0000,201388.0000,bytes
-  T7   heap_peak_used                             169344.000 bytes
-BENCH,T7,heap_peak_used,1,169344.0000,169344.0000,169344.0000,0,169344.0000,169344.0000,bytes
-  T7   heap_free_now                              200540.000 bytes
-BENCH,T7,heap_free_now,1,200540.0000,200540.0000,200540.0000,0,200540.0000,200540.0000,bytes
+  T7   heap_total                                 310540.000 bytes
+BENCH,T7,heap_total,1,310540.0000,310540.0000,310540.0000,0,310540.0000,310540.0000,bytes
+  T7   heap_free_before_wireguard                 201536.000 bytes
+BENCH,T7,heap_free_before_wireguard,1,201536.0000,201536.0000,201536.0000,0,201536.0000,201536.0000,bytes
+  T7   heap_peak_used                             169812.000 bytes
+BENCH,T7,heap_peak_used,1,169812.0000,169812.0000,169812.0000,0,169812.0000,169812.0000,bytes
+  T7   heap_free_now                              200916.000 bytes
+BENCH,T7,heap_free_now,1,200916.0000,200916.0000,200916.0000,0,200916.0000,200916.0000,bytes
   T7   heap_largest_free_block                    110580.000 bytes
 BENCH,T7,heap_largest_free_block,1,110580.0000,110580.0000,110580.0000,0,110580.0000,110580.0000,bytes
   T7   task_stack_never_used                       30488.000 bytes

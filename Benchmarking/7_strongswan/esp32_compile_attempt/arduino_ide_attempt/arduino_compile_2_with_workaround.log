@@ -1,0 +1,10 @@
+
+Used platform Version Path
+esp32:esp32   3.3.12  <home>\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12
+In file included from <sketch>\src\libstrongswan\library.h:102,
+                 from <sketch>\strongswan_on_arduino.ino:13:
+<sketch>\src\libstrongswan\utils\utils.h:47:11: fatal error: poll.h: No such file or directory
+   47 | # include <poll.h>
+      |           ^~~~~~~~
+compilation terminated.
+Error during build: exit status 1
