@@ -14,6 +14,8 @@ FYP/
 ├── Non_PQC_VPN/                 classical VPN: ESP32 clients + a laptop gateway
 ├── Non_PQC_VPN_ESP32_Gateway/   classical VPN with no laptop: one ESP32 is the gateway
 ├── Non_PQC_VPN_DHT22/           classical VPN sending DHT22 temperature readings
+├── Drone_VPN_Demo/              classical VPN carrying a simulated drone's MAVLink to QGroundControl
+├── MLKEM512_VPN/                VPN with post-quantum key agreement: Ed25519 + ML-KEM-512
 ├── PQC_VPN/                     post-quantum VPN: ML-DSA-44 + ML-KEM-512
 ├── Benchmarking/                all speed tests, for both VPNs
 ├── PEN_Testing/                 security tests for the post-quantum VPN
@@ -49,6 +51,8 @@ Post-quantum costs a little more time and many more bytes during the handshake. 
 * [Non_PQC_VPN](Non_PQC_VPN/README.md): how the classical VPN works, and how to run it
 * [Non_PQC_VPN_ESP32_Gateway](Non_PQC_VPN_ESP32_Gateway/README.md): the VPN with an ESP32 as the gateway
 * [Non_PQC_VPN_DHT22](Non_PQC_VPN_DHT22/README.md): sending sensor readings through the VPN
+* [Drone_VPN_Demo](Drone_VPN_Demo/README.md): the VPN protecting a drone link (simulated ArduPilot drone + QGroundControl)
+* [MLKEM512_VPN](MLKEM512_VPN/README.md): the classical VPN with ML-KEM-512 instead of X25519
 * [PQC_VPN](PQC_VPN/README.md): how the post-quantum VPN works, and how to build and run it
 * [Benchmarking](Benchmarking/README.md): every speed test and its results
 * [PEN_Testing](PEN_Testing/README.md): the security tests
