@@ -8,6 +8,13 @@
 #include "VpnLog.h"        // Print object that the benchmark can silence
 #include "SystemBenchmark.h" // End-to-end benchmark (BENCHMARK_MODE in config.h)
 
+// Automatic "STATUS_PING #n" heartbeat interval. 0 = off (default): the board sends only the lines
+// typed on its serial input, plus a rekey every REKEY_AFTER_MS. To get the old heartbeat back, add
+// "#define AUTO_PING_INTERVAL_MS 1500" to config.h (the dashboard does this if its ping setting is on).
+#ifndef AUTO_PING_INTERVAL_MS
+#define AUTO_PING_INTERVAL_MS 0
+#endif
+
 // Dedicated 64 KB FreeRTOS stack for the post-quantum code: ML-KEM-512 needs about 13 KB of stack,
 // more than the default 8 KB Arduino task has, so 64 KB leaves a large safety margin
 #define VPN_TASK_STACK_SIZE 65536
@@ -105,6 +112,9 @@ bool connectToGatewayServer() {
       isVpnAuthenticated = true;
       lastTunnelMessageTime = millis(); // First ping 1.5s after the tunnel opens
       Serial.println("[TUNNEL ACTIVE] AES-256-GCM encrypted channel ready.\n");
+      if (AUTO_PING_INTERVAL_MS == 0) {
+        Serial.println("[TUNNEL] Automatic pings are off. Type a line and press Enter to send it through the VPN.\n");
+      }
       return true;
     }
     Serial.println("[AUTH] Handshake failed. Closing connection.");
@@ -118,6 +128,28 @@ bool connectToGatewayServer() {
 
 
 // --- Dedicated 64 KB FreeRTOS Task for Post-Quantum VPN Handshake & Tunnel ---
+// --- A line typed into the serial input (Arduino IDE serial monitor with "Newline", or the
+// dashboard's board terminal) is sent through the encrypted tunnel as this device's next message.
+// Returns false only if sending failed. ---
+static String typedLine;
+bool sendTypedLine() {
+  while (Serial.available() > 0) {
+    char c = (char)Serial.read();
+    if (c == '\r') continue;
+    if (c != '\n') {
+      if (typedLine.length() < 200) typedLine += c;   // Same limit as the dashboard
+      continue;
+    }
+    if (typedLine.length() == 0) continue;
+    Serial.printf("[TYPED] Sending your message through the VPN: \"%s\"\n", typedLine.c_str());
+    bool ok = tunnel.send((const uint8_t*)typedLine.c_str(), typedLine.length());
+    typedLine = "";
+    lastTunnelMessageTime = millis();                 // The next automatic ping (if on) waits a full interval
+    return ok;                                        // One message per pass; the reply is polled below
+  }
+  return true;
+}
+
 void vpnClientTask(void* pvParameters) {
   (void)pvParameters;
 
@@ -215,8 +247,16 @@ void vpnClientTask(void* pvParameters) {
       }
     }
 
+    // A line typed on the serial input is sent first (see sendTypedLine)
+    if (!rekeyPending && !sendTypedLine()) {
+      Serial.println("[TUNNEL] Send failed. Closing connection.");
+      networkClient.stop();
+      isVpnAuthenticated = false;
+      continue;
+    }
+
     // Pings pause while a rekey is in progress, so no message is ever sent with keys about to change
-    if (!rekeyPending && millis() - lastTunnelMessageTime >= 1500) {
+    if (!rekeyPending && AUTO_PING_INTERVAL_MS > 0 && millis() - lastTunnelMessageTime >= AUTO_PING_INTERVAL_MS) {
       lastTunnelMessageTime = millis();
       pingSequenceNumber++;
 

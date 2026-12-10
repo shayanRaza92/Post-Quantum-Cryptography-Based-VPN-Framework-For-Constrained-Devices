@@ -1,0 +1,21 @@
+# VPN dashboard backend: Python 3.11 or newer (created by ../setup.sh in backend/.venv).
+
+# --- API + live events ---
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+websockets==17.4
+pydantic==2.14.4
+
+# --- Storage (events, sessions, audit log) ---
+SQLAlchemy==2.1.10
+
+# --- Crypto: Ed25519, X25519, AES-256-GCM (ML-KEM-512 comes from the native library) ---
+cryptography==51.0.1
+
+# --- ESP32 boards over USB (board detection, serial output) ---
+pyserial==3.5
+
+# --- Tests ---
+pytest==9.2.0
+httpx==0.29.0          # FastAPI TestClient
+kyber-py==1.2.0        # tests: ML-KEM-512 checked against the kyber-py reference

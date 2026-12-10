@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Dark theme. Mode colours: Classical = blue, ML-KEM-512 = orange, everywhere.
+   Status colours are reserved for state and always come with an icon + label. */
+@theme {
+  --color-page: #0b0d12;
+  --color-panel: #10141b;
+  --color-card: #161a22;
+  --color-raised: #1d222c;
+  --color-line: #2a303b;
+  --color-grid: #303030;
+  --color-ink: #e8eaef;
+  --color-ink-2: #9ca3af;
+  --color-ink-3: #6b7280;
+  --color-accent: #8b9cff;
+  --color-classical: #338ced;
+  --color-mlkem: #e76624;
+  --color-good: #0aac23;
+  --color-good-text: #53c556;
+  --color-warning: #fbb315;
+  --color-serious: #f18a59;
+  --color-critical: #dc3c3d;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-page text-ink font-sans antialiased; }
+::selection { background: #3b4a80; }
+.tabular { font-variant-numeric: tabular-nums; }
+*:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
